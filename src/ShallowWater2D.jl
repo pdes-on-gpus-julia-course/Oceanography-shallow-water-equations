@@ -2,19 +2,6 @@ module ShallowWater2D
 
 export initialize_state, compute_timestep, step!
 
-const USE_GPU = false
-@static if USE_GPU
-    using CUDA
-end
-using ParallelStencil
-using ParallelStencil.FiniteDifferences2D
-@static if USE_GPU
-    @init_parallel_stencil(CUDA, Float64, 2, inbounds=false)  # change to true when will work
-else
-    @init_parallel_stencil(Threads, Float64, 2, inbounds=false) # change to true when will work
-end
-
-
 function initialize_state(p)
     dx = p.lx / p.nx
     _dx = 1 / dx
@@ -25,26 +12,26 @@ function initialize_state(p)
 
     nx, ny = p.nx, p.ny
 
-    h = @zeros(nx, ny)
-    B = @zeros(nx, ny)
-    ζ = @zeros(nx, ny)
-    Vx = @zeros(nx + 1, ny)
-    Vy = @zeros(nx, ny + 1)
-    qx = @zeros(nx + 1, ny)
-    qy = @zeros(nx, ny + 1)
+    h = zeros(nx, ny)
+    B = zeros(nx, ny)
+    ζ = zeros(nx, ny)
+    Vx = zeros(nx + 1, ny)
+    Vy = zeros(nx, ny + 1)
+    qx = zeros(nx + 1, ny)
+    qy = zeros(nx, ny + 1)
 
-    hx = @zeros(nx - 1, ny)
-    hy = @zeros(nx, ny - 1)
+    hx = zeros(nx - 1, ny)
+    hy = zeros(nx, ny - 1)
 
-    qxc = @zeros(nx, ny)
-    qyc = @zeros(nx, ny)
-    qxv = @zeros(nx + 1, ny - 1)
-    qyv = @zeros(nx - 1, ny + 1)
+    qxc = zeros(nx, ny)
+    qyc = zeros(nx, ny)
+    qxv = zeros(nx + 1, ny - 1)
+    qyv = zeros(nx - 1, ny + 1)
 
-    dVxx = @zeros(nx, ny)
-    dVxy = @zeros(nx - 1, ny + 1)
-    dVyx = @zeros(nx + 1, ny - 1)
-    dVyy = @zeros(nx, ny)
+    dVxx = zeros(nx, ny)
+    dVxy = zeros(nx - 1, ny + 1)
+    dVyx = zeros(nx + 1, ny - 1)
+    dVyy = zeros(nx, ny)
 
     state = (; h, B, ζ, Vx, Vy, qx, qy, hx, hy, qxc, qyc, qxv, qyv,
               dVxx, dVxy, dVyx, dVyy)
@@ -59,41 +46,6 @@ function compute_timestep(state, p, grid, t)
     return min(Δt, p.ttot - t)
 end
 
-
-@parallel_indices (ix,iy) function update_hx!(hx,h)
-    hx[ix,iy] =  0.5 * (h[ix,iy] +  h[ix+1,iy])
-    return nothing
-end
-
-@parallel_indices (ix,iy) function update_hy!(hy,h)
-    hy[ix,iy] =  0.5 * (h[ix,iy] +  h[ix,iy+1])
-    return nothing
-end
-
-@parallel_indices (ix,iy) function update_qxc_qyc!(qxc,qyc,qx,qy)
-    qxc[ix,iy] = 0.5 * (qx[ix,iy] + qx[ix+1,iy])
-    qyc[ix,iy] = 0.5 * (qy[ix,iy] + qy[ix,iy+1])
-    return nothing
-end
-
-@parallel_indices (ix,iy) function update_qxv_qyv!(qxv,qyv,qx,qy)
-    qxv[ix,iy] = 0.5 * (qx[ix,iy] + qx[ix,iy+1])
-    qyv[ix,iy] = 0.5 * (qy[ix,iy] + qy[ix+1,iy])
-    return nothing
-end
-
-@parallel_indices (ix,iy) function update_dVxx_dVyy(dVxx,dVyy,Vx,Vy)
-    dVxx[ix,iy] = Vx[ix+1,iy] - Vx[ix,iy]
-    dVyy[ix,iy] = Vy[ix,iy+1] - Vy[ix,iy]
-    return nothing
-end
-    
-@parallel_indices (ix,iy) function update_dVxy_dVyx(dVxy,dVyx,Vx,Vy)
-    dVxy[ix, iy+1] = Vx[ix+1, iy+1] - Vx[ix+1, iy]
-    dVyx[ix+1, iy] = Vy[ix+1, iy+1] - Vy[ix, iy+1]
-    return nothing
-end
-
 @views function step!(state, p, grid, Δt)
     (; h, B, ζ, Vx, Vy, qx, qy, hx, hy, qxc, qyc, qxv, qyv,
        dVxx, dVxy, dVyx, dVyy) = state
@@ -102,10 +54,8 @@ end
     dy, _dy = grid.dy, grid._dy
     g = p.g
 
-    @parallel (1:nx-1,:) update_hx!(hx,h)
-    @parallel (:,1:ny-1) update_hy!(hy,h)
-    # @. hx   = 0.5 * (h[1:end-1, :] + h[2:end, :])
-    # @. hy   = 0.5 * (h[:, 1:end-1] + h[:, 2:end])
+    @. hx   = 0.5 * (h[1:end-1, :] + h[2:end, :])
+    @. hy   = 0.5 * (h[:, 1:end-1] + h[:, 2:end])
     @. qxc  = 0.5 * (qx[1:end-1, :] + qx[2:end, :])
     @. qyc  = 0.5 * (qy[:, 1:end-1] + qy[:, 2:end])
     @. qxv  = 0.5 * (qx[:, 1:end-1] + qx[:, 2:end])
