@@ -1,0 +1,20 @@
+# Shallow-water simulation
+
+Project for ETH Zürich's [PDE-on-GPU course](https://pde-on-gpu.vaw.ethz.ch/).
+The model is 2D, with a staggered C-grid, upwind advection and explicit time stepping.
+ParallelStencil runs the same kernels on CPU threads or CUDA GPUs. MPI splits the domain into y-slabs.
+
+From the project directory:
+
+```bash
+julia --project -e 'using Pkg; Pkg.instantiate()'
+USE_GPU=false julia --project -t 4 scripts/dam_break.jl
+USE_GPU=false julia --project -t 4 tests/runtests.jl
+```
+
+The other cases are `scripts/lake_rest.jl` and `scripts/planar_dam_break.jl`.
+CairoMakie saves the animations in `videos/`.
+
+See [parallelization notes](PARALLELIZATION_CHANGES.md) for GPU/MPI commands, tests and timings,
+and [the numerical method](firstversion/explanation.md) for the discretization.
+GPU and Daint runs still need checking; the recorded results are from local CPU runs.
