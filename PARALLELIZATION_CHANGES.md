@@ -86,7 +86,7 @@ The tolerances allow accumulated Float64 rounding differences over 50 steps.
 Local checks on 20 November 2026 passed with 1/4 CPU threads and 1/2/4 MPI processes,
 including the CPU communication-hiding path. Maximum field difference was `0.0`.
 Single-process and MPI video checks passed. The original Stoker test completed to `t=8`.
-GPU validation is still incomplete; the communication-hiding test needs rerunning on Daint after the range fix.
+Daint GPU timings are recorded below; the full GPU regression-test outcome has not been recorded here.
 
 Timings exclude the first ten warm-up steps, synchronize the GPU, and use the slowest MPI rank.
 They include CFL reductions and halo exchange. The benchmark counts stored evolving fields
@@ -118,6 +118,30 @@ Local example: i7-8650U, Julia 1.12.7, global `512x512`, 100 steps. These are si
 | 2 MPI ranks, 1 thread each | 16.2033 | 1.6846 | 6.5045 | 1.9201 | 0.9601 |
 
 All three reached the same physical time and reported zero volume drift. Raw values are in `benchmarks/`.
+
+Daint GPU results from the repository CSVs. Each table uses a single-GPU baseline
+with the same global grid and step count. `T_eff` is aggregate effective throughput.
+
+Global `1024x1024`, 100 steps: [benchmarks/gpu](benchmarks/gpu/).
+
+| Run | t_it (ms) | T_eff (GB/s) | Total (s) | Speedup | Efficiency |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 1 GPU | 0.3399 | 321.0319 | 3.6954 | 1.0000× | 100.00% |
+| 4 GPUs, MPI | 0.6122 | 178.2385 | 4.5105 | 0.5552× | 13.88% |
+| 4 GPUs, MPI + hiding | 0.6972 | 156.5046 | 4.7730 | 0.4875× | 12.19% |
+
+Global `8192x8192`, 300 steps: [benchmarks/gpu-large](benchmarks/gpu-large/).
+
+| Run | t_it (ms) | T_eff (GB/s) | Total (s) | Speedup | Efficiency |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 1 GPU | 7.9273 | 880.4794 | 5.4567 | 1.0000× | 100.00% |
+| 4 GPUs, MPI | 2.6036 | 2680.8040 | 4.4769 | 3.0447× | 76.12% |
+| 4 GPUs, MPI + hiding | 2.3807 | 2931.8411 | 4.6501 | 3.3298× | 83.25% |
+
+The small grid slowed down on four GPUs. For the large grid, communication hiding
+reduced iteration time by 8.6% compared with ordinary MPI.
+The local CPU table uses a different grid and a single-thread baseline.
+
 There is no wetting/drying treatment. Equal slabs and root gathering also limit scaling at large process counts.
 
 ## Running
