@@ -1,9 +1,9 @@
 using Printf
 
-include(joinpath(@__DIR__, "..", "src", "ShallowWater2D.jl"))
+include(joinpath(@__DIR__, "..", "src", "ShallowWater2D_xPU_MPI.jl"))
 include(joinpath(@__DIR__, "initial_conditions.jl"))
 include(joinpath(@__DIR__, "visualize.jl"))
-using .ShallowWater2D
+using .ShallowWater2D_xPU_MPI
 
 include(joinpath(@__DIR__, "parameters.jl"))
 
@@ -18,7 +18,7 @@ function run_case(initial_condition!; p=default_parameters(), output,
     try
         initial_condition!(state, grid, p)
         initialize_halos!(state, grid)
-        initial_volume = ShallowWater2D.volume(state, grid)
+        initial_volume = ShallowWater2D_xPU_MPI.volume(state, grid)
         snapshot = do_visu ? gather_state(state, p, grid; fields=(:B, :ζ)) : nothing
         plot_grid = (; grid.dx, grid.dy, grid.xc,
                      yc=LinRange(-p.ly/2+grid.dy/2, p.ly/2-grid.dy/2, p.ny))
@@ -31,7 +31,7 @@ function run_case(initial_condition!; p=default_parameters(), output,
             step!(state, p, grid, Δt)
             t += Δt
             if iteration % p.nvis == 0 || t >= p.ttot
-                volume_error = ShallowWater2D.volume(state, grid) / initial_volume - 1
+                volume_error = ShallowWater2D_xPU_MPI.volume(state, grid) / initial_volume - 1
                 hmin = minimum_depth(state, grid)
                 if grid.me == 0
                     @printf("it = %d, t = %1.3f, min(h) = %1.3e, volume error = %1.3e\n",
@@ -53,7 +53,7 @@ function run_case(initial_condition!; p=default_parameters(), output,
         end
         if grid.use_mpi
             # All ranks return only after the root has finished writing output.
-            ShallowWater2D.MPI.Barrier(grid.comm)
+            ShallowWater2D_xPU_MPI.MPI.Barrier(grid.comm)
         end
     finally
         finalize_grid(grid)

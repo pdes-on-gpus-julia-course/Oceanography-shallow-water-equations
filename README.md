@@ -2,6 +2,8 @@
 
 Project for ETH Zürich's [PDE-on-GPU course](https://pde-on-gpu.vaw.ethz.ch/).
 The model is 2D, with a staggered C-grid, upwind advection and explicit time stepping.
+`src/ShallowWater2D.jl` contains the original serial solver.
+`src/ShallowWater2D_xPU_MPI.jl` contains the parallel solver used by the case and benchmark scripts.
 ParallelStencil runs the same kernels on CPU threads or CUDA GPUs. MPI splits the domain into y-slabs.
 
 From the project directory:

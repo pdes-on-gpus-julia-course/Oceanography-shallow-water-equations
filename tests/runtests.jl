@@ -1,14 +1,14 @@
 using Test
 using Printf
 include(joinpath(@__DIR__, "serial_reference.jl"))
-include(joinpath(@__DIR__, "..", "src", "ShallowWater2D.jl"))
+include(joinpath(@__DIR__, "..", "src", "ShallowWater2D_xPU_MPI.jl"))
 include(joinpath(@__DIR__, "..", "scripts", "initial_conditions.jl"))
 include(joinpath(@__DIR__, "..", "scripts", "parameters.jl"))
-using .ShallowWater2D
+using .ShallowWater2D_xPU_MPI
 
 # Exercise the actual GPU boundary-first ordering on either backend, even though
 # @hide_communication itself is a sequential no-op with Threads.
-@eval ShallowWater2D begin
+@eval ShallowWater2D_xPU_MPI begin
     function check_discharge_partition(state, grid)
         nx, ny = size(state.h)
         jlo, jhi, bottom, top = grid.jlo, grid.jhi, grid.bottom, grid.top
@@ -111,7 +111,7 @@ function run_tests()
                 end
                 initialize_halos!(state, grid)
                 if use_mpi
-                    @test ShallowWater2D.check_discharge_partition(state, grid)
+                    @test ShallowWater2D_xPU_MPI.check_discharge_partition(state, grid)
                 end
                 max_error = max(max_error, check_local(state, reference, grid))
                 v0 = volume(state, grid)
@@ -159,7 +159,7 @@ function run_tests()
             end
         end
         if use_mpi
-            max_error = ShallowWater2D.MPI.Allreduce(max_error, ShallowWater2D.MPI.MAX, grid.comm)
+            max_error = ShallowWater2D_xPU_MPI.MPI.Allreduce(max_error, ShallowWater2D_xPU_MPI.MPI.MAX, grid.comm)
         end
         grid.me == 0 && @printf("Maximum field difference from original serial solver: %.3e\n", max_error)
     finally

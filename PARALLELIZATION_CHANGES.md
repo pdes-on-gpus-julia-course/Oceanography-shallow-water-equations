@@ -7,7 +7,8 @@ The model is 2D. The equations, upwind discretization, CFL condition and wall co
 ## Files
 
 - `Project.toml`: CUDA, ParallelStencil, MPI and ImplicitGlobalGrid dependencies.
-- `src/ShallowWater2D.jl`: backend allocation, kernels, MPI grid, halos, reductions and gathering.
+- `src/ShallowWater2D.jl`: original serial solver, restored from the saved reference.
+- `src/ShallowWater2D_xPU_MPI.jl`: parallel solver with Threads/CUDA, MPI, halos and communication hiding.
 - `scripts/initial_conditions.jl`: initialize on the CPU and copy to the selected backend.
 - `scripts/run_case.jl`: MPI diagnostics and plotting on rank 0.
 - `scripts/parameters.jl`: the original defaults, moved out of `run_case.jl`.
@@ -18,7 +19,8 @@ The model is 2D. The equations, upwind discretization, CFL condition and wall co
 - `benchmarks/local_cpu1.csv`, `benchmarks/local_cpu4.csv`, `benchmarks/local_mpi2.csv`: measured results.
 - `README.md`, `firstversion/explanation.md`, `PARALLELIZATION_CHANGES.md`: project notes.
 
-The case entry points, `scripts/visualize.jl` and the original Stoker test are unchanged.
+The case and benchmark scripts load `ShallowWater2D_xPU_MPI`. The original Stoker test still loads
+the serial `ShallowWater2D.jl`. Case entry points and `scripts/visualize.jl` are unchanged.
 
 ## Kernels and MPI
 

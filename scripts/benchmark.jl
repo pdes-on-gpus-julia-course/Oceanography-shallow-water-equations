@@ -1,8 +1,8 @@
 using Printf
-include(joinpath(@__DIR__, "..", "src", "ShallowWater2D.jl"))
+include(joinpath(@__DIR__, "..", "src", "ShallowWater2D_xPU_MPI.jl"))
 include(joinpath(@__DIR__, "initial_conditions.jl"))
 include(joinpath(@__DIR__, "parameters.jl"))
-using .ShallowWater2D
+using .ShallowWater2D_xPU_MPI
 using MPI
 
 function benchmark()
@@ -55,8 +55,8 @@ function benchmark()
         isfinite(hmin) && hmin > 0 && abs(volume_error) < 1e-10 ||
             error("Benchmark failed stability/conservation checks")
         if grid.me == 0
-            backend = ShallowWater2D.USE_GPU ? "CUDA" : "Threads"
-            overlap = hide_communication && ShallowWater2D.USE_GPU && grid.nprocs > 1
+            backend = ShallowWater2D_xPU_MPI.USE_GPU ? "CUDA" : "Threads"
+            overlap = hide_communication && ShallowWater2D_xPU_MPI.USE_GPU && grid.nprocs > 1
             @printf("backend=%s ranks=%d threads/rank=%d overlap=%s global=%dx%d\n",
                     backend, grid.nprocs, Threads.nthreads(), overlap, nx, ny)
             @printf("total=%.6e s timed=%.6e s t_it=%.6e s accesses=%d A_eff=%.6e GB T_eff=%.6f GB/s\n",
