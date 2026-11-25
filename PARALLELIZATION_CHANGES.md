@@ -65,6 +65,8 @@ Neither needs a halo exchange.
 With `HIDE_COMMUNICATION=true`, `@hide_communication (8, 2)` wraps the discharge/exchange
 and depth/exchange stages separately. The discharge launch maps `iy` to y-face `iy+1`,
 so the boundary region contains every send row. A test checks this boundary-first ordering.
+Hidden launches include a third range `1:1` because ParallelStencil's GPU splitter expects
+three range entries. Arrays and kernels remain 2D. The CPU test also calls that splitter directly.
 The whole timestep cannot be wrapped together because its stages depend on each other.
 Actual overlap needs GPUs; on CPUs the blocks run sequentially. `(8, 2)` has not been tuned.
 Benchmark overrides are `BW_X, BW_Y`; widths must be at least `(1, 2)` and leave a nonempty interior.
@@ -84,7 +86,7 @@ The tolerances allow accumulated Float64 rounding differences over 50 steps.
 Local checks on 20 November 2026 passed with 1/4 CPU threads and 1/2/4 MPI processes,
 including the CPU communication-hiding path. Maximum field difference was `0.0`.
 Single-process and MPI video checks passed. The original Stoker test completed to `t=8`.
-GPU correctness, GPU overlap and Daint execution have not been checked.
+GPU validation is still incomplete; the communication-hiding test needs rerunning on Daint after the range fix.
 
 Timings exclude the first ten warm-up steps, synchronize the GPU, and use the slowest MPI rank.
 They include CFL reductions and halo exchange. The benchmark counts stored evolving fields

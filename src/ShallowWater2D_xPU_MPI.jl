@@ -224,13 +224,14 @@ end
 
     if grid.hide_communication
         # Only q is being written here. The velocity kernels have completed.
+        # The GPU range splitter needs three entries; 1:1 keeps the launch 2D.
         @hide_communication bw begin
-            @parallel (1:nx, 1:ny-1) update_q!(qx, qy, Vx, Vy, h, nx, ny, jlo, jhi, bottom, top)
+            @parallel (1:nx, 1:ny-1, 1:1) update_q!(qx, qy, Vx, Vy, h, nx, ny, jlo, jhi, bottom, top)
             update_halo!(qx, qy, Vx, Vy)
         end
         # h reads only completed discharges; each thread writes one cell.
         @hide_communication bw begin
-            @parallel (1:nx, 1:ny) update_h!(h, qx, qy, Δt, _dx, _dy, nx, jlo, jhi)
+            @parallel (1:nx, 1:ny, 1:1) update_h!(h, qx, qy, Δt, _dx, _dy, nx, jlo, jhi)
             update_halo!(h)
         end
     else

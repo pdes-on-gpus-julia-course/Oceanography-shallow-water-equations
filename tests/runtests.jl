@@ -14,24 +14,28 @@ using .ShallowWater2D_xPU_MPI
         jlo, jhi, bottom, top = grid.jlo, grid.jhi, grid.bottom, grid.top
         qx, qy = copy(state.qx), copy(state.qy)
         full_x, full_y = copy(qx), copy(qy)
-        @parallel (1:nx, 1:ny-1) update_q!(full_x, full_y, state.Vx, state.Vy, state.h,
+        ranges_q = (1:nx, 1:ny-1, 1:1)
+        # Exercise the GPU splitter on CPUs too: @hide_communication skips it there.
+        ranges_outer = ParallelStencil.ParallelKernel.get_ranges_outer(grid.boundary_width, ranges_q)
+        ranges_inner = ParallelStencil.ParallelKernel.get_ranges_inner(grid.boundary_width, ranges_q)
+        @parallel ranges_q update_q!(full_x, full_y, state.Vx, state.Vy, state.h,
             nx, ny, jlo, jhi, bottom, top)
         # Poison the to-be-written rows; stale send values cannot pass this test.
         fill!(view(qx, 2:nx, jlo:jhi), NaN)
         lo = bottom ? jlo + 1 : 2
         hi = top ? jhi : ny
         fill!(view(qy, :, lo:hi), NaN)
-        bx, by = grid.boundary_width
-        for ranges in ((1:nx, 1:by), (1:nx, ny-by:ny-1),
-                       (1:bx, by+1:ny-1-by), (nx-bx+1:nx, by+1:ny-1-by))
+        for ranges in ranges_outer
             @parallel ranges update_q!(qx, qy, state.Vx, state.Vy, state.h,
                 nx, ny, jlo, jhi, bottom, top)
         end
         # IGG overlap 2 sends cell rows 2 and ny-1; overlap 3 sends face rows 3 and ny-1.
         ready = Array(qx)[:, [2, ny-1]] == Array(full_x)[:, [2, ny-1]] &&
                 Array(qy)[:, [3, ny-1]] == Array(full_y)[:, [3, ny-1]]
-        @parallel (bx+1:nx-bx, by+1:ny-1-by) update_q!(qx, qy, state.Vx, state.Vy, state.h,
-            nx, ny, jlo, jhi, bottom, top)
+        for ranges in ranges_inner
+            @parallel ranges update_q!(qx, qy, state.Vx, state.Vy, state.h,
+                nx, ny, jlo, jhi, bottom, top)
+        end
         return ready && Array(qx) == Array(full_x) && Array(qy) == Array(full_y)
     end
 end
