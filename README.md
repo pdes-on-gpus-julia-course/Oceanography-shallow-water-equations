@@ -52,11 +52,31 @@ julia --project -t 1 tests/runtests_v1.jl --cpu --mpi --ranks 4 --hide-communica
 
 `--nx`, `--ny` and `--steps` customize the regression cases. Without grid flags,
 the runner chooses its standard grids (including uneven blocks for v1).
-Analytical Stoker keeps 128 columns and final time 2 for consistent error checks;
-its row count accommodates ranks and the selected boundary width.
+Analytical Stoker defaults to 128 columns and final time 2; its row count
+accommodates ranks and the selected boundary width.
 `--boundary-width` defaults to the chosen solver's setting. The base solver
 requires `ny` divisible by ranks; v1 distributes remainder cells in both directions.
 The naive solver's standalone `tests/stoker_validation.jl` needs no backend/MPI flags.
+
+For the extended Stoker validation, add `--stoker-full` to either runner:
+
+```bash
+julia --project -t 4 tests/runtests.jl --cpu --no-mpi --stoker-full
+julia --project -t 4 tests/runtests_v1.jl --cpu --no-mpi --stoker-full
+julia --project -t 1 tests/runtests_v1.jl --cpu --mpi --ranks 4 --stoker-full
+```
+
+This preserves the former xPU Stoker test: 255 columns, time 8, relative L1
+errors normalized by the exact solution below 1% for depth and 3% for velocity,
+volume drift below 1e-10 and transverse velocity below 1e-12 at every step.
+All evolving fields must remain finite, depth must remain positive, and final
+time must precede the arrival of the analytical waves at the walls.
+Without MPI its grid is 255x255; with MPI, rows are rounded up as needed for
+the base solver's equal slabs (255x256 on four ranks). Larger boundary widths
+can require additional rows. `--nx`, `--ny` and `--steps` do not alter this preset.
+Add `--verbose` for diagnostics every ten steps; final L1/Linf errors and maximum
+invariant drift are printed automatically. Both presets reuse the same analytical
+implementation in `tests/stoker_validation.jl`; there is no separate xPU copy.
 
 Both runners check the analytical Stoker solution, lake at rest, positive finite
 depth, volume conservation, walls, halos, gathering and agreement with the naive
@@ -65,6 +85,10 @@ The serial reference is `src/ShallowWater2D.jl` itself.
 `tests/stoker_validation.jl` remains runnable on its own for the original
 naive-solver validation and exposes the analytical solution to both runners.
 Numerical tests do not write videos.
+With `--hide-communication`, both runners also check boundary-first flux
+readiness using ParallelStencil's actual range splitter and the selected
+CPU/GPU kernel. This shared check uses temporary buffers and leaves the
+simulation state unchanged; no source parsing or scalar kernel copy is used.
 
 ## Performance measurements
 
