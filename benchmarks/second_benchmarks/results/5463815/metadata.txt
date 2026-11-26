@@ -1,0 +1,36 @@
+Thu Nov 26 15:09:31 UTC 2026
+75cef6bb51543a363f774eaabac8cfcaf8c420fc
+?? swe_second.5463815.err
+?? swe_second.5463815.out
+uenv=julia/26.3:v1 view=juliaup
+sizes=128 256 512 1024 2048 4096 threads=1 2 4 8 16 32 64 72 ranks=1 2 4 8 16 32 64 fixed_threads=4 strong_n=4096 weak_n=512
+steps=200 warmup_steps=20 warmup_runs=2 repeats=9
+JobId=5463815 JobName=swe_second
+   UserId=course_a5e89c0f(2581) GroupId=pde-on-gpu-2026(1616) MCS_label=N/A
+   Priority=170673 Nice=0 Account=pde-on-gpu-2026 QOS=normal
+   JobState=RUNNING Reason=None Dependency=(null)
+   Requeue=1 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0
+   RunTime=00:00:08 TimeLimit=04:00:00 TimeMin=N/A
+   SubmitTime=16:09:19 EligibleTime=16:09:19
+   AccrueTime=16:09:19
+   StartTime=16:09:23 EndTime=20:09:23 Deadline=N/A
+   SuspendTime=None SecsPreSuspend=0 LastSchedEval=16:09:23 Scheduler=Main
+   Partition=normal AllocNode:Sid=daint-ln002:286206
+   ReqNodeList=(null) ExcNodeList=(null)
+   NodeList=nid006496
+   BatchHost=nid006496
+   NumNodes=1 NumCPUs=288 NumTasks=1 CPUs/Task=288 ReqB:S:C:T=0:0:*:1
+   ReqTRES=cpu=288,mem=870000M,node=1,billing=288
+   AllocTRES=cpu=288,mem=870000M,node=1,billing=288,gres/gpu=4
+   Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*
+   MinCPUsNode=288 MinMemoryNode=0 MinTmpDiskNode=0
+   Features=gpu DelayBoot=00:00:00
+   OverSubscribe=NO Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null)
+   Command=/ritom/scratch/cscs/course_a5e89c0f/Oceanography-shallow-water-equations/benchmarks/second_benchmarks/suite.slurm
+   WorkDir=/ritom/scratch/cscs/course_a5e89c0f/Oceanography-shallow-water-equations
+   StdErr=/ritom/scratch/cscs/course_a5e89c0f/Oceanography-shallow-water-equations/swe_second.5463815.err
+   StdIn=/dev/null
+   StdOut=/ritom/scratch/cscs/course_a5e89c0f/Oceanography-shallow-water-equations/swe_second.5463815.out
+   TresPerTask=cpu=288
+   
+
