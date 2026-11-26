@@ -6,9 +6,11 @@
 #SBATCH --nodes=1
 #SBATCH --constraint=gpu
 #SBATCH --hint=nomultithread
-#SBATCH --ntasks=4
-#SBATCH --cpus-per-task=8
+# Reserve the whole node; each srun sets its own ranks and threads independently.
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=288
 #SBATCH --exclusive
+#SBATCH --mem=0
 #SBATCH --time=01:00:00
 set -euo pipefail
 cd "${SLURM_SUBMIT_DIR:?Submit from the repository root}"
@@ -63,11 +65,17 @@ for r in "${rank_counts[@]}"; do
         echo "WEAK_N incompatible with rank count $r for the slab solver" >&2; exit 1;
     }
 done
+# Daint nodes are homogeneous. Check each actual step against allocated cores,
+# rather than multiplying max(ranks) by max(threads) from independent sweeps.
+cores_per_node="${SLURM_CPUS_ON_NODE:?Missing allocated CPU count}"
+nodes="${SLURM_JOB_NUM_NODES:?Missing allocated node count}"
 for t in "${thread_counts[@]}" "$fixed_threads"; do
-    (( t <= SLURM_CPUS_PER_TASK )) || { echo "Increase --cpus-per-task for $t threads" >&2; exit 1; }
+    (( t <= cores_per_node )) || { echo "$t threads do not fit on a node with $cores_per_node allocated cores" >&2; exit 1; }
 done
 for r in "${rank_counts[@]}"; do
-    (( r <= SLURM_NTASKS )) || { echo "Increase --ntasks for $r ranks" >&2; exit 1; }
+    (( r <= (cores_per_node / fixed_threads) * nodes )) || {
+        echo "$r ranks x $fixed_threads threads exceed the allocated node capacity" >&2; exit 1;
+    }
 done
 
 {

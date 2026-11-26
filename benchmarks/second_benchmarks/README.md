@@ -120,9 +120,11 @@ Q25 e Q75 dei **tempi originali** per ogni configurazione.
 
 ## Risorse e personalizzazione
 
-Il job predefinito richiede un nodo esclusivo, 4 task e 8 CPU/task: 32 CPU
-richieste, con il resto del nodo escluso da altri job. I singoli step usano solo
-le CPU necessarie e fissano l'affinità ai core. Il limite temporale iniziale è
+Il job predefinito riserva un nodo esclusivo completo, richiedendo 1 task con
+288 CPU e tutta la memoria del nodo. Questa è la prenotazione dell'hardware:
+ogni `srun` imposta poi autonomamente rank e thread della singola misura.
+I singoli step usano solo le CPU necessarie e fissano l'affinità ai core.
+Il limite temporale iniziale è
 un'ora, da adeguare dopo le prime misure.
 Non avendo eseguito la suite, non è una stima della durata.
 Lo scaling MPI predefinito è **intra-nodo**: non misura la rete fra nodi.
@@ -148,7 +150,9 @@ sbatch --account=<account> benchmarks/second_benchmarks/suite.slurm
 ```
 
 Entrambe le liste di risorse devono contenere 1 e almeno due punti distinti per
-i grafici. Adeguare `--ntasks` e `--cpus-per-task` ai massimi delle liste.
+i grafici. La verifica delle risorse controlla separatamente che un processo
+con il massimo numero di thread stia in un nodo e che ogni punto MPI con
+`FIXED_THREADS` stia nei core allocati. Non moltiplica i massimi dei due sweep.
 Il solver base richiede `ny` divisibile per i rank: lo script controlla questo
 vincolo prima di lanciare i benchmark. Con potenze di due nelle liste e `WEAK_N`
 potenza di due sufficientemente grande si evitano problemi di divisibilità.
@@ -159,8 +163,8 @@ il warm-up basti, confrontare job separati con warm-up più lungo.
 ### Campagna estesa su un nodo Grace-Hopper
 
 Ogni nodo Daint GH200 ha quattro CPU Grace da 72 core (288 core complessivi).
-La configurazione seguente esplora fino a 72 thread per processo e poi 1/2/4
-processi con 72 thread ciascuno, fino a 288 core. La distribuzione `block:block`
+La configurazione seguente esplora fino a 72 thread su un processo e poi fino
+a 64 processi con 4 thread ciascuno, fino a 256 core. La distribuzione `block:block`
 con affinità ai core cerca di mantenere vicini i core di ciascun rank; verificare
 il posizionamento effettivo nelle righe `placement` del log e in `hardware.txt`.
 Non si assume che un rank corrisponda necessariamente a un socket senza questo
@@ -169,14 +173,14 @@ controllo. Nel weak scaling dei thread la griglia più grande ha 512²×72 celle
 ```bash
 export SIZES="128 256 512 1024 2048 4096"
 export THREAD_COUNTS="1 2 4 8 16 32 64 72"
-export RANK_COUNTS="1 2 4"
-export FIXED_THREADS=72
+export RANK_COUNTS="1 2 4 8 16 32 64"
+export FIXED_THREADS=4
 export STRONG_N=4096 WEAK_N=512
 export WARMUP_RUNS=2 WARMUP_STEPS=20
 export STEPS=200 REPEATS=9
 
-sbatch --account=pde-on-gpu-2026 --nodes=1 \
-    --ntasks=4 --cpus-per-task=72 --time=04:00:00 \
+sbatch --uenv-passthrough=ignore --account=pde-on-gpu-2026 --nodes=1 \
+    --ntasks=1 --cpus-per-task=288 --exclusive --mem=0 --time=04:00:00 \
     benchmarks/second_benchmarks/suite.slurm
 ```
 
@@ -184,11 +188,12 @@ Le quattro ore sono un limite richiesto, non una durata misurata; adeguarlo ai
 limiti dell'account e ai primi tempi osservati. La suite non è stata eseguita.
 Usare gli stessi Project/Manifest e la stessa versione Julia per tutta la
 campagna; non eseguire `Pkg.update()` tra job confrontati.
-Si richiedono 4×72 CPU anche se alcune fasi ne usano meno. In generale
-`--ntasks` deve coprire il massimo numero di rank e `--cpus-per-task` il massimo
-numero di thread tra `THREAD_COUNTS` e `FIXED_THREADS`; il prodotto deve rientrare
-nei core dei nodi richiesti. Cambiare solo gli `export` non ridimensiona
-automaticamente l'allocazione Slurm.
+La prenotazione `1×288` non limita i benchmark a un processo: gli step possono
+ridistribuire i core in `1×72`, `64×4` o altre configurazioni che rientrano
+nel nodo. Gli step sono sequenziali, quindi i due massimi non si sommano.
+Le CPU riservate restano 288 anche nelle fasi che ne usano meno. Cambiare gli
+`export` cambia gli step, non la prenotazione del nodo. Non usare
+`--ntasks=64 --cpus-per-task=72`: richiederebbe 4608 core.
 
 Fonti hardware: [Daint](https://docs.cscs.ch/clusters/daint/) e
 [Alps hardware](https://docs.cscs.ch/alps/hardware/).
