@@ -1,3 +1,12 @@
+# Analytical Stoker solution for a planar dam break on a flat bed.
+
+# When run directly, simulates the naive src/ShallowWater2D.jl solver on a
+# 255 x 255 grid to t=8 and prints numerical errors and volume diagnostics:
+#   julia --project tests/stoker_validation.jl
+
+
+module StokerValidation
+
 using Printf
 
 include(joinpath(@__DIR__, "..", "src", "ShallowWater2D.jl"))
@@ -156,4 +165,8 @@ function run_stoker_validation()
     return nothing
 end
 
-run_stoker_validation()
+end # module StokerValidation
+
+if abspath(PROGRAM_FILE) == @__FILE__
+    StokerValidation.run_stoker_validation()
+end
