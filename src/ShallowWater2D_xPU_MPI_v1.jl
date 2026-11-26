@@ -14,10 +14,10 @@ end
 
 using ParallelStencil
 @static if USE_GPU
-    @init_parallel_stencil(CUDA, Float64, 2, inbounds=false) # set to true when it works
+    @init_parallel_stencil(CUDA, Float64, 2, inbounds=true) 
     CUDA.allowscalar(false)
 else
-    @init_parallel_stencil(Threads, Float64, 2, inbounds=false) # set to true when it works
+    @init_parallel_stencil(Threads, Float64, 2, inbounds=true) 
 end
 
 using MPI

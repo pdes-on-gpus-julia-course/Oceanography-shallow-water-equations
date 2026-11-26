@@ -7,10 +7,10 @@ const USE_GPU = parse(Bool, get(ENV, "USE_GPU", "false"))
 end
 using ParallelStencil
 @static if USE_GPU
-    @init_parallel_stencil(CUDA, Float64, 2, inbounds=false)
+    @init_parallel_stencil(CUDA, Float64, 2, inbounds=true)
     CUDA.allowscalar(false)
 else
-    @init_parallel_stencil(Threads, Float64, 2, inbounds=false)
+    @init_parallel_stencil(Threads, Float64, 2, inbounds=true)
 end
 using MPI
 using ImplicitGlobalGrid
