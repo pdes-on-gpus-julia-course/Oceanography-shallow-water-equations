@@ -1,0 +1,112 @@
+#!/bin/bash -l
+# Submit from the repository root; supply account/partition for your ALPS system.
+#SBATCH --job-name=swe_second
+#SBATCH --output=swe_second.%j.out
+#SBATCH --error=swe_second.%j.err
+#SBATCH --nodes=1
+#SBATCH --ntasks=4
+#SBATCH --cpus-per-task=8
+#SBATCH --exclusive
+#SBATCH --time=01:00:00
+set -euo pipefail
+cd "${SLURM_SUBMIT_DIR:?Submit from the repository root}"
+
+# Edit these lists or override through sbatch --export=ALL,...
+read -ra sizes <<< "${SIZES:-128 256 512 1024 2048}"
+read -ra thread_counts <<< "${THREAD_COUNTS:-1 2 4 8}"
+read -ra rank_counts <<< "${RANK_COUNTS:-1 2 4}"
+fixed_threads="${FIXED_THREADS:-4}"
+strong_n="${STRONG_N:-1024}"
+weak_n="${WEAK_N:-512}"
+export STEPS="${STEPS:-100}" WARMUP_STEPS="${WARMUP_STEPS:-10}"
+export WARMUP_RUNS="${WARMUP_RUNS:-2}" REPEATS="${REPEATS:-7}"
+export USE_GPU=false USE_MPI=true HIDE_COMMUNICATION=false
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+# Keep the uenv/view already used by this repository configurable.
+uenv="${JULIA_UENV:-julia/26.3:v1}"
+view="${JULIA_VIEW:-juliaup}"
+out="benchmarks/second_benchmarks/results/${SLURM_JOB_ID}"
+mkdir -p "$out"
+[[ ! -e "$out/samples.csv" ]] || { echo "Existing samples.csv: use a fresh job" >&2; exit 1; }
+
+positive() { [[ "$1" =~ ^[1-9][0-9]*$ ]] || { echo "Expected positive integer: $1" >&2; exit 1; }; }
+for value in "${sizes[@]}" "${thread_counts[@]}" "${rank_counts[@]}" \
+             "$fixed_threads" "$strong_n" "$weak_n" "$STEPS" "$WARMUP_STEPS" "$WARMUP_RUNS" "$REPEATS"; do
+    positive "$value"
+done
+(( REPEATS >= 4 )) || { echo "REPEATS must be >= 4" >&2; exit 1; }
+[[ " ${thread_counts[*]} " == *" 1 "* && " ${rank_counts[*]} " == *" 1 "* ]] || {
+    echo "Both scaling lists must include the baseline 1" >&2; exit 1;
+}
+for r in "${rank_counts[@]}"; do
+    (( strong_n % r == 0 && strong_n / r >= 3 )) || {
+        echo "STRONG_N must be divisible by each rank count, with >=3 rows/rank" >&2; exit 1;
+    }
+done
+
+# Weak scaling: factor workers into a nearly square integer rectangle.
+# Exactly nx*ny = WEAK_N^2 * workers, without sqrt rounding.
+weak_grid() {
+    local workers="$1" a=1 d
+    for ((d=1; d*d<=workers; d++)); do
+        (( workers % d != 0 )) || a="$d"
+    done
+    weak_nx=$((weak_n * a))
+    weak_ny=$((weak_n * (workers / a)))
+}
+for r in "${rank_counts[@]}"; do
+    weak_grid "$r"
+    (( weak_ny % r == 0 && weak_ny / r >= 3 )) || {
+        echo "WEAK_N incompatible with rank count $r for the slab solver" >&2; exit 1;
+    }
+done
+for t in "${thread_counts[@]}" "$fixed_threads"; do
+    (( t <= SLURM_CPUS_PER_TASK )) || { echo "Increase --cpus-per-task for $t threads" >&2; exit 1; }
+done
+for r in "${rank_counts[@]}"; do
+    (( r <= SLURM_NTASKS )) || { echo "Increase --ntasks for $r ranks" >&2; exit 1; }
+done
+
+{
+    date -u
+    git rev-parse HEAD
+    git status --short
+    printf 'uenv=%s view=%s\n' "$uenv" "$view"
+    printf 'sizes=%s threads=%s ranks=%s fixed_threads=%s strong_n=%s weak_n=%s\n' \
+        "${sizes[*]}" "${thread_counts[*]}" "${rank_counts[*]}" "$fixed_threads" "$strong_n" "$weak_n"
+    printf 'steps=%s warmup_steps=%s warmup_runs=%s repeats=%s\n' "$STEPS" "$WARMUP_STEPS" "$WARMUP_RUNS" "$REPEATS"
+    scontrol show job "$SLURM_JOB_ID"
+} > "$out/metadata.txt"
+git diff HEAD -- src scripts Project.toml > "$out/source.diff"
+cp Project.toml "$out/"
+if [[ -f Manifest.toml ]]; then cp Manifest.toml "$out/"; fi
+cp benchmarks/second_benchmarks/{suite.slurm,benchmark.jl,plot.py} "$out/"
+
+run() {
+    local solver="$1" experiment="$2" nx="$3" ny="$4" ranks="$5" threads="$6"
+    srun --uenv="$uenv" --view="$view" --exact \
+        --nodes="1-${SLURM_JOB_NUM_NODES}" --distribution=block:block \
+        --ntasks="$ranks" --cpus-per-task="$threads" --cpu-bind=cores \
+        julia --project=. --startup-file=no -t "$threads" \
+        benchmarks/second_benchmarks/benchmark.jl \
+        "$solver" "$experiment" "$nx" "$ny" "$ranks" "$out/samples.csv"
+}
+
+for n in "${sizes[@]}"; do
+    for solver in serial base v1; do run "$solver" size "$n" "$n" 1 1; done
+done
+for t in "${thread_counts[@]}"; do
+    weak_grid "$t"
+    for solver in base v1; do
+        run "$solver" strong_threads "$strong_n" "$strong_n" 1 "$t"
+        run "$solver" weak_threads "$weak_nx" "$weak_ny" 1 "$t"
+    done
+done
+for r in "${rank_counts[@]}"; do
+    weak_grid "$r"
+    for solver in base v1; do
+        run "$solver" strong_mpi "$strong_n" "$strong_n" "$r" "$fixed_threads"
+        run "$solver" weak_mpi "$weak_nx" "$weak_ny" "$r" "$fixed_threads"
+    done
+done
+echo "Samples: $out/samples.csv"
