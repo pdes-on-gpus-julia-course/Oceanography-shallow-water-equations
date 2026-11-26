@@ -1,5 +1,12 @@
 # Parallelization notes
 
+Current layout: `tests/runtests.jl` validates the base solver and
+`tests/runtests_v1.jl` validates v1. Both run analytical Stoker, lake-at-rest,
+conservation, halo and serial-equivalence checks through `tests/support/`.
+The serial reference is the actual `src/ShallowWater2D.jl`; no duplicate is stored.
+Benchmark tools now live in `benchmarks/` and accept `SOLVER_VERSION=base|v1`.
+The measurements and local validation results below describe the original branch.
+
 The code follows [lecture 6](https://pde-on-gpu.vaw.ethz.ch/part2_solving_pdes_on_gpus/lecture06/)
 and [lecture 8](https://pde-on-gpu.vaw.ethz.ch/part3_multi_gpu_computing/lecture08/).
 The model is 2D. The equations, upwind discretization, CFL condition and wall conditions are unchanged.
@@ -12,9 +19,9 @@ The model is 2D. The equations, upwind discretization, CFL condition and wall co
 - `scripts/initial_conditions.jl`: initialize on the CPU and copy to the selected backend.
 - `scripts/run_case.jl`: MPI diagnostics and plotting on rank 0.
 - `scripts/parameters.jl`: the original defaults, moved out of `run_case.jl`.
-- `scripts/benchmark.jl`, `scripts/compare_benchmarks.jl`: timings, CSV output and scaling comparisons.
-- `tests/serial_reference.jl`: original solver, with only its module name changed and a comment added.
-- `tests/runtests.jl`, `tests/visualization_smoke.jl`: numerical and video checks.
+- `benchmarks/benchmark.jl`, `benchmarks/compare_benchmarks.jl`: timings, CSV output and scaling comparisons.
+- `tests/stoker_validation.jl`: analytical Stoker solution and standalone naive-solver validation.
+- `tests/runtests.jl`, `tests/runtests_v1.jl`: version-specific numerical checks.
 - `slurm/cpu.slurm`, `slurm/gpu.slurm`, `slurm/mpi_gpu.slurm`, `slurm/benchmark.slurm`: Daint jobs.
 - `benchmarks/local_cpu1.csv`, `benchmarks/local_cpu4.csv`, `benchmarks/local_mpi2.csv`: measured results.
 - `README.md`, `firstversion/explanation.md`, `PARALLELIZATION_CHANGES.md`: project notes.
@@ -126,14 +133,16 @@ From the project root:
 julia --project -e 'using Pkg; Pkg.instantiate()'
 USE_GPU=false julia --project -t 4 tests/runtests.jl
 USE_GPU=false USE_MPI=true mpiexecjl --project=. -n 4 julia --project=. tests/runtests.jl
-USE_GPU=false julia --project tests/visualization_smoke.jl
+USE_GPU=false julia --project -t 4 tests/runtests_v1.jl
 USE_GPU=false julia --project -t 4 scripts/dam_break.jl
 ```
 
 For simulations use `scripts/dam_break.jl`, `scripts/lake_rest.jl` or `scripts/planar_dam_break.jl`.
 `NX, NY` override resolution; `DO_VISU=false` disables video frames.
-Tests use a separate `31x36` grid; `TEST_NX, TEST_NY` override it.
-The video smoke test uses shared `videos/visualization_smoke.mp4` unless `VISUALIZATION_TEST_OUTPUT` is set.
+The base regression suite defaults to `31 x (12*ranks)`; `TEST_NX, TEST_NY`
+override it. V1 tests divisible, nondivisible and small blocks for the current
+process grid. Both runners additionally test Stoker at `128 x (4*ranks)` to `t=2`.
+The numerical suites do not generate videos. Use the case scripts to inspect visualization.
 
 On Daint, start the uenv from a Bash terminal in the project directory on scratch:
 
@@ -169,6 +178,6 @@ NX=1024 NY=1024 NT=100 sbatch "${site[@]}" -N1 -n4 --ntasks-per-node=4 --gpus-pe
 ```
 
 The benchmark job runs its tests before timing and saves CSVs in `benchmarks/JOB_ID/`.
-Use `CPU_THREADS > 1` for the CPU comparison. To run another case or the video check,
+Use `CPU_THREADS > 1` for the CPU comparison. To run another simulation case,
 pass its script path after a Slurm script. Daint uses `srun` and the uenv's MPI;
 GPU jobs set `MPICH_GPU_SUPPORT_ENABLED=1`, `IGG_CUDAAWARE_MPI=1` and one GPU per task.

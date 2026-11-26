@@ -4,18 +4,87 @@ Project for ETH Zürich's [PDE-on-GPU course](https://pde-on-gpu.vaw.ethz.ch/).
 The model is 2D, with a staggered C-grid, upwind advection and explicit time stepping.
 `src/ShallowWater2D.jl` contains the original serial solver.
 `src/ShallowWater2D_xPU_MPI.jl` contains the parallel solver used by the case and benchmark scripts.
-ParallelStencil runs the same kernels on CPU threads or CUDA GPUs. MPI splits the domain into y-slabs.
+`src/ShallowWater2D_xPU_MPI_v1.jl` is the newer solver with a Cartesian 2D process grid.
+ParallelStencil runs the same kernels on CPU threads or CUDA GPUs.
+The base solver splits the domain into y-slabs.
 
 From the project directory:
 
 ```bash
-julia --project -e 'using Pkg; Pkg.instantiate()'
+julia --project -e 'using Pkg; Pkg.resolve(); Pkg.instantiate()'
 USE_GPU=false julia --project -t 4 scripts/dam_break.jl
 USE_GPU=false julia --project -t 4 tests/runtests.jl
 ```
 
 The other cases are `scripts/lake_rest.jl` and `scripts/planar_dam_break.jl`.
 CairoMakie saves the animations in `videos/`.
+
+The local `Manifest.toml` is ignored by Git. After updating the repository,
+run the setup command above to align an older local manifest with Project.toml.
+MPI and ImplicitGlobalGrid are required dependencies of both xPU/MPI solvers,
+even when tests run with `--no-mpi`; that flag disables distributed execution.
+
+## Tests
+
+Run the runner corresponding to the solver being changed:
+
+```bash
+julia --project -t 4 tests/runtests.jl --cpu --no-mpi
+julia --project -t 4 tests/runtests_v1.jl --cpu --no-mpi
+julia --project -t 1 tests/runtests_v1.jl --cpu --mpi --ranks 4
+julia --project -t 1 tests/runtests_v1.jl --cpu --mpi --ranks 4 --hide-communication
+julia --project tests/runtests_v1.jl --help
+```
+
+These commands work in PowerShell and Bash. The runner invokes MPI.jl's launcher
+automatically and preserves the active Julia project and threads per rank.
+`--gpu` selects CUDA; `--no-hide-communication` disables hiding explicitly.
+Environment variables remain defaults for omitted flags. Under an existing
+MPI/Slurm launcher no extra ranks are launched.
+
+The flags are identical for `runtests.jl` and `runtests_v1.jl`. For example,
+run either solver on a custom global regression grid with custom boundary widths:
+
+```bash
+julia --project -t 1 tests/runtests.jl --cpu --mpi --ranks 4 --hide-communication --nx 64 --ny 64 --steps 50 --boundary-width 4 4
+julia --project -t 1 tests/runtests_v1.jl --cpu --mpi --ranks 4 --hide-communication --nx 64 --ny 64 --steps 50 --boundary-width 4 4
+```
+
+`--nx`, `--ny` and `--steps` customize the regression cases. Without grid flags,
+the runner chooses its standard grids (including uneven blocks for v1).
+Analytical Stoker keeps 128 columns and final time 2 for consistent error checks;
+its row count accommodates ranks and the selected boundary width.
+`--boundary-width` defaults to the chosen solver's setting. The base solver
+requires `ny` divisible by ranks; v1 distributes remainder cells in both directions.
+The naive solver's standalone `tests/stoker_validation.jl` needs no backend/MPI flags.
+
+Both runners check the analytical Stoker solution, lake at rest, positive finite
+depth, volume conservation, walls, halos, gathering and agreement with the naive
+solver. Shared checks live in `tests/support/`, so new versions can reuse them.
+The serial reference is `src/ShallowWater2D.jl` itself.
+`tests/stoker_validation.jl` remains runnable on its own for the original
+naive-solver validation and exposes the analytical solution to both runners.
+Numerical tests do not write videos.
+
+## Performance measurements
+
+`benchmarks/benchmark.jl` measures iteration time and effective throughput,
+excluding ten warm-up steps and visualization. It writes a CSV when
+`BENCHMARK_CSV` is set. `SOLVER_VERSION` selects `base` (default) or `v1`.
+The solver versions are hypotheses about performance; measure before choosing.
+
+```bash
+SOLVER_VERSION=base BENCHMARK_CSV=benchmarks/base.csv julia --project -t 4 benchmarks/benchmark.jl
+SOLVER_VERSION=v1 BENCHMARK_CSV=benchmarks/v1.csv julia --project -t 4 benchmarks/benchmark.jl
+julia --project benchmarks/compare_benchmarks.jl benchmarks/base.csv benchmarks/v1.csv
+```
+
+`compare_benchmarks.jl` reports speedup between solvers with matching resources,
+or speedup and efficiency relative to a one-worker baseline for scaling tests.
+Historical `local_cpu*.csv` and `local_mpi2.csv` contain base-solver measurements.
+The simulation scripts in `scripts/` are independent of these measurements:
+`run_case.jl` drives the time loop, `parameters.jl` supplies defaults,
+`initial_conditions.jl` initializes fields and `visualize.jl` writes animations.
 
 See [parallelization notes](PARALLELIZATION_CHANGES.md) for GPU/MPI commands, tests and timings,
 and [the numerical method](firstversion/explanation.md) for the discretization.
