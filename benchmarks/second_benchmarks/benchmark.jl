@@ -1,7 +1,9 @@
 # One configuration per Julia process. Launched by suite.slurm, on CPU only.
 using Printf
 using LinearAlgebra
+using Sockets: gethostname
 BLAS.set_num_threads(1)
+Sys.ARCH == :aarch64 || error("This suite targets the ARM Grace CPUs on Daint GH200 nodes")
 
 length(ARGS) == 6 || error("Usage: benchmark.jl solver experiment nx ny ranks output.csv")
 const SOLVER_VERSION = ARGS[1]
@@ -37,6 +39,12 @@ function benchmark()
         !serial && grid.nprocs != ranks && error("MPI size differs from requested ranks")
         root = serial || grid.me == 0
         root && println("Julia $VERSION; CPU $(Sys.CPU_NAME); solver=$SOLVER_VERSION")
+        rank = serial ? 0 : grid.me
+        affinity = join(filter(line -> startswith(line, "Cpus_allowed_list:"),
+                               readlines("/proc/self/status")), " ")
+        println("placement: experiment=$EXPERIMENT solver=$SOLVER_VERSION rank=$rank " *
+                "node=$(gethostname()) threads=$(Threads.nthreads()) $affinity")
+        root && !serial && println("MPI library: ", MPI.Get_library_version())
         sync() = serial ? nothing : Solver.synchronize_backend()
         barrier() = serial ? nothing : MPI.Barrier(grid.comm)
         vol() = serial ? sum(state.h) * grid.dx * grid.dy : Solver.volume(state, grid)

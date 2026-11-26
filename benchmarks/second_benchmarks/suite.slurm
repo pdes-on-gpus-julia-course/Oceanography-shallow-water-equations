@@ -1,9 +1,11 @@
 #!/bin/bash -l
-# Submit from the repository root; supply account/partition for your ALPS system.
+# CPU benchmarks on Daint GH200 nodes (NVIDIA Grace); supply your account.
 #SBATCH --job-name=swe_second
 #SBATCH --output=swe_second.%j.out
 #SBATCH --error=swe_second.%j.err
 #SBATCH --nodes=1
+#SBATCH --constraint=gpu
+#SBATCH --hint=nomultithread
 #SBATCH --ntasks=4
 #SBATCH --cpus-per-task=8
 #SBATCH --exclusive
@@ -22,6 +24,7 @@ export STEPS="${STEPS:-100}" WARMUP_STEPS="${WARMUP_STEPS:-10}"
 export WARMUP_RUNS="${WARMUP_RUNS:-2}" REPEATS="${REPEATS:-7}"
 export USE_GPU=false USE_MPI=true HIDE_COMMUNICATION=false
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+# All kernels run on the Grace CPU, even though Slurm selects a GPU-equipped node.
 # Keep the uenv/view already used by this repository configurable.
 uenv="${JULIA_UENV:-julia/26.3:v1}"
 view="${JULIA_VIEW:-juliaup}"
@@ -77,6 +80,10 @@ done
     printf 'steps=%s warmup_steps=%s warmup_runs=%s repeats=%s\n' "$STEPS" "$WARMUP_STEPS" "$WARMUP_RUNS" "$REPEATS"
     scontrol show job "$SLURM_JOB_ID"
 } > "$out/metadata.txt"
+{
+    hostname
+    lscpu
+} > "$out/hardware.txt"
 git diff HEAD -- src scripts Project.toml > "$out/source.diff"
 cp Project.toml "$out/"
 if [[ -f Manifest.toml ]]; then cp Manifest.toml "$out/"; fi

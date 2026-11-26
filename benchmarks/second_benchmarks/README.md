@@ -9,6 +9,16 @@ hiding è disattivato per mantenere una configurazione unica e semplice.
 I thread Julia non sono una risorsa di calcolo equivalente sulle GPU: questi
 cinque esperimenti non sono benchmark CUDA.
 
+Il target è **Daint GH200, CPU NVIDIA Grace ARM**: il job seleziona i nodi con
+`--constraint=gpu`, ma `USE_GPU=false` è imposto sia nel job sia nel driver Julia.
+`gpu` descrive il nodo da allocare, non il backend del solver. Il driver rifiuta
+architetture diverse da ARM aarch64; questo controllo da solo non identifica il
+modello Grace: il tipo di nodo è determinato dall'esecuzione su Daint GH200.
+Slurm sceglie il nodo fisico; non si forza un hostname specifico. Tutti i punti
+del job predefinito girano sullo stesso nodo esclusivo. Il modello CPU e la
+topologia sono salvati in `hardware.txt`; il log Slurm registra per ogni rank
+hostname, thread e lista dei core consentiti, oltre alla versione Julia e MPI.
+
 ## File e utilizzo
 
 - `suite.slurm`: lancia tutti i punti in sequenza, senza esecuzioni concorrenti.
@@ -22,9 +32,10 @@ compatibile con `srun` come per gli altri job del progetto:
 sbatch --account=<account> benchmarks/second_benchmarks/suite.slurm
 ```
 
-Aggiungere partizione/vincoli richiesti dal proprio sistema. Lo script riprende
-`--uenv=julia/26.3:v1 --view=juliaup` dai job esistenti; non ne è stata verificata
-la disponibilità sul cluster. Si possono cambiare con `JULIA_UENV` e `JULIA_VIEW`.
+Aggiungere la partizione se richiesta dalla propria allocazione Daint.
+Lo script usa `--uenv=julia/26.3:v1 --view=juliaup`, già disponibile nella
+sessione Daint utilizzata per questo progetto. Si possono cambiare con
+`JULIA_UENV` e `JULIA_VIEW`, mantenendoli uguali tra job da confrontare.
 Non installa pacchetti e non esegue automaticamente la suite numerica dei test.
 
 I dati vanno in `benchmarks/second_benchmarks/results/<job-id>/samples.csv`.
@@ -144,6 +155,43 @@ potenza di due sufficientemente grande si evitano problemi di divisibilità.
 Non cambiare numero di passi tra punti dello stesso confronto. Se i tempi sono
 troppo brevi o rumorosi, aumentare `STEPS` per l'intera suite; per verificare che
 il warm-up basti, confrontare job separati con warm-up più lungo.
+
+### Campagna estesa su un nodo Grace-Hopper
+
+Ogni nodo Daint GH200 ha quattro CPU Grace da 72 core (288 core complessivi).
+La configurazione seguente esplora fino a 72 thread per processo e poi 1/2/4
+processi con 72 thread ciascuno, fino a 288 core. La distribuzione `block:block`
+con affinità ai core cerca di mantenere vicini i core di ciascun rank; verificare
+il posizionamento effettivo nelle righe `placement` del log e in `hardware.txt`.
+Non si assume che un rank corrisponda necessariamente a un socket senza questo
+controllo. Nel weak scaling dei thread la griglia più grande ha 512²×72 celle.
+
+```bash
+export SIZES="128 256 512 1024 2048 4096"
+export THREAD_COUNTS="1 2 4 8 16 32 64 72"
+export RANK_COUNTS="1 2 4"
+export FIXED_THREADS=72
+export STRONG_N=4096 WEAK_N=512
+export WARMUP_RUNS=2 WARMUP_STEPS=20
+export STEPS=200 REPEATS=9
+
+sbatch --account=pde-on-gpu-2026 --nodes=1 \
+    --ntasks=4 --cpus-per-task=72 --time=04:00:00 \
+    benchmarks/second_benchmarks/suite.slurm
+```
+
+Le quattro ore sono un limite richiesto, non una durata misurata; adeguarlo ai
+limiti dell'account e ai primi tempi osservati. La suite non è stata eseguita.
+Usare gli stessi Project/Manifest e la stessa versione Julia per tutta la
+campagna; non eseguire `Pkg.update()` tra job confrontati.
+Si richiedono 4×72 CPU anche se alcune fasi ne usano meno. In generale
+`--ntasks` deve coprire il massimo numero di rank e `--cpus-per-task` il massimo
+numero di thread tra `THREAD_COUNTS` e `FIXED_THREADS`; il prodotto deve rientrare
+nei core dei nodi richiesti. Cambiare solo gli `export` non ridimensiona
+automaticamente l'allocazione Slurm.
+
+Fonti hardware: [Daint](https://docs.cscs.ch/clusters/daint/) e
+[Alps hardware](https://docs.cscs.ch/alps/hardware/).
 
 ## Valutazione dei vecchi benchmark
 
