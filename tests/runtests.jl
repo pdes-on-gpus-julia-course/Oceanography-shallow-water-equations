@@ -2,9 +2,11 @@
 # Runs the shared numerical checks:
 # lake at rest, dam breaks, signed velocities, volume conservation, walls, halos,
 # gathering, equivalence with the actual naive solver, and analytical Stoker.
+# --hide-communication also checks flux send values using the real splitter.
 
 # Default regression grid: 31 x (12 * ranks), up to 50 steps or t=8.
-# Stoker uses 128 columns and runs to t=2; --nx/--ny/--steps affect regression only.
+# Stoker defaults to nx=128, t=2; --stoker-full selects nx=255, t=8 and exact-norm L1 checks.
+# --nx/--ny/--steps affect regression only; --verbose prints Stoker diagnostics.
 
 # Examples (run from the repository root):
 #   julia --project -t 4 tests/runtests.jl --cpu --no-mpi

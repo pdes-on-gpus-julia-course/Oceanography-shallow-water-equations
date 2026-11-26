@@ -193,6 +193,16 @@ end
     return nothing
 end
 
+# Share the real flux kernel and its hiding ranges with the numerical tests.
+flux_ranges(state) = (1:size(state.h, 1), 1:(size(state.h, 2)-1), 1:1)
+
+function launch_fluxes!(qx, qy, state, grid, ranges)
+    nx, ny = size(state.h)
+    @parallel ranges update_q!(qx, qy, state.Vx, state.Vy, state.h,
+        nx, ny, grid.jlo, grid.jhi, grid.bottom, grid.top)
+    return nothing
+end
+
 @parallel_indices (ix, iy) function update_surface!(ζ, h, B)
     ζ[ix, iy] = h[ix, iy] + B[ix, iy]
     return nothing
@@ -224,17 +234,19 @@ end
 
     if grid.hide_communication
         # Only q is being written here. The velocity kernels have completed.
+        # The GPU range splitter needs three entries; 1:1 keeps the launch 2D.
+        ranges_q = flux_ranges(state)
         @hide_communication bw begin
-            @parallel (1:nx, 1:ny-1) update_q!(qx, qy, Vx, Vy, h, nx, ny, jlo, jhi, bottom, top)
+            @parallel ranges_q update_q!(qx, qy, Vx, Vy, h, nx, ny, jlo, jhi, bottom, top)
             update_halo!(qx, qy, Vx, Vy)
         end
         # h reads only completed discharges; each thread writes one cell.
         @hide_communication bw begin
-            @parallel (1:nx, 1:ny) update_h!(h, qx, qy, Δt, _dx, _dy, nx, jlo, jhi)
+            @parallel (1:nx, 1:ny, 1:1) update_h!(h, qx, qy, Δt, _dx, _dy, nx, jlo, jhi)
             update_halo!(h)
         end
     else
-        @parallel (1:nx, 1:ny) update_q!(qx, qy, Vx, Vy, h, nx, ny, jlo, jhi, bottom, top)
+        launch_fluxes!(qx, qy, state, grid, (1:nx, 1:ny, 1:1))
         if grid.use_mpi
             update_halo!(qx, qy, Vx, Vy)
         end

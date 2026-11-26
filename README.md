@@ -88,4 +88,17 @@ The simulation scripts in `scripts/` are independent of these measurements:
 
 See [parallelization notes](PARALLELIZATION_CHANGES.md) for GPU/MPI commands, tests and timings,
 and [the numerical method](firstversion/explanation.md) for the discretization.
-GPU and Daint runs still need checking; the recorded results are from local CPU runs.
+
+Daint GPU results, calculated from [benchmarks/gpu](benchmarks/gpu/) and
+[benchmarks/gpu-large](benchmarks/gpu-large/), relative to one GPU at each size:
+
+| Global grid | Steps | Run | Speedup | Efficiency |
+| --- | ---: | --- | ---: | ---: |
+| 1024×1024 | 100 | 1 GPU | 1.0000× | 100.00% |
+| 1024×1024 | 100 | 4 GPUs, MPI | 0.5552× | 13.88% |
+| 1024×1024 | 100 | 4 GPUs, MPI + hiding | 0.4875× | 12.19% |
+| 8192×8192 | 300 | 1 GPU | 1.0000× | 100.00% |
+| 8192×8192 | 300 | 4 GPUs, MPI | 3.0447× | 76.12% |
+| 8192×8192 | 300 | 4 GPUs, MPI + hiding | 3.3298× | 83.25% |
+
+The parallelization notes also contain the local CPU results and test status.

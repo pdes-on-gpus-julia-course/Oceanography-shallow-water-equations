@@ -1,13 +1,15 @@
 # Test for src/ShallowWater2D_xPU_MPI_v1.jl (Cartesian MPI 2D blocks).
 
-# Runs the same physical and serial-equivalence checks as runtests.jl, plus a
-# scalar check that the flux values to send are ready after boundary computation.
+# Runs the same physical and serial-equivalence checks as runtests.jl.
+# With --hide-communication, both runners check boundary-first flux readiness
+# using the real ParallelStencil splitter and the selected CPU/GPU backend.
 
 # Default regression grids for a Px x Py process grid: (8Px,10Py),
 # (8Px+1,10Py+1), and (4Px,4Py): divisible, remainder and small-block cases.
 
-# Regression runs up to 50 steps or t=8. Stoker runs separately to t=2 with
-# 128 columns; --nx/--ny/--steps customize regression cases only.
+# Regression runs up to 50 steps or t=8; --nx/--ny/--steps customize these cases only.
+# Stoker defaults to nx=128, t=2. Add --stoker-full for nx=255, t=8 and exact-norm
+# relative L1 checks; --verbose prints Stoker diagnostics during either preset.
 
 # Examples (run from the repository root):
 #   julia --project -t 4 tests/runtests_v1.jl --cpu --no-mpi
@@ -27,5 +29,4 @@ options = TestCLI.configure(ARGS, @__FILE__)
 include(joinpath(@__DIR__, "..", "src", "ShallowWater2D_xPU_MPI_v1.jl"))
 using .ShallowWater2D_xPU_MPI
 include(joinpath(@__DIR__, "support", "validation.jl"))
-include(joinpath(@__DIR__, "support", "boundary_partition_v1.jl"))
 run_validation(; version="v1", two_dimensional=true, options)

@@ -1,6 +1,7 @@
 # Shared command-line handling for runtests.jl and runtests_v1.jl.
 # Parses backend, MPI ranks, communication hiding, regression grid/step limits
 # and boundary widths. Flags override legacy environment-variable defaults.
+
 # configure() selects the backend before solver loading and returns the options
 # consumed directly by the shared numerical suite. If requested, it launches
 # MPI workers with the same Julia project and threads per rank, forwarding flags
@@ -24,13 +25,15 @@ Usage: julia --project [-t THREADS] tests/runtests[_v1].jl [OPTIONS]
   --ny N                   Global regression grid rows (default: automatic)
   --steps N                Maximum regression steps (default: 50)
   --boundary-width BX BY   Communication boundary widths (default: solver's)
+  --stoker-full            Extended Stoker check: nx=255, t=8, original L1 limits
+  --verbose                Print Stoker diagnostics every 10 steps
   -h, --help               Show this help
 
 Julia's -t option sets threads per rank. Existing USE_GPU, USE_MPI and
 HIDE_COMMUNICATION environment settings remain defaults for omitted flags.
 Under an external MPI launcher the runner uses the existing ranks.
-Grid/step options affect regression cases; analytical Stoker keeps its fixed
-128-column grid and t=2 so its error tolerances remain meaningful.
+Grid/step options affect regression cases. Stoker defaults to nx=128, t=2;
+--stoker-full selects nx=255, t=8. Each preset has its own error tolerances.
 """
 
 function positive_integer(value, flag; minimum=1)
@@ -47,6 +50,7 @@ function parse_options(args; env=ENV)
     nx = haskey(env, "TEST_NX") ? positive_integer(env["TEST_NX"], "TEST_NX"; minimum=3) : nothing
     ny = haskey(env, "TEST_NY") ? positive_integer(env["TEST_NY"], "TEST_NY"; minimum=3) : nothing
     steps, boundary_width = 50, nothing
+    stoker_full, verbose = false, false
     i = 1
     while i <= length(args)
         arg = args[i]
@@ -64,6 +68,10 @@ function parse_options(args; env=ENV)
             hide = true
         elseif arg == "--no-hide-communication"
             hide = false
+        elseif arg == "--stoker-full"
+            stoker_full = true
+        elseif arg == "--verbose"
+            verbose = true
         elseif arg in ("--ranks", "--nx", "--ny", "--steps")
             i < length(args) || error("$arg requires an integer value")
             i += 1
@@ -89,7 +97,8 @@ function parse_options(args; env=ENV)
         i += 1
     end
     hide && !mpi && error("--hide-communication requires --mpi (or USE_MPI=true)")
-    return (; help=false, gpu, mpi, hide, ranks, launch, worker, nx, ny, steps, boundary_width)
+    return (; help=false, gpu, mpi, hide, ranks, launch, worker, nx, ny, steps,
+            boundary_width, stoker_full, verbose)
 end
 
 function launch_mpi(options, args, script)
