@@ -2,9 +2,9 @@ using Printf
 solver_version = get(ENV, "SOLVER_VERSION", "base")
 solver_version in ("base", "v1") || error("SOLVER_VERSION must be base or v1")
 solver_file = solver_version == "v1" ? "ShallowWater2D_xPU_MPI_v1.jl" : "ShallowWater2D_xPU_MPI.jl"
-include(joinpath(@__DIR__, "..", "src", solver_file))
-include(joinpath(@__DIR__, "..", "scripts", "initial_conditions.jl"))
-include(joinpath(@__DIR__, "..", "scripts", "parameters.jl"))
+include(joinpath(@__DIR__, "..", "..", "src", solver_file))
+include(joinpath(@__DIR__, "..", "..", "scripts", "initial_conditions.jl"))
+include(joinpath(@__DIR__, "..", "..", "scripts", "parameters.jl"))
 using .ShallowWater2D_xPU_MPI
 using MPI
 
