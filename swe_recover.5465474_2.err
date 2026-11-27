@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "benchmarks/second_benchmarks/recover_5463815.py", line 124, in <module>
+    main()
+  File "benchmarks/second_benchmarks/recover_5463815.py", line 70, in main
+    sub = parser.add_subparsers(dest='command', required=True)
+  File "/usr/lib64/python3.6/argparse.py", line 1707, in add_subparsers
+    action = parsers_class(option_strings=[], **kwargs)
+TypeError: __init__() got an unexpected keyword argument 'required'

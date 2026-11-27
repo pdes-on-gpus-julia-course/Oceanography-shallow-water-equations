@@ -1,0 +1,62 @@
+Recovery environment verified
+Global grid: 4096x4098x1 (nprocs: 1, dims: 1x1x1; device support: none)
+Julia 1.12.7; CPU neoverse-v2; solver=base
+placement: experiment=strong_threads solver=base rank=0 node=nid005847 threads=32 Cpus_allowed_list:	0-31
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+strong_threads base 4096x4096 ranks=1 threads=32 sample=1 runtime=10.3189 s
+strong_threads base 4096x4096 ranks=1 threads=32 sample=2 runtime=10.343 s
+strong_threads base 4096x4096 ranks=1 threads=32 sample=3 runtime=10.4086 s
+strong_threads base 4096x4096 ranks=1 threads=32 sample=4 runtime=10.3022 s
+strong_threads base 4096x4096 ranks=1 threads=32 sample=5 runtime=10.2488 s
+strong_threads base 4096x4096 ranks=1 threads=32 sample=6 runtime=10.3189 s
+strong_threads base 4096x4096 ranks=1 threads=32 sample=7 runtime=10.2755 s
+strong_threads base 4096x4096 ranks=1 threads=32 sample=8 runtime=10.3559 s
+strong_threads base 4096x4096 ranks=1 threads=32 sample=9 runtime=10.552 s
+Global grid: 2048x4098x1 (nprocs: 1, dims: 1x1x1; device support: none)
+Julia 1.12.7; CPU neoverse-v2; solver=base
+placement: experiment=weak_threads solver=base rank=0 node=nid005847 threads=32 Cpus_allowed_list:	0-31
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+weak_threads base 2048x4096 ranks=1 threads=32 sample=1 runtime=4.97523 s
+weak_threads base 2048x4096 ranks=1 threads=32 sample=2 runtime=4.95056 s
+weak_threads base 2048x4096 ranks=1 threads=32 sample=3 runtime=4.953 s
+weak_threads base 2048x4096 ranks=1 threads=32 sample=4 runtime=4.93583 s
+weak_threads base 2048x4096 ranks=1 threads=32 sample=5 runtime=4.98177 s
+weak_threads base 2048x4096 ranks=1 threads=32 sample=6 runtime=5.04387 s
+weak_threads base 2048x4096 ranks=1 threads=32 sample=7 runtime=4.87185 s
+weak_threads base 2048x4096 ranks=1 threads=32 sample=8 runtime=4.90007 s
+weak_threads base 2048x4096 ranks=1 threads=32 sample=9 runtime=4.9306 s
+Global grid: 4098x4098x1 (nprocs: 1, dims: 1x1x1; device support: none)
+Julia 1.12.7; CPU neoverse-v2; solver=v1
+placement: experiment=strong_threads solver=v1 rank=0 node=nid005847 threads=32 Cpus_allowed_list:	0-31
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+strong_threads v1 4096x4096 ranks=1 threads=32 sample=1 runtime=15.0743 s
+strong_threads v1 4096x4096 ranks=1 threads=32 sample=2 runtime=15.0322 s
+strong_threads v1 4096x4096 ranks=1 threads=32 sample=3 runtime=15.2114 s
+strong_threads v1 4096x4096 ranks=1 threads=32 sample=4 runtime=15.2241 s
+strong_threads v1 4096x4096 ranks=1 threads=32 sample=5 runtime=15.0439 s
+strong_threads v1 4096x4096 ranks=1 threads=32 sample=6 runtime=15.0446 s
+strong_threads v1 4096x4096 ranks=1 threads=32 sample=7 runtime=15.2473 s
+strong_threads v1 4096x4096 ranks=1 threads=32 sample=8 runtime=15.1851 s
+strong_threads v1 4096x4096 ranks=1 threads=32 sample=9 runtime=15.0792 s
+Global grid: 2050x4098x1 (nprocs: 1, dims: 1x1x1; device support: none)
+Julia 1.12.7; CPU neoverse-v2; solver=v1
+placement: experiment=weak_threads solver=v1 rank=0 node=nid005847 threads=32 Cpus_allowed_list:	0-31
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+weak_threads v1 2048x4096 ranks=1 threads=32 sample=1 runtime=7.62469 s
+weak_threads v1 2048x4096 ranks=1 threads=32 sample=2 runtime=7.61162 s
+weak_threads v1 2048x4096 ranks=1 threads=32 sample=3 runtime=7.6432 s
+weak_threads v1 2048x4096 ranks=1 threads=32 sample=4 runtime=7.67894 s
+weak_threads v1 2048x4096 ranks=1 threads=32 sample=5 runtime=7.72597 s
+weak_threads v1 2048x4096 ranks=1 threads=32 sample=6 runtime=7.66061 s
+weak_threads v1 2048x4096 ranks=1 threads=32 sample=7 runtime=7.70072 s
+weak_threads v1 2048x4096 ranks=1 threads=32 sample=8 runtime=7.59677 s
+weak_threads v1 2048x4096 ranks=1 threads=32 sample=9 runtime=7.64716 s
+Samples: benchmarks/second_benchmarks/results/recovery_5463815/5465700_1/samples.csv

@@ -1,0 +1,4 @@
+base	strong_threads	4096	4096	1	64
+base	weak_threads	4096	4096	1	64
+v1	strong_threads	4096	4096	1	64
+v1	weak_threads	4096	4096	1	64

@@ -1,0 +1,70 @@
+Thu Nov 26 20:48:39 UTC 2026
+41fd3af17057519d5ed7764d3903528b10fbc148
+ M benchmarks/second_benchmarks/recover_5463815.py
+ M benchmarks/second_benchmarks/recover_5463815.slurm
+?? benchmarks/second_benchmarks/results/recovery_5463815/
+?? swe_recover.5465474_0.err
+?? swe_recover.5465474_0.out
+?? swe_recover.5465474_1.err
+?? swe_recover.5465474_1.out
+?? swe_recover.5465474_10.err
+?? swe_recover.5465474_10.out
+?? swe_recover.5465474_2.err
+?? swe_recover.5465474_2.out
+?? swe_recover.5465474_3.err
+?? swe_recover.5465474_3.out
+?? swe_recover.5465474_4.err
+?? swe_recover.5465474_4.out
+?? swe_recover.5465474_5.err
+?? swe_recover.5465474_5.out
+?? swe_recover.5465474_6.err
+?? swe_recover.5465474_6.out
+?? swe_recover.5465474_7.err
+?? swe_recover.5465474_7.out
+?? swe_recover.5465474_8.err
+?? swe_recover.5465474_8.out
+?? swe_recover.5465474_9.err
+?? swe_recover.5465474_9.out
+?? swe_recover.5465527_0.err
+?? swe_recover.5465527_0.out
+?? swe_recover.5465527_1.err
+?? swe_recover.5465527_1.out
+?? swe_recover.5465527_2.err
+?? swe_recover.5465527_2.out
+?? swe_recover.5465527_3.err
+?? swe_recover.5465527_3.out
+?? swe_recover.5465527_4.err
+?? swe_recover.5465527_4.out
+?? swe_recover.5465527_5.err
+?? swe_recover.5465527_5.out
+parent_job=5463815 uenv=julia/26.3:v1 view=juliaup
+steps=200 warmup_steps=20 warmup_runs=2 repeats=9
+JobId=5465627 ArrayJobId=5465527 ArrayTaskId=5 ArrayTaskThrottle=1 JobName=swe_recover
+   UserId=course_a5e89c0f(2581) GroupId=pde-on-gpu-2026(1616) MCS_label=N/A
+   Priority=171099 Nice=0 Account=pde-on-gpu-2026 QOS=normal
+   JobState=RUNNING Reason=None Dependency=(null)
+   Requeue=1 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0
+   RunTime=00:00:08 TimeLimit=04:00:00 TimeMin=N/A
+   SubmitTime=21:26:32 EligibleTime=21:48:31
+   AccrueTime=21:26:33
+   StartTime=21:48:31 EndTime=Tomorr 01:48 Deadline=N/A
+   SuspendTime=None SecsPreSuspend=0 LastSchedEval=21:48:31 Scheduler=Main
+   Partition=normal AllocNode:Sid=daint-ln004:166708
+   ReqNodeList=(null) ExcNodeList=(null)
+   NodeList=nid005338
+   BatchHost=nid005338
+   NumNodes=1 NumCPUs=288 NumTasks=1 CPUs/Task=288 ReqB:S:C:T=0:0:*:1
+   ReqTRES=cpu=288,mem=870000M,node=1,billing=288
+   AllocTRES=cpu=288,mem=870000M,node=1,billing=288,gres/gpu=4
+   Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*
+   MinCPUsNode=288 MinMemoryNode=0 MinTmpDiskNode=0
+   Features=gpu DelayBoot=00:00:00
+   OverSubscribe=NO Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null)
+   Command=/ritom/scratch/cscs/course_a5e89c0f/Oceanography-shallow-water-equations/benchmarks/second_benchmarks/recover_5463815.slurm
+   WorkDir=/ritom/scratch/cscs/course_a5e89c0f/Oceanography-shallow-water-equations
+   StdErr=/ritom/scratch/cscs/course_a5e89c0f/Oceanography-shallow-water-equations/swe_recover.5465527_5.err
+   StdIn=/dev/null
+   StdOut=/ritom/scratch/cscs/course_a5e89c0f/Oceanography-shallow-water-equations/swe_recover.5465527_5.out
+   TresPerTask=cpu=288
+   
+

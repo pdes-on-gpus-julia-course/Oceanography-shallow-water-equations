@@ -6,7 +6,6 @@
 #SBATCH --account=pde-on-gpu-2026
 #SBATCH --partition=normal
 #SBATCH --nodes=1
-#SBATCH --nodelist=nid006496
 #SBATCH --constraint=gpu
 #SBATCH --hint=nomultithread
 #SBATCH --ntasks=1
@@ -59,6 +58,14 @@ while read -r solver experiment nx ny ranks threads; do
         --ntasks="$ranks" --cpus-per-task="$threads" --cpu-bind=cores \
         julia --project=. --startup-file=no -t "$threads" \
         "$base/benchmark.jl" \
-        "$solver" "$experiment" "$nx" "$ny" "$ranks" "$out/samples.csv"
+        "$solver" "$experiment" "$nx" "$ny" "$ranks" "$out/samples.csv" < /dev/null
 done < "$out/cases.tsv"
+# Check completeness even when all srun commands exited successfully.
+expected_lines=$((1 + 9 * $(wc -l < "$out/cases.tsv")))
+actual_lines=$(wc -l < "$out/samples.csv")
+[[ "$actual_lines" -eq "$expected_lines" ]] || {
+    echo "Incomplete recovery: expected $expected_lines CSV lines, got $actual_lines" >&2
+    exit 1
+}
 echo "Samples: $out/samples.csv"
+
