@@ -92,6 +92,15 @@ simulation state unchanged; no source parsing or scalar kernel copy is used.
 
 ## Performance measurements
 
+The current CPU comparison of serial/base/v1/v2 is documented in
+[the second benchmark suite](benchmarks/second_benchmarks/README.md).
+Its preserved historical data is `benchmarks/second_benchmarks/results/5469044/samples.csv`, with
+the current runtime, scaling and serial-relative figures in
+`benchmarks/second_benchmarks/results/5469044/plots/`.
+The Slurm launcher accepts flags for grids, solvers, scaling, resources and
+communication hiding; every run starts independently in `results/JOB_ID/`.
+Plotting is a separate command and needs only the CSV, including on a local PC.
+
 `benchmarks/benchmark.jl` measures iteration time and effective throughput,
 excluding ten warm-up steps and visualization. It writes a CSV when
 `BENCHMARK_CSV` is set. `SOLVER_VERSION` selects `base` (default) or `v1`.

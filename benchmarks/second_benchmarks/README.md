@@ -1,353 +1,236 @@
-# Seconda suite di benchmark
+# Benchmark CPU con flag
 
-Questa suite usa **CPU**: i thread sono quelli Julia/ParallelStencil, mentre i
-processi sono rank MPI. Supporta serial, base, v1 e v2 in `src/` senza modificarli.
-Il caso è sempre `circular_dam_break`, con `initialize_circular_dam_break!` e i
-parametri di `scripts/parameters.jl`, incluso il fondale. Nessuna visualizzazione.
-Tutti i solver paralleli usano MPI anche con un solo rank; il communication
-hiding è disattivato per mantenere una configurazione unica e semplice.
-I thread Julia non sono una risorsa di calcolo equivalente sulle GPU: questi
-cinque esperimenti non sono benchmark CUDA.
+Quattro file operativi, nessun JSON e nessuna dipendenza da benchmark precedenti:
 
-Il target è **Daint GH200, CPU NVIDIA Grace ARM**: il job seleziona i nodi con
-`--constraint=gpu`, ma `USE_GPU=false` è imposto sia nel job sia nel driver Julia.
-`gpu` descrive il nodo da allocare, non il backend del solver. Il driver rifiuta
-architetture diverse da ARM aarch64; questo controllo da solo non identifica il
-modello Grace: il tipo di nodo è determinato dall'esecuzione su Daint GH200.
-Slurm sceglie il nodo fisico; non si forza un hostname specifico. Tutti i punti
-del job predefinito girano sullo stesso nodo esclusivo. Il modello CPU e la
-topologia sono salvati in `hardware.txt`; il log Slurm registra per ogni rank
-hostname, thread e lista dei core consentiti, oltre alla versione Julia e MPI.
+- benchmark.jl: misura una configurazione su CPU (serial, base, v1 o v2).
+- suite.slurm: unico launcher; riceve le flag, genera il piano e lancia i casi.
+- benchmark_data.py: genera il piano e legge i CSV; sola libreria standard Python.
+- plot.py: genera i grafici, con un comando separato, anche sul PC.
 
-## File e utilizzo
+Python 3.6+ sul cluster; Julia con le dipendenze del progetto. Solo per i grafici
+serve Matplotlib 3.3+, installabile con:
 
-- `extend_v2.slurm`: misura solo i punti v2 mancanti, copiando il protocollo dai CSV storici.
-- `plan_extension.py`: prepara il piano incrementale; non esegue Julia o Slurm.
-- `merge_samples.py`: crea un nuovo CSV combinato con provenienza, senza sostituire gli originali.
-- `suite.slurm`: suite completa (serial, base, v1, v2), con punti sequenziali.
-- `run_case.sh`: impostazioni di lancio comuni a suite completa e incrementale.
-- `benchmark.jl`: carica un solo solver per processo Julia e scrive le misure CSV.
-- `plot.py`: legge uno o più CSV compatibili e produce cinque grafici, PNG/PDF, e `summary.csv`.
-- `benchmark_data.py`: lettura, controlli e provenienza condivisi dagli strumenti Python.
+~~~bash
+python3 -m pip install -r requirements.txt
+~~~
 
-## Aggiungere v2 ai risultati già misurati
+Il launcher seleziona la partizione normal di Daint e il vincolo Slurm gh&gpu:
+nodi GH200 con CPU NVIDIA Grace ARM, core Neoverse-V2. Non fissa un hostname:
+Slurm può assegnare qualunque nodo fisico della stessa classe. Prima di avviare
+Julia controlla su ogni nodo allocato che l'architettura sia aarch64 e che
+lscpu riporti Neoverse-V2; se il controllo fallisce, non avvia i benchmark.
+Il risultato del controllo è stampato nel log e salvato in metadata.txt.
 
-I dati originali in `results/5463815/`, inclusi i grafici, vengono conservati.
-Per la nuova campagna lanciare **solo** questo job dalla root del repository:
+Il calcolo rimane su CPU (USE_GPU=false). Su CPU il percorso hiding è misurabile,
+ma ParallelStencil non offre lo stesso overlap asincrono disponibile sulle GPU.
+Riferimenti: [feature Slurm CSCS](https://docs.cscs.ch/running/slurm/) e
+[partizioni Daint](https://docs.cscs.ch/clusters/daint/).
 
-```bash
+## Avvio da zero
+
+Dalla root del repository, le opzioni Slurm vanno prima del file, quelle dei
+benchmark dopo:
+
+~~~bash
 sbatch --uenv-passthrough=ignore --account=pde-on-gpu-2026 \
-    benchmarks/second_benchmarks/extend_v2.slurm
-```
+    benchmarks/second_benchmarks/suite.slurm \
+    --solvers v2 \
+    --experiments strong weak \
+    --threads 1 2 4 8 \
+    --ranks 1 2 4 \
+    --threads-per-rank 4 \
+    --nx 1024 --ny 1024 \
+    --weak-nx 512 --weak-ny 512 \
+    --hide-communication both \
+    --steps 200 --warmup-steps 20 --warmup-runs 2 --repeats 9
+~~~
 
-Il default legge `results/5463815/samples.csv` e pianifica **36 configurazioni v2**:
-6 dimensioni, 8 punti per ciascuno dei due esperimenti thread e 7 punti per
-ciascuno dei due esperimenti MPI. Produce 324 campioni misurati, senza rieseguire
-serial/base/v1. Copia esattamente griglie, rank, thread e protocollo dal CSV:
-**200 passi, 20 passi di warm-up, 2 run scartate, 9 ripetizioni**.
-Strong scaling su 4096²; weak scaling con 512² celle per worker;
-MPI con 4 thread per rank. Backend CPU, MPI anche a un rank, hiding disattivato.
-Usa lo stesso driver e le stesse opzioni `srun` della suite completa.
-Il job riserva un nodo GH200 esclusivo, 288 CPU, con limite di quattro ore;
-questo limite non è una stima della durata di v2.
+Il job controlla l'intero piano prima delle misure. Ogni avvio usa una directory
+nuova results/JOB_ID/ e rifiuta di sovrascrivere un job esistente:
 
-Il nuovo CSV va in `results/<nuovo-job-id>/samples.csv`; vengono salvati anche
-`cases.tsv`, il relativo JSON con input/hash e protocollo, hardware, metadati
-Slurm/Git e hash dei sorgenti/Project/Manifest. Le directory dei job non vengono
-riutilizzate. Non installa dipendenze e non avvia test numerici.
-Per pianificare e combinare servono Python 3.6 o successivo e la sola libreria
-standard. Matplotlib (3.3 o successivo) serve solo a generare i grafici.
-I quartili inclusivi sono calcolati con la stessa interpolazione di
-`statistics.quantiles(..., method="inclusive")`, anche su Python 3.6/3.7 dove
-quella funzione non esiste. Tutti i comandi assumono la root del repository.
+~~~text
+results/JOB_ID/
+    cases.tsv       piano effettivamente eseguito
+    metadata.txt    comando, risorse Slurm, macchina, commit e hash dei sorgenti
+    samples.csv     una riga per ripetizione misurata
+~~~
 
-Per installare le dipendenze grafiche dal file del progetto, usare
-`python3 -m pip install -r requirements.txt` (con `-r`). Attivare un venv non
-cambia la versione Python con cui è stato creato.
+Il plotting non viene lanciato. Questi tre file non devono esistere prima
+del job. Nessun dato storico, JSON o file di test è necessario per avviarlo.
 
-Prima di misurare confronta CPU/topologia, uenv/view e numero di nodi con i
-metadati storici. Mantenere anche la stessa versione Julia/MPI e Project/Manifest:
-il CSV storico non permette di verificarne automaticamente tutte le versioni.
-Non eseguire `Pkg.update()` fra le campagne. Un job su un nuovo nodo dello
-stesso tipo resta una misura di una diversa allocazione: la dispersione fra
-allocazioni non è stimata dalle ripetizioni interne al singolo job.
+## Ispezione senza lanciare benchmark
 
-Dopo il job, combinare gli originali e i nuovi campioni in una **nuova** destinazione
-(sostituire `NEW_JOB_ID`):
+~~~bash
+bash benchmarks/second_benchmarks/suite.slurm --help
 
-```bash
-python benchmarks/second_benchmarks/merge_samples.py \
-    benchmarks/second_benchmarks/results/5463815/samples.csv \
-    benchmarks/second_benchmarks/results/NEW_JOB_ID/samples.csv \
-    --out benchmarks/second_benchmarks/results/comparison_v2/samples.csv
+bash benchmarks/second_benchmarks/suite.slurm \
+    --solvers v2 --experiments strong_threads \
+    --nx 512 1024 --threads 1 2 4 --dry-run
+~~~
 
-python benchmarks/second_benchmarks/plot.py \
-    benchmarks/second_benchmarks/results/comparison_v2/samples.csv
-```
+Questi comandi non richiedono Slurm, Julia o risultati esistenti e non scrivono
+campioni. In alternativa, anche su Windows:
 
-Il CSV combinato contiene 1026 righe di campioni e ha un sidecar
-`samples.csv.provenance.json` con hash e origine dei dati. I nuovi grafici sono
-in `results/comparison_v2/plots/`, con v2 in verde; i grafici storici rimangono
-invariati. In alternativa si possono passare direttamente più CSV a `plot.py`,
-specificando `--out` con una directory nuova. Il plotter rifiuta di sovrascrivere
-una directory esistente; per una nuova revisione scegliere un altro nome.
+~~~bash
+python3 benchmarks/second_benchmarks/benchmark_data.py plan --help
+python3 benchmarks/second_benchmarks/benchmark_data.py plan --dry-run --solvers v2 --experiments strong_threads --nx 512 1024 --threads 1 2 4
+~~~
 
-Per estensioni successive si possono passare al job più CSV disgiunti:
+## Flag dei benchmark
 
-```bash
-EXPERIMENTS="strong_threads weak_threads" sbatch --uenv-passthrough=ignore \
-    --account=pde-on-gpu-2026 benchmarks/second_benchmarks/extend_v2.slurm \
-    benchmarks/second_benchmarks/results/5463815/samples.csv
-```
+| Flag | Significato e default |
+| --- | --- |
+| --solvers | Elenco: serial base v1 v2; default tutti |
+| --experiments | size, strong_threads, strong_mpi, weak_threads, weak_mpi; default all |
+| --experiments strong / weak | Seleziona entrambe le varianti thread e MPI |
+| --threads | Thread per il test su un solo rank; default 1 2 4 8 16 32 64 72 |
+| --ranks | Processi MPI; default 1 2 4 8 16 32 64 |
+| --threads-per-rank | Thread fissi nelle prove MPI; default 4 |
+| --nx / --ny | Elenchi delle griglie per size e strong; ny omesso significa griglie quadrate |
+| --strong-nx / --strong-ny | Griglie strong specifiche, separate da quelle di size |
+| --weak-nx / --weak-ny | Griglia di partenza per worker nel weak scaling; default 512×512 |
+| --grid-mode paired | Abbina nx e ny per posizione, oppure tiene fissa la lista lunga 1; default |
+| --grid-mode product | Prodotto cartesiano di tutti i valori nx e ny |
+| --weak-shape balanced | Aumenta entrambe le dimensioni, fattorizzando i worker; default |
+| --weak-shape x / y | Aumenta solo la dimensione selezionata |
+| --hide-communication off / on / both | Nessun hiding, solo hiding, oppure entrambe le configurazioni; default off |
+| --hide-communication | Senza valore equivale a on |
+| --no-hide-communication | Equivale a off |
+| --boundary-width BX BY | Larghezze esplicite; altrimenti default del solver: base (8,2), v1/v2 (2,2) |
+| --mpi / --no-mpi | Default MPI anche a un rank; --no-mpi è per size/thread scaling |
+| --serial-baseline | Aggiunge una misura seriale per ogni griglia globale usata, anche rettangolare |
+| --steps | Passi cronometrati; default 200 |
+| --warmup-steps | Passi iniziali esclusi dal timer in ogni run; default 20 |
+| --warmup-runs | Run complete scartate prima delle ripetizioni; default 2 |
+| --repeats | Ripetizioni misurate; default 9, minimo 4 |
+| --case | circular_dam_break (default), planar_dam_break, lake_rest |
+| --cfl / --lx / --ly | CFL e dimensioni fisiche; default 0.5, 20, 20 |
+| --uenv / --view | Ambiente Daint; default julia/26.3:v1 e juliaup |
+| --skip-invalid | Salta esplicitamente le decomposizioni impossibili, elencandone le ragioni |
+| --dry-run | Stampa il piano senza scrivere file né eseguire benchmark |
 
-Questo esempio misura solo i due esperimenti thread. Un job successivo con il
-CSV storico **e** quello appena prodotto salta tutte le configurazioni v2 già
-complete e misura le altre. Si può anche usare un singolo CSV già combinato.
-Non passare insieme un CSV combinato e gli originali già inclusi: i duplicati
-sono rifiutati. Non unire ripetizioni di campagne diverse dello stesso punto.
-I gruppi incompleti o con protocollo differente sono rifiutati, senza correggere
-o riscrivere i dati. Non interpoliamo punti e non generiamo misure mancanti.
+Se --nx non è specificato, size usa 128,256,512,1024,2048,4096 e strong usa
+4096×4096. --nx cambia entrambi; --strong-nx permette di separarli. Ad esempio:
 
-Se un job precedente ha completato solo la prima configurazione (nove campioni
-128×128), conservarne il CSV e passarlo insieme a quello storico al nuovo job:
+~~~bash
+# Size su tre griglie; strong solo su 2048².
+# Aggiungere le altre flag desiderate al comando sbatch.
+--nx 128 256 512 --strong-nx 2048
 
-```bash
+# Rettangoli 256×512 e 512×1024.
+--nx 256 512 --ny 512 1024
+
+# Quattro rettangoli, tutte le combinazioni.
+--nx 256 512 --ny 512 1024 --grid-mode product
+~~~
+
+Quando si specifica --strong-nx senza --strong-ny, le griglie strong sono
+quadrate, indipendentemente dalla lista --ny di size.
+
+Per misurare solo il caso a un processo scegliere
+--experiments strong_threads weak_threads. Per i soli processi MPI scegliere
+--experiments strong_mpi weak_mpi. Il seriale, quando incluso in --solvers,
+partecipa a size; --serial-baseline aggiunge le baseline anche per le griglie
+usate dagli altri esperimenti. Non ripete una baseline seriale già nel piano.
+
+Il solver base richiede ny divisibile per i rank. V1/v2 supportano blocchi
+non uniformi, ma hanno limiti minimi locali; il hiding richiede ulteriore
+spazio interno. Il planner rifiuta questi errori prima di eseguire il solver.
+Controlla anche che rank e thread rientrino nell'allocazione Slurm. Per cambiare
+nodi, CPU riservate, account o durata si usano le normali opzioni sbatch.
+
+## Plot separati, sul cluster o sul PC
+
+È sufficiente copiare il solo samples.csv. Non servono metadata.txt, cases.tsv
+o JSON. Dal repository sul PC o sul cluster:
+
+~~~bash
+python3 benchmarks/second_benchmarks/plot.py \
+    benchmarks/second_benchmarks/results/JOB_ID/samples.csv
+~~~
+
+Il comando salva PNG e PDF in results/JOB_ID/plots/. Riconosce le misure
+disponibili: non richiede che siano stati eseguiti tutti gli esperimenti o tutti
+i solver. I gruppi non disponibili vengono segnalati e saltati.
+
+~~~bash
+# Solo runtime, nessuno speedup.
+python3 benchmarks/second_benchmarks/plot.py benchmarks/second_benchmarks/results/JOB_ID/samples.csv --plots runtime
+
+# Strong scaling: speedup e runtime.
+python3 benchmarks/second_benchmarks/plot.py benchmarks/second_benchmarks/results/JOB_ID/samples.csv --plots strong
+
+# Selezione esplicita, solo PNG, percorso di output personalizzato.
+python3 benchmarks/second_benchmarks/plot.py benchmarks/second_benchmarks/results/JOB_ID/samples.csv \
+    --plots strong_mpi_runtime serial_speedup_mpi --formats png --out figures
+~~~
+
+Sostituire JOB_ID con il numero del job, oppure usare direttamente il percorso
+del CSV copiato sul proprio computer.
+
+Le flag del plotter sono:
+
+| Flag | Significato |
+| --- | --- |
+| --plots all | Tutti i grafici ricavabili dai dati; default |
+| --plots runtime | size e i quattro runtime strong/weak |
+| --plots strong / weak | Speedup/efficienza e runtime dei rispettivi test |
+| --plots speedup / efficiency / serial | Solo la famiglia selezionata |
+| --plots NOME ... | Selezione precisa tra gli undici nomi elencati sotto |
+| --solvers | Selezione dei solver; conserva i riferimenti seriali per i rapporti |
+| --hide-communication off / on / both | Filtro; default both |
+| --threads-per-rank | Filtro per il confronto MPI con il seriale |
+| --formats png pdf svg | Formati da salvare; default png pdf |
+| --out | Cartella destinazione; default plots/ accanto al CSV |
+| --replace | Consente di aggiornare i grafici selezionati già esistenti |
+
+Nomi precisi: size, strong_threads, strong_mpi, weak_threads, weak_mpi,
+strong_threads_runtime, strong_mpi_runtime, weak_threads_runtime,
+weak_mpi_runtime, serial_speedup_threads, serial_speedup_mpi.
+
+I runtime sono mediane del tempo dei passi selezionati, in secondi. I grafici
+normalizzati richiedono un baseline a un worker; se la lista non contiene 1,
+restano disponibili i runtime e i confronti con il seriale. Per questi ultimi
+serve una run seriale con la stessa identica griglia, caso, CFL, dominio e
+protocollo: --serial-baseline può misurare i riferimenti necessari.
+
+Le curve hiding on/off sono distinte. Più griglie strong o weak producono
+pannelli separati; i grafici rispetto al seriale hanno linee per griglia e
+pannelli per solver/configurazione. I marker sono misure effettive; le linee
+sono guide visive. Non vengono inventati punti o interpolati campioni.
+
+## Riprodurre la campagna già presente
+
+Tutti i default riproducono le **114 configurazioni** già registrate:
+serial/base/v1/v2; size 128²..4096²; strong 4096²; weak 512² celle per worker;
+thread 1..72, rank 1..64 con 4 thread/rank; hiding off; circular_dam_break;
+200 passi, 20 di warm-up, 2 run scartate, 9 ripetizioni.
+
+~~~bash
 sbatch --uenv-passthrough=ignore --account=pde-on-gpu-2026 \
-    benchmarks/second_benchmarks/extend_v2.slurm \
-    benchmarks/second_benchmarks/results/5463815/samples.csv \
-    benchmarks/second_benchmarks/results/PREVIOUS_V2_JOB_ID/samples.csv
-```
-
-Il nuovo piano conterrà le altre 35 configurazioni. Per il confronto finale
-passare a `merge_samples.py` tutti e tre i CSV disgiunti. Il ciclo legge il
-piano su un descrittore separato; `srun` ha input disabilitato e non può
-consumare le righe successive. Il job controlla anche il conteggio finale e
-stampa `Completed N/N configurations` solo dopo aver lanciato tutto il piano.
-
-Per una pianificazione senza prenotare risorse:
-
-```bash
-python benchmarks/second_benchmarks/plan_extension.py \
-    benchmarks/second_benchmarks/results/5463815/samples.csv --out cases_v2.tsv
-```
-
-## Suite completa per campagne future
-
-Dalla root del repository su ALPS, dopo aver preparato l'ambiente Julia e MPI
-compatibile con `srun` come per gli altri job del progetto:
-
-```bash
-sbatch --account=<account> benchmarks/second_benchmarks/suite.slurm
-```
-
-Aggiungere la partizione se richiesta dalla propria allocazione Daint.
-Lo script usa `--uenv=julia/26.3:v1 --view=juliaup`, già disponibile nella
-sessione Daint utilizzata per questo progetto. Si possono cambiare con
-`JULIA_UENV` e `JULIA_VIEW`, mantenendoli uguali tra job da confrontare.
-Non installa pacchetti e non esegue automaticamente la suite numerica dei test.
-
-I dati vanno in `benchmarks/second_benchmarks/results/<job-id>/samples.csv`.
-La cartella contiene solo risultati e metadati delle misure: configurazione
-Slurm, commit, stato Git e informazioni hardware. Gli script e il progetto
-Julia rimangono nelle rispettive posizioni nel repository.
-Usare un checkout pulito per identificare senza ambiguità il codice misurato.
-Ogni job ha la propria cartella; un CSV già presente non viene riutilizzato.
-
-Per i grafici basta Python con Matplotlib, anche sul proprio computer:
-
-```bash
-python -m pip install matplotlib
-python benchmarks/second_benchmarks/plot.py benchmarks/second_benchmarks/results/<job-id>/samples.csv
-```
-
-Output in `results/<job-id>/plots/`; `--out <cartella>` cambia destinazione.
-Il plotter richiede tutti i cinque esperimenti, rifiuta campioni mancanti/duplicati
-e controlla che i solver presenti in ciascun grafico abbiano le stesse griglie
-e risorse. Accetta job distinti con protocollo compatibile, verifica hardware,
-uenv e numero di nodi quando registrati e salva gli input in `sources.json`.
-`SOLVERS="serial base v1 v2"` è il default della suite completa; permette di
-selezionare i solver per campagne future. Per estendere i dati attuali usare
-il job incrementale sopra, che ricava il protocollo storico anziché i default.
-
-## I cinque esperimenti
-
-| Grafico | Risorse | Griglia globale predefinita | Ordinata |
-| --- | --- | --- | --- |
-| `size` | Serial, base, v1, v2; 1 rank e 1 thread | N×N, N = 128, 256, 512, 1024, 2048 | Runtime di 100 passi [s] |
-| `strong_threads` | Base, v1, v2; 1 rank, 1/2/4/8 thread | 1024×1024 fissa | Speedup |
-| `strong_mpi` | Base, v1, v2; 1/2/4 rank, **4 thread per rank** | 1024×1024 fissa | Speedup |
-| `weak_threads` | Base, v1, v2; 1 rank, 1/2/4/8 thread | 512² celle × thread | Efficienza [%] |
-| `weak_mpi` | Base, v1, v2; 1/2/4 rank, **4 thread per rank** | 512² celle × rank | Efficienza [%] |
-
-Lo strong scaling MPI così definito ha senso: ogni processo dispone sempre di
-4 thread, quindi le risorse totali sono 4, 8, 16 core. Il baseline è **1 rank
-con 4 thread**, non 1 rank con 1 thread. Permette di confrontare la decomposizione
-a slab del base con quella cartesiana 2D di v1. `FIXED_THREADS=1` permette invece
-di isolare lo scaling MPI senza parallelismo interno al rank.
-
-Per il weak scaling conta il numero totale di celle fisiche, esclusi gli halo.
-Si fattorizza il numero di worker in due interi il più possibile vicini:
-con 1/2/4/8 worker le griglie sono 512×512, 512×1024, 1024×1024, 1024×2048.
-Le celle per thread, oppure per rank a thread fissi, restano esattamente costanti.
-Il lavoro sugli halo e la forma dei blocchi locali possono cambiare: è una parte
-del costo delle due diverse decomposizioni, non lavoro utile tenuto costante.
-La griglia globale è uguale per tutti i solver a ogni punto.
-Il dominio fisico rimane 20×20: aumentando la risoluzione cambia il passo CFL.
-Per questo si usa sempre lo **stesso numero di passi**, non lo stesso tempo
-fisico finale. La suite misura il costo computazionale dei passi.
-
-## Misurazione e dispersione
-
-Per ogni configurazione parte un nuovo processo Julia, che riusa i buffer per:
-
-1. Due run complete di warm-up, scartate.
-2. Sette run misurate. Ogni run riparte dallo stato iniziale, esegue 10 passi
-   di warm-up esclusi dal timer, poi cronometra 100 passi.
-
-I valori predefiniti sono `WARMUP_RUNS=2`, `WARMUP_STEPS=10`, `REPEATS=7`,
-`STEPS=100`. Anche le due run scartate eseguono 10+100 passi. Il timer comprende
-`compute_timestep` e `step!`, quindi CFL, riduzioni e scambi MPI. Esclude avvio
-Julia, compilazione riscaldata dalle run precedenti, allocazione iniziale,
-reset, I/O, diagnostica e barriera iniziale. Si sincronizza prima del timer;
-il tempo MPI è il **massimo tra i tempi dei rank**, senza barriera finale
-cronometrata. GC viene invocato prima del timer, ma rimane abilitato durante
-la misura. BLAS e OpenMP sono limitati a un thread per evitare oversubscription.
-Ogni run controlla profondità minima positiva/finita e deriva relativa del volume
-inferiore a 1e-10; questi controlli non sostituiscono i test numerici del progetto.
-
-Ogni riga CSV è una ripetizione, non un singolo passo. `runtime_s` è il tempo
-dei 100 passi; per il tempo per passo basta dividerlo per `steps`.
-I grafici mostrano **mediana e intervallo interquartile [Q25,Q75]**, con una fascia
-colorata piena e trasparente (`fill_between`). I quartili usano interpolazione
-lineare inclusiva. Non si rimuovono outlier. La fascia descrive dispersione,
-non è un intervallo di confidenza. Le ripetizioni sono nello stesso job/processo;
-non stimano la variabilità tra allocazioni diverse.
-
-- Strong scaling: `S(p) = mediana(T_baseline) / mediana(T_p)`; ideale `S(p)=p`.
-- Weak scaling: `E(p) = 100 * mediana(T_baseline) / mediana(T_p)`; ideale 100%.
-
-Ogni solver ha il proprio baseline. Per le fasce dei rapporti si tiene fisso
-il baseline mediano e si usano `[T_baseline/Q75, T_baseline/Q25]` (×100 nel weak).
-La fascia non propaga l'incertezza del baseline. `summary.csv` conserva mediana,
-Q25 e Q75 dei **tempi originali** per ogni configurazione.
-
-## Risorse e personalizzazione
-
-Il job predefinito riserva un nodo esclusivo completo, richiedendo 1 task con
-288 CPU e tutta la memoria del nodo. Questa è la prenotazione dell'hardware:
-ogni `srun` imposta poi autonomamente rank e thread della singola misura.
-I singoli step usano solo le CPU necessarie e fissano l'affinità ai core.
-Il limite temporale iniziale è
-un'ora, da adeguare dopo le prime misure.
-Questo limite non è una stima della durata della suite aggiornata con v2.
-Lo scaling MPI predefinito è **intra-nodo**: non misura la rete fra nodi.
-
-Per misurare anche comunicazioni inter-nodo si può fare un job separato con
-un rank per nodo, lasciando identiche le altre impostazioni:
-
-```bash
-sbatch --account=<account> --nodes=4 --ntasks=4 --ntasks-per-node=1 --cpus-per-task=8 benchmarks/second_benchmarks/suite.slurm
-```
-
-Gli step usano da 1 al numero di nodi allocati; con un task per nodo, aumentando
-i rank si aumentano i nodi. Tenere distinti i risultati intra/inter-nodo.
-Una possibile personalizzazione della suite:
-
-```bash
-export SIZES="128 256 512 1024"
-export THREAD_COUNTS="1 2 4 8"
-export RANK_COUNTS="1 2 4"
-export FIXED_THREADS=1 STRONG_N=2048 WEAK_N=512
-export STEPS=200 REPEATS=9
-sbatch --account=<account> benchmarks/second_benchmarks/suite.slurm
-```
-
-Entrambe le liste di risorse devono contenere 1 e almeno due punti distinti per
-i grafici. La verifica delle risorse controlla separatamente che un processo
-con il massimo numero di thread stia in un nodo e che ogni punto MPI con
-`FIXED_THREADS` stia nei core allocati. Non moltiplica i massimi dei due sweep.
-Il solver base richiede `ny` divisibile per i rank: lo script controlla questo
-vincolo prima di lanciare i benchmark. Con potenze di due nelle liste e `WEAK_N`
-potenza di due sufficientemente grande si evitano problemi di divisibilità.
-Non cambiare numero di passi tra punti dello stesso confronto. Se i tempi sono
-troppo brevi o rumorosi, aumentare `STEPS` per l'intera suite; per verificare che
-il warm-up basti, confrontare job separati con warm-up più lungo.
-
-### Campagna estesa su un nodo Grace-Hopper
-
-Ogni nodo Daint GH200 ha quattro CPU Grace da 72 core (288 core complessivi).
-La configurazione seguente esplora fino a 72 thread su un processo e poi fino
-a 64 processi con 4 thread ciascuno, fino a 256 core. La distribuzione `block:block`
-con affinità ai core cerca di mantenere vicini i core di ciascun rank; verificare
-il posizionamento effettivo nelle righe `placement` del log e in `hardware.txt`.
-Non si assume che un rank corrisponda necessariamente a un socket senza questo
-controllo. Nel weak scaling dei thread la griglia più grande ha 512²×72 celle.
-
-```bash
-export SIZES="128 256 512 1024 2048 4096"
-export THREAD_COUNTS="1 2 4 8 16 32 64 72"
-export RANK_COUNTS="1 2 4 8 16 32 64"
-export FIXED_THREADS=4
-export STRONG_N=4096 WEAK_N=512
-export WARMUP_RUNS=2 WARMUP_STEPS=20
-export STEPS=200 REPEATS=9
-
-sbatch --uenv-passthrough=ignore --account=pde-on-gpu-2026 --nodes=1 \
-    --ntasks=1 --cpus-per-task=288 --exclusive --mem=0 --time=04:00:00 \
     benchmarks/second_benchmarks/suite.slurm
-```
+~~~
 
-Le quattro ore sono un limite richiesto, non una durata misurata; adeguarlo ai
-limiti dell'account e ai primi tempi osservati. Questa configurazione corrisponde
-alla campagna storica 5463815 per serial/base/v1; la suite completa aggiornata
-include anche v2. Per aggiungere solo v2 usare invece `extend_v2.slurm`.
-Usare gli stessi Project/Manifest e la stessa versione Julia per tutta la
-campagna; non eseguire `Pkg.update()` tra job confrontati.
-La prenotazione `1×288` non limita i benchmark a un processo: gli step possono
-ridistribuire i core in `1×72`, `64×4` o altre configurazioni che rientrano
-nel nodo. Gli step sono sequenziali, quindi i due massimi non si sommano.
-Le CPU riservate restano 288 anche nelle fasi che ne usano meno. Cambiare gli
-`export` cambia gli step, non la prenotazione del nodo. Non usare
-`--ntasks=64 --cpus-per-task=72`: richiederebbe 4608 core.
+Ogni nuovo job rimane separato: non aggiunge righe né sovrascrive campagne
+precedenti. Il dataset storico combinato è in results/5469044/samples.csv:
+**1026 campioni originali**, provenienti dai job 5463815, 5468869 e 5469044.
+Il suo metadata.txt conserva la provenienza in testo, senza essere letto dal
+codice. Il CSV storico a 15 colonne resta supportato senza modificarlo.
 
-Fonti hardware: [Daint](https://docs.cscs.ch/clusters/daint/) e
-[Alps hardware](https://docs.cscs.ch/alps/hardware/).
+## Misurazione e limiti
 
-## Valutazione dei vecchi benchmark
+Ogni configurazione usa un processo Julia nuovo, poi riusa i buffer. Ogni run
+riparte dallo stato iniziale. Il timer include CFL, evoluzione e MPI, esclude
+reset, diagnostica, I/O e barriera iniziale; si prende il massimo dei rank MPI.
+OpenBLAS/OpenMP sono limitati a un thread. Il driver controlla profondità e
+volume. Con i warm-up di default la compilazione è riscaldata; azzerando i
+warm-up può entrare nel tempo misurato.
 
-I file effettivi si trovano in `benchmarks/first_benchmarks/` (plurale).
-La valutazione seguente è statica: nessun vecchio o nuovo codice è stato eseguito.
+Il CSV nuovo registra anche MPI, hiding, larghezze dei bordi, caso, griglia base
+weak, CFL e dominio. I quartili usano interpolazione inclusiva. Le fasce dei
+rapporti mantengono fisso il baseline mediano, senza propagarne l'incertezza.
+Le ripetizioni interne a un job non stimano la variabilità tra allocazioni.
+Per confronti significativi mantenere anche hardware, Julia/MPI e dipendenze
+coerenti: metadata.txt e il log Slurm aiutano a verificarli.
 
-La misura precedente ha una base sensata: dieci passi di warm-up, nessuna
-visualizzazione, sincronizzazione backend, barriera iniziale e massimo dei tempi
-MPI; include sia CFL sia evoluzione. Le griglie nei CSV sono globali e i
-confronti di strong scaling conservano griglia e numero di passi.
-I risultati sono **plausibili come osservazioni preliminari**, non verificati
-sull'hardware e non sufficienti per conclusioni robuste:
-
-- CPU 512²: 4 thread danno circa 2.88× rispetto a 1; 2 rank circa 1.92×.
-- GPU 1024²: 4 GPU danno circa 0.555×, quindi sono più lente di una;
-  con hiding circa 0.488×. È compatibile con comunicazioni dominanti su griglie
-  piccole, ma un solo campione non dimostra la causa.
-- GPU 8192²: 4 GPU danno circa 3.045×, con hiding circa 3.330×
-  (76.1% e 83.2% di efficienza). È compatibile con un miglior rapporto
-  calcolo/comunicazione su problemi grandi.
-
-Limiti: una sola misura per configurazione, nessun IQR, solo pochi punti,
-nessun weak scaling e nessun confronto con il seriale originale. I campioni
-GPU piccoli durano soltanto circa 31–63 ms dopo il warm-up; il rumore va
-quantificato. I CSV storici non registrano commit, macchina, binding o versione
-del solver: non è possibile ricostruire con certezza l'implementazione misurata.
-`T_eff` è un throughput **effettivo** basato su un conteggio minimo dei campi,
-non banda DRAM misurata; sui rank è aggregato, non per GPU.
-
-Compatibilità attuale: `first_benchmarks/benchmark.jl` usa ancora le API attuali
-di base/v1 e i suoi `include` risolvono correttamente; non è quindi tutto rotto.
-Invece `slurm/benchmark.slurm` cerca `benchmarks/benchmark.jl` e
-`benchmarks/compare_benchmarks.jl`, che non esistono più in quelle posizioni.
-Anche i link/comandi benchmark nel README principale puntano ai vecchi percorsi.
-Il vecchio comparatore legge i CSV storici senza colonna solver assumendo base,
-ma vuole un solo campione baseline e non gestisce ripetizioni statistiche.
-I job `cpu.slurm`, `gpu.slurm`, `mpi_gpu.slurm` puntano ancora a script esistenti:
-sono driver di simulazione, non una suite statistica di benchmark.
-Questi file storici e `src/` sono lasciati invariati.
+La prima campagna in ../first_benchmarks/ rimane separata e invariata.
