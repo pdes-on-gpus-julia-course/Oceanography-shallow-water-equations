@@ -1,0 +1,17 @@
+Planned 36 missing configurations -> benchmarks/second_benchmarks/results/5468869/cases.tsv
+Global grid: 130x130x1 (nprocs: 1, dims: 1x1x1; device support: none)
+Julia 1.12.7; CPU neoverse-v2; solver=v2
+placement: experiment=size solver=v2 rank=0 node=nid006000 threads=1 Cpus_allowed_list:	0
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+size v2 128x128 ranks=1 threads=1 sample=1 runtime=0.0519006 s
+size v2 128x128 ranks=1 threads=1 sample=2 runtime=0.052013 s
+size v2 128x128 ranks=1 threads=1 sample=3 runtime=0.0521325 s
+size v2 128x128 ranks=1 threads=1 sample=4 runtime=0.051952 s
+size v2 128x128 ranks=1 threads=1 sample=5 runtime=0.0518631 s
+size v2 128x128 ranks=1 threads=1 sample=6 runtime=0.0517392 s
+size v2 128x128 ranks=1 threads=1 sample=7 runtime=0.0522161 s
+size v2 128x128 ranks=1 threads=1 sample=8 runtime=0.0519839 s
+size v2 128x128 ranks=1 threads=1 sample=9 runtime=0.051869 s
+New samples (if any cases were missing): benchmarks/second_benchmarks/results/5468869/samples.csv

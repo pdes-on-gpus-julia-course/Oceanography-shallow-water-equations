@@ -1,0 +1,16 @@
+[
+  {
+    "path": "/ritom/scratch/cscs/course_a5e89c0f/Oceanography-shallow-water-equations/benchmarks/second_benchmarks/results/comparison_v2_5469044/samples.csv",
+    "sha256": "8ef13cf240522343399c03e27726e5a1b80871f3a2e855ed8080d359f2c1329e",
+    "hardware": {
+      "Architecture": "aarch64",
+      "CPU(s)": "288",
+      "Model name": "Neoverse-V2",
+      "Thread(s) per core": "1",
+      "Core(s) per socket": "72",
+      "Socket(s)": "4"
+    },
+    "environment": "uenv=julia/26.3:v1 view=juliaup",
+    "nodes": 1
+  }
+]

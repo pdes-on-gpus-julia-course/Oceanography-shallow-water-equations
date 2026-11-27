@@ -1,0 +1,57 @@
+{
+  "sources": [
+    {
+      "path": "/ritom/scratch/cscs/course_a5e89c0f/Oceanography-shallow-water-equations/benchmarks/second_benchmarks/results/5463815/samples.csv",
+      "sha256": "878969634998e00967b1867e8db7c6aa14a676cd914289cebede8dfac9fb2c12",
+      "hardware": {
+        "Architecture": "aarch64",
+        "CPU(s)": "288",
+        "Model name": "Neoverse-V2",
+        "Thread(s) per core": "1",
+        "Core(s) per socket": "72",
+        "Socket(s)": "4"
+      },
+      "environment": "uenv=julia/26.3:v1 view=juliaup",
+      "nodes": 1
+    },
+    {
+      "path": "/ritom/scratch/cscs/course_a5e89c0f/Oceanography-shallow-water-equations/benchmarks/second_benchmarks/results/5468869/samples.csv",
+      "sha256": "2b3a9f35b577d3c3fa59db520614d96bcfad9b71b21757368c4a449570b3acbc",
+      "hardware": {
+        "Architecture": "aarch64",
+        "CPU(s)": "288",
+        "Model name": "Neoverse-V2",
+        "Thread(s) per core": "1",
+        "Core(s) per socket": "72",
+        "Socket(s)": "4"
+      },
+      "environment": "uenv=julia/26.3:v1 view=juliaup",
+      "nodes": 1
+    },
+    {
+      "path": "/ritom/scratch/cscs/course_a5e89c0f/Oceanography-shallow-water-equations/benchmarks/second_benchmarks/results/5469044/samples.csv",
+      "sha256": "62942b2b3e7efbab297687ffbff242f13a3c9978adc9f7bd6c90605e08e2b204",
+      "hardware": {
+        "Architecture": "aarch64",
+        "CPU(s)": "288",
+        "Model name": "Neoverse-V2",
+        "Thread(s) per core": "1",
+        "Core(s) per socket": "72",
+        "Socket(s)": "4"
+      },
+      "environment": "uenv=julia/26.3:v1 view=juliaup",
+      "nodes": 1
+    }
+  ],
+  "rows": 1026,
+  "hardware": {
+    "Architecture": "aarch64",
+    "CPU(s)": "288",
+    "Model name": "Neoverse-V2",
+    "Thread(s) per core": "1",
+    "Core(s) per socket": "72",
+    "Socket(s)": "4"
+  },
+  "environment": "uenv=julia/26.3:v1 view=juliaup",
+  "nodes": 1
+}
