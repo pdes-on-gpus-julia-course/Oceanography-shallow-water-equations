@@ -19,6 +19,16 @@ cd "${SLURM_SUBMIT_DIR:?Submit from the repository root}"
 read -ra sizes <<< "${SIZES:-128 256 512 1024 2048}"
 read -ra thread_counts <<< "${THREAD_COUNTS:-1 2 4 8}"
 read -ra rank_counts <<< "${RANK_COUNTS:-1 2 4}"
+read -ra solvers <<< "${SOLVERS:-serial base v1 v2}"
+parallel_solvers=()
+for solver in "${solvers[@]}"; do
+    case "$solver" in
+        serial) ;;
+        base|v1|v2) parallel_solvers+=("$solver") ;;
+        *) echo "Unknown solver: $solver" >&2; exit 1 ;;
+    esac
+done
+(( ${#parallel_solvers[@]} > 0 )) || { echo "Select at least one parallel solver" >&2; exit 1; }
 fixed_threads="${FIXED_THREADS:-4}"
 strong_n="${STRONG_N:-1024}"
 weak_n="${WEAK_N:-512}"
@@ -26,13 +36,14 @@ export STEPS="${STEPS:-100}" WARMUP_STEPS="${WARMUP_STEPS:-10}"
 export WARMUP_RUNS="${WARMUP_RUNS:-2}" REPEATS="${REPEATS:-7}"
 export USE_GPU=false USE_MPI=true HIDE_COMMUNICATION=false
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+export LC_ALL=C
 # All kernels run on the Grace CPU, even though Slurm selects a GPU-equipped node.
 # Keep the uenv/view already used by this repository configurable.
 uenv="${JULIA_UENV:-julia/26.3:v1}"
 view="${JULIA_VIEW:-juliaup}"
 out="benchmarks/second_benchmarks/results/${SLURM_JOB_ID}"
-mkdir -p "$out"
-[[ ! -e "$out/samples.csv" ]] || { echo "Existing samples.csv: use a fresh job" >&2; exit 1; }
+mkdir -p "$(dirname "$out")"
+mkdir "$out" # Refuse reuse of any previous job directory.
 
 positive() { [[ "$1" =~ ^[1-9][0-9]*$ ]] || { echo "Expected positive integer: $1" >&2; exit 1; }; }
 for value in "${sizes[@]}" "${thread_counts[@]}" "${rank_counts[@]}" \
@@ -83,6 +94,7 @@ done
     git rev-parse HEAD
     git status --short
     printf 'uenv=%s view=%s\n' "$uenv" "$view"
+    printf 'solvers=%s\n' "${solvers[*]}"
     printf 'sizes=%s threads=%s ranks=%s fixed_threads=%s strong_n=%s weak_n=%s\n' \
         "${sizes[*]}" "${thread_counts[*]}" "${rank_counts[*]}" "$fixed_threads" "$strong_n" "$weak_n"
     printf 'steps=%s warmup_steps=%s warmup_runs=%s repeats=%s\n' "$STEPS" "$WARMUP_STEPS" "$WARMUP_RUNS" "$REPEATS"
@@ -92,32 +104,28 @@ done
     hostname
     lscpu
 } > "$out/hardware.txt"
+sha256sum src/ShallowWater2D*.jl scripts/parameters.jl scripts/initial_conditions.jl \
+    benchmarks/second_benchmarks/benchmark.jl benchmarks/second_benchmarks/run_case.sh \
+    Project.toml > "$out/source.sha256"
+if [[ -f Manifest.toml ]]; then sha256sum Manifest.toml >> "$out/source.sha256"; fi
 
-run() {
-    local solver="$1" experiment="$2" nx="$3" ny="$4" ranks="$5" threads="$6"
-    srun --uenv="$uenv" --view="$view" --exact \
-        --nodes="1-${SLURM_JOB_NUM_NODES}" --distribution=block:block \
-        --ntasks="$ranks" --cpus-per-task="$threads" --cpu-bind=cores \
-        julia --project=. --startup-file=no -t "$threads" \
-        benchmarks/second_benchmarks/benchmark.jl \
-        "$solver" "$experiment" "$nx" "$ny" "$ranks" "$out/samples.csv"
-}
+source benchmarks/second_benchmarks/run_case.sh
 
 for n in "${sizes[@]}"; do
-    for solver in serial base v1; do run "$solver" size "$n" "$n" 1 1; done
+    for solver in "${solvers[@]}"; do run_case "$solver" size "$n" "$n" 1 1; done
 done
 for t in "${thread_counts[@]}"; do
     weak_grid "$t"
-    for solver in base v1; do
-        run "$solver" strong_threads "$strong_n" "$strong_n" 1 "$t"
-        run "$solver" weak_threads "$weak_nx" "$weak_ny" 1 "$t"
+    for solver in "${parallel_solvers[@]}"; do
+        run_case "$solver" strong_threads "$strong_n" "$strong_n" 1 "$t"
+        run_case "$solver" weak_threads "$weak_nx" "$weak_ny" 1 "$t"
     done
 done
 for r in "${rank_counts[@]}"; do
     weak_grid "$r"
-    for solver in base v1; do
-        run "$solver" strong_mpi "$strong_n" "$strong_n" "$r" "$fixed_threads"
-        run "$solver" weak_mpi "$weak_nx" "$weak_ny" "$r" "$fixed_threads"
+    for solver in "${parallel_solvers[@]}"; do
+        run_case "$solver" strong_mpi "$strong_n" "$strong_n" "$r" "$fixed_threads"
+        run_case "$solver" weak_mpi "$weak_nx" "$weak_ny" "$r" "$fixed_threads"
     done
 done
 echo "Samples: $out/samples.csv"

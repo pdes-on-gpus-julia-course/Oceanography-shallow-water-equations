@@ -1,6 +1,7 @@
-"""Five plots from one complete suite: python plot.py results/JOB_ID/samples.csv."""
+"""Plot compatible historical and new CSVs; always choose a fresh output directory."""
 import argparse
 import csv
+import json
 from collections import defaultdict
 from pathlib import Path
 from statistics import median, quantiles
@@ -9,32 +10,29 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-
-EXPERIMENTS = ("size", "strong_threads", "strong_mpi", "weak_threads", "weak_mpi")
-LABELS = {"serial": "Serial", "base": "xPU MPI (slabs)", "v1": "xPU MPI v1 (2D)"}
-COLORS = {"serial": "#555555", "base": "#0072B2", "v1": "#D55E00"}
-INTEGERS = ("ranks", "threads", "nx", "ny", "steps", "warmup_steps", "warmup_runs", "repeats", "sample")
+from benchmark_data import EXPERIMENTS, INTEGERS, read_samples, source_info
 
 
-def load(path):
+LABELS = {"serial": "Serial", "base": "xPU MPI (slabs)", "v1": "xPU MPI v1 (2D)", "v2": "xPU MPI v2 (fused/SIMD)"}
+COLORS = {"serial": "#555555", "base": "#0072B2", "v1": "#D55E00", "v2": "#009E73"}
+
+
+def load(paths):
+    if isinstance(paths, (str, Path)):
+        paths = [Path(paths)]
+    rows, _ = read_samples(paths)
+    return summarize(rows)
+
+
+def summarize(rows):
     groups = defaultdict(list)
-    with path.open(newline="") as handle:
-        for row in csv.DictReader(handle):
-            for name in INTEGERS:
-                row[name] = int(row[name])
-            row["runtime_s"] = float(row["runtime_s"])
-            if not 0 < row["runtime_s"] < float("inf"):
-                raise ValueError("Invalid runtime")
-            if row["experiment"] not in EXPERIMENTS or row["solver"] not in LABELS:
-                raise ValueError("Unknown experiment/solver")
-            key = tuple(row[k] for k in ("experiment", "solver", "ranks", "threads", "nx", "ny"))
-            groups[key].append(row)
-    if not groups:
-        raise ValueError("Empty CSV")
-    controls = {(r["steps"], r["warmup_steps"], r["warmup_runs"], r["repeats"])
-                for rows in groups.values() for r in rows}
-    if len(controls) != 1:
-        raise ValueError("Mixed measurement protocols; plot one job at a time")
+    for original in rows:
+        row = dict(original)
+        for name in INTEGERS:
+            row[name] = int(row[name])
+        row["runtime_s"] = float(row["runtime_s"])
+        key = tuple(row[k] for k in ("experiment", "solver", "ranks", "threads", "nx", "ny"))
+        groups[key].append(row)
     summaries = []
     for rows in groups.values():
         row = rows[0]
@@ -50,7 +48,11 @@ def load(path):
 
 def curves_for(rows, experiment):
     curves = {}
-    solvers = ("serial", "base", "v1") if experiment == "size" else ("base", "v1")
+    solvers = [s for s in LABELS if any(r["solver"] == s and r["experiment"] == experiment for r in rows)]
+    if not solvers:
+        raise ValueError(f"No data for {experiment}")
+    if experiment != "size" and "serial" in solvers:
+        raise ValueError("Serial solver cannot participate in scaling experiments")
     axis = "nx" if experiment == "size" else "threads" if experiment.endswith("threads") else "ranks"
     for solver in solvers:
         points = sorted((r for r in rows if r["experiment"] == experiment and r["solver"] == solver),
@@ -73,7 +75,7 @@ def curves_for(rows, experiment):
             if any(p["nx"] * p["ny"] != cells * p[axis] for p in points):
                 raise ValueError("Weak scaling requires constant cells per worker")
         curves[solver] = points
-    # Both implementations must have exactly the same problems and resources.
+    # Every implementation present must have the same problems and resources.
     configs = {tuple((p["ranks"], p["threads"], p["nx"], p["ny"]) for p in points)
                for points in curves.values()}
     if len(configs) != 1:
@@ -83,14 +85,19 @@ def curves_for(rows, experiment):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("csv", type=Path)
-    parser.add_argument("--out", type=Path, help="Default: plots/ beside the CSV")
+    parser.add_argument("csv", type=Path, nargs="+")
+    parser.add_argument("--out", type=Path, help="New directory; required with multiple CSVs")
     args = parser.parse_args()
     rows = load(args.csv)
     # Validate the complete suite before writing any output.
     experiments = {exp: curves_for(rows, exp) for exp in EXPERIMENTS}
-    output = args.out or args.csv.parent / "plots"
-    output.mkdir(parents=True, exist_ok=True)
+    if len(args.csv) > 1 and args.out is None:
+        parser.error("Multiple inputs require --out pointing to a new directory")
+    output = args.out or args.csv[0].parent / "plots"
+    output.mkdir(parents=True, exist_ok=False)
+    with (output / "sources.json").open("x") as handle:
+        json.dump([source_info(path) for path in args.csv], handle, indent=2)
+        handle.write("\n")
     with (output / "summary.csv").open("w", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=list(rows[0]))
         writer.writeheader()

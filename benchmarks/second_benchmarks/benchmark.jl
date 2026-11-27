@@ -8,11 +8,12 @@ Sys.ARCH == :aarch64 || error("This suite targets the ARM Grace CPUs on Daint GH
 length(ARGS) == 6 || error("Usage: benchmark.jl solver experiment nx ny ranks output.csv")
 const SOLVER_VERSION = ARGS[1]
 const EXPERIMENT = ARGS[2]
-SOLVER_VERSION in ("serial", "base", "v1") || error("Unknown solver: $SOLVER_VERSION")
+SOLVER_VERSION in ("serial", "base", "v1", "v2") || error("Unknown solver: $SOLVER_VERSION")
 ENV["USE_GPU"] = "false" # Must be set before loading ParallelStencil.
 const ROOT = normpath(joinpath(@__DIR__, "..", ".."))
 const FILE = Dict("serial" => "ShallowWater2D.jl", "base" => "ShallowWater2D_xPU_MPI.jl",
-                  "v1" => "ShallowWater2D_xPU_MPI_v1.jl")[SOLVER_VERSION]
+                  "v1" => "ShallowWater2D_xPU_MPI_v1.jl",
+                  "v2" => "ShallowWater2D_xPU_MPI_v2.jl")[SOLVER_VERSION]
 include(joinpath(ROOT, "src", FILE))
 include(joinpath(ROOT, "scripts", "parameters.jl"))
 include(joinpath(ROOT, "scripts", "initial_conditions.jl"))
