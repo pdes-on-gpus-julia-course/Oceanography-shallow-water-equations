@@ -68,3 +68,4 @@ actual_lines=$(wc -l < "$out/samples.csv")
     exit 1
 }
 echo "Samples: $out/samples.csv"
+

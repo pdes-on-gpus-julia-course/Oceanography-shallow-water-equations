@@ -1,0 +1,17 @@
+Recovery environment verified
+Global grid: 4096x4098x1 (nprocs: 1, dims: 1x1x1; device support: none)
+Julia 1.12.7; CPU neoverse-v2; solver=base
+placement: experiment=strong_threads solver=base rank=0 node=nid006499 threads=32 Cpus_allowed_list:	0-31
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+strong_threads base 4096x4096 ranks=1 threads=32 sample=1 runtime=9.99777 s
+strong_threads base 4096x4096 ranks=1 threads=32 sample=2 runtime=9.87722 s
+strong_threads base 4096x4096 ranks=1 threads=32 sample=3 runtime=10.0499 s
+strong_threads base 4096x4096 ranks=1 threads=32 sample=4 runtime=9.98549 s
+strong_threads base 4096x4096 ranks=1 threads=32 sample=5 runtime=9.96161 s
+strong_threads base 4096x4096 ranks=1 threads=32 sample=6 runtime=9.77216 s
+strong_threads base 4096x4096 ranks=1 threads=32 sample=7 runtime=9.81652 s
+strong_threads base 4096x4096 ranks=1 threads=32 sample=8 runtime=9.66295 s
+strong_threads base 4096x4096 ranks=1 threads=32 sample=9 runtime=9.70629 s
+Samples: benchmarks/second_benchmarks/results/recovery_5463815/5465527_1/samples.csv

@@ -1,0 +1,24 @@
+Recovery environment verified
+Global grid: 4096x4098x1 (nprocs: 8, dims: 1x8x1; device support: none)
+placement: experiment=strong_mpi solver=base rank=3 node=nid005911 threads=4 Cpus_allowed_list:	12-15
+placement: experiment=strong_mpi solver=base rank=4 node=nid005911 threads=4 Cpus_allowed_list:	16-19
+placement: experiment=strong_mpi solver=base rank=5 node=nid005911 threads=4 Cpus_allowed_list:	20-23
+placement: experiment=strong_mpi solver=base rank=7 node=nid005911 threads=4 Cpus_allowed_list:	28-31
+placement: experiment=strong_mpi solver=base rank=6 node=nid005911 threads=4 Cpus_allowed_list:	24-27
+placement: experiment=strong_mpi solver=base rank=1 node=nid005911 threads=4 Cpus_allowed_list:	4-7
+placement: experiment=strong_mpi solver=base rank=2 node=nid005911 threads=4 Cpus_allowed_list:	8-11
+Julia 1.12.7; CPU neoverse-v2; solver=base
+placement: experiment=strong_mpi solver=base rank=0 node=nid005911 threads=4 Cpus_allowed_list:	0-3
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+strong_mpi base 4096x4096 ranks=8 threads=4 sample=1 runtime=9.01958 s
+strong_mpi base 4096x4096 ranks=8 threads=4 sample=2 runtime=8.92646 s
+strong_mpi base 4096x4096 ranks=8 threads=4 sample=3 runtime=8.98394 s
+strong_mpi base 4096x4096 ranks=8 threads=4 sample=4 runtime=9.0547 s
+strong_mpi base 4096x4096 ranks=8 threads=4 sample=5 runtime=9.01605 s
+strong_mpi base 4096x4096 ranks=8 threads=4 sample=6 runtime=9.15274 s
+strong_mpi base 4096x4096 ranks=8 threads=4 sample=7 runtime=9.11513 s
+strong_mpi base 4096x4096 ranks=8 threads=4 sample=8 runtime=8.9839 s
+strong_mpi base 4096x4096 ranks=8 threads=4 sample=9 runtime=9.01238 s
+Samples: benchmarks/second_benchmarks/results/recovery_5463815/5465527_7/samples.csv
