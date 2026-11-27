@@ -101,6 +101,22 @@ sono rifiutati. Non unire ripetizioni di campagne diverse dello stesso punto.
 I gruppi incompleti o con protocollo differente sono rifiutati, senza correggere
 o riscrivere i dati. Non interpoliamo punti e non generiamo misure mancanti.
 
+Se un job precedente ha completato solo la prima configurazione (nove campioni
+128×128), conservarne il CSV e passarlo insieme a quello storico al nuovo job:
+
+```bash
+sbatch --uenv-passthrough=ignore --account=pde-on-gpu-2026 \
+    benchmarks/second_benchmarks/extend_v2.slurm \
+    benchmarks/second_benchmarks/results/5463815/samples.csv \
+    benchmarks/second_benchmarks/results/PREVIOUS_V2_JOB_ID/samples.csv
+```
+
+Il nuovo piano conterrà le altre 35 configurazioni. Per il confronto finale
+passare a `merge_samples.py` tutti e tre i CSV disgiunti. Il ciclo legge il
+piano su un descrittore separato; `srun` ha input disabilitato e non può
+consumare le righe successive. Il job controlla anche il conteggio finale e
+stampa `Completed N/N configurations` solo dopo aver lanciato tutto il piano.
+
 Per una pianificazione senza prenotare risorse:
 
 ```bash

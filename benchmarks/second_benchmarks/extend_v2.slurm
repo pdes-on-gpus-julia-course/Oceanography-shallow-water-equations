@@ -68,7 +68,10 @@ for path in sys.argv[2:]:
 PY
 
 source benchmarks/second_benchmarks/run_case.sh
-while IFS=$'\t' read -r solver experiment nx ny ranks threads steps warmup_steps warmup_runs repeats; do
+planned=$(( $(wc -l < "$out/cases.tsv") - 1 ))
+completed=0
+# Read the plan on a dedicated descriptor, independently of srun's stdin.
+while IFS=$'\t' read -r -u 3 solver experiment nx ny ranks threads steps warmup_steps warmup_runs repeats; do
     [[ "$solver" == solver ]] && continue # TSV header.
     (( threads <= SLURM_CPUS_ON_NODE && ranks * threads <= SLURM_CPUS_ON_NODE )) || {
         echo "Case exceeds allocated cores: $ranks ranks x $threads threads" >&2; exit 1;
@@ -76,5 +79,10 @@ while IFS=$'\t' read -r solver experiment nx ny ranks threads steps warmup_steps
     # Read the exact protocol from the historical CSV, ignoring shell defaults.
     export STEPS="$steps" WARMUP_STEPS="$warmup_steps" WARMUP_RUNS="$warmup_runs" REPEATS="$repeats"
     run_case "$solver" "$experiment" "$nx" "$ny" "$ranks" "$threads"
-done < "$out/cases.tsv"
+    completed=$((completed + 1))
+done 3< "$out/cases.tsv"
+(( completed == planned )) || {
+    echo "Incomplete launch: completed $completed of $planned configurations" >&2; exit 1;
+}
+echo "Completed $completed/$planned configurations"
 echo "New samples (if any cases were missing): $out/samples.csv"

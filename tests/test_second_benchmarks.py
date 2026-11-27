@@ -5,6 +5,7 @@ They must never be presented as measured v2 results.
 """
 import csv
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -61,6 +62,44 @@ class BenchmarkDataTests(unittest.TestCase):
         self.assertFalse(any(r["experiment"].endswith("threads") for r in cases))
         complete = self.write_fixture(self.synthetic_v2, "synthetic-complete.csv")
         self.assertEqual(plan([HISTORICAL, complete])[0], [])
+
+    def test_resume_after_first_configuration(self):
+        first = [r for r in self.synthetic_v2 if r["experiment"] == "size" and r["nx"] == "128"]
+        self.assertEqual(len(first), 9)
+        fixture = self.write_fixture(first)
+        cases, _ = plan([HISTORICAL, fixture])
+        self.assertEqual(len(cases), 35)
+        self.assertFalse(any(r["experiment"] == "size" and r["nx"] == "128" for r in cases))
+
+    @unittest.skipUnless(os.environ.get("BENCHMARK_TEST_BASH"), "Set BENCHMARK_TEST_BASH to test the Bash launcher")
+    def test_launcher_cannot_consume_remaining_cases(self):
+        cases, _ = plan([HISTORICAL])
+        cases = cases[:3]
+        with (self.folder / "cases.tsv").open("w", newline="") as handle:
+            writer = csv.DictWriter(handle, fieldnames=list(cases[0]), delimiter="\t", lineterminator="\n")
+            writer.writeheader()
+            writer.writerows(cases)
+        source = (TOOLS / "extend_v2.slurm").read_text()
+        # Exercise the actual batch loop and shared launcher, with an srun stub
+        # that greedily consumes stdin. Never invoke Julia, Slurm or MPI.
+        loop = source[source.index("planned=$(("):source.index('echo "New samples')]
+        script = self.folder / "check-launcher.sh"
+        script.write_bytes(('''set -euo pipefail
+source "$1"
+out="$2"
+uenv=unused view=unused SLURM_JOB_NUM_NODES=1 SLURM_CPUS_ON_NODE=288
+launched=0
+srun() {
+    [[ " $* " == *" --input=none "* ]]
+    cat > /dev/null
+    launched=$((launched + 1))
+}
+''' + loop + '\n[[ "$launched" == 3 ]]\n').encode())
+        result = subprocess.run([os.environ["BENCHMARK_TEST_BASH"], script.as_posix(),
+                                 (TOOLS / "run_case.sh").as_posix(), self.folder.as_posix()],
+                                check=True, capture_output=True, text=True, timeout=20,
+                                stdin=subprocess.DEVNULL)
+        self.assertIn("Completed 3/3 configurations", result.stdout)
 
     def test_duplicates_incomplete_and_changed_protocol_fail(self):
         with self.assertRaisesRegex(ValueError, "Duplicate"):
