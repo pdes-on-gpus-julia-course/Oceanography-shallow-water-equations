@@ -1,4 +1,4 @@
-# Shared command-line handling for runtests.jl and runtests_v1.jl.
+# Shared command-line handling for the base, v1 and v2 test runners.
 # Parses backend, MPI ranks, communication hiding, regression grid/step limits
 # and boundary widths. Flags override legacy environment-variable defaults.
 
@@ -12,7 +12,9 @@
 module TestCLI
 
 const HELP = """
-Usage: julia --project [-t THREADS] tests/runtests[_v1].jl [OPTIONS]
+Usage: julia --project [-t THREADS] tests/runtests.jl [OPTIONS]
+       julia --project [-t THREADS] tests/runtests_v1.jl [OPTIONS]
+       julia --project [-t THREADS] tests/runtests_v2.jl [OPTIONS]
 
   --cpu                    Use CPU threads
   --gpu                    Use CUDA

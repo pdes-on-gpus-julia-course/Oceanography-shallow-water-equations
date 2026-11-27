@@ -1,4 +1,4 @@
-# Numerical validation shared by the base and v1 test runners
+# Numerical validation shared by the base, v1 and v2 test runners
 
 # Regression cases compare lake rest, planar/circular dam breaks and signed flow
 # against the actual src/ShallowWater2D.jl solver at every step. Checks include
@@ -72,7 +72,7 @@ function local_offsets(grid)
         (grid.offset_x - 1, grid.offset_y - 1) : (0, grid.offset - 1)
 end
 
-function check_fields(state, reference, grid)
+function check_fields(state, reference, grid; compare_workspace=true)
     ox, oy = local_offsets(grid)
     for name in (:h, :B, :ζ, :Vx, :Vy, :qx, :qy)
         A, R = Array(getproperty(state, name)), getproperty(reference, name)
@@ -81,7 +81,10 @@ function check_fields(state, reference, grid)
         # Includes valid halo cells, MPI corners and shared staggered faces.
         @test isapprox(A[ir, jr], R[ir .+ ox, jr .+ oy]; atol=2e-12, rtol=2e-11)
     end
-    if !grid.use_mpi
+    # Workspace layout is an implementation detail: optimized versions can
+    # remove buffers or fill only the entries consumed by their kernels.
+    # The physical-field comparison above always runs, including without MPI.
+    if !grid.use_mpi && compare_workspace
         for name in keys(reference)
             @test isapprox(Array(getproperty(state, name)), getproperty(reference, name);
                            atol=2e-12, rtol=2e-11)
@@ -149,7 +152,7 @@ function initialize_test_state(p, options)
                             boundary_width=options.boundary_width)
 end
 
-function regression_checks(p, options)
+function regression_checks(p, options; compare_workspace=true)
     state, grid = initialize_test_state(p, options)
     try
         for (initial!, moving) in ((initialize_lake_at_rest!, false),
@@ -178,7 +181,7 @@ function regression_checks(p, options)
                     check_flux_boundaries(state, grid)
                 end
             end
-            check_fields(state, reference, grid)
+            check_fields(state, reference, grid; compare_workspace)
             v0 = Solver.volume(state, grid)
             h0 = copy(reference.h)
             t, tref = 0.0, 0.0
@@ -191,7 +194,7 @@ function regression_checks(p, options)
                 t += dt
                 tref += refdt
                 @test isapprox(t, tref; atol=2e-14, rtol=2e-12)
-                check_fields(state, reference, grid)
+                check_fields(state, reference, grid; compare_workspace)
                 check_integrity(state, grid, v0)
                 t >= p.ttot && break
             end
@@ -324,7 +327,7 @@ function stoker_check(options; nprocs)
     end
 end
 
-function run_validation(; version, two_dimensional, options)
+function run_validation(; version, two_dimensional, options, compare_workspace=true)
     use_mpi = options.mpi
     owns_mpi = use_mpi && !MPI.Initialized()
     owns_mpi && MPI.Init()
@@ -344,7 +347,7 @@ function run_validation(; version, two_dimensional, options)
             for (nx, ny) in sizes
                 @testset "grid $(nx)x$(ny)" begin
                     p = merge(default_parameters(; ttot=8.0), (; nx, ny, Bs=0.25))
-                    regression_checks(p, options)
+                    regression_checks(p, options; compare_workspace)
                 end
             end
         end
