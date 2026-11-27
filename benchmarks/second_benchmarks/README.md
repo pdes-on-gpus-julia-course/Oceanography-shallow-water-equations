@@ -55,8 +55,15 @@ Il nuovo CSV va in `results/<nuovo-job-id>/samples.csv`; vengono salvati anche
 `cases.tsv`, il relativo JSON con input/hash e protocollo, hardware, metadati
 Slurm/Git e hash dei sorgenti/Project/Manifest. Le directory dei job non vengono
 riutilizzate. Non installa dipendenze e non avvia test numerici.
-Per pianificare servono Python 3 e la sola libreria standard; Matplotlib serve
-per combinare/visualizzare i risultati. Tutti i comandi assumono la root del repository.
+Per pianificare e combinare servono Python 3.6 o successivo e la sola libreria
+standard. Matplotlib (3.3 o successivo) serve solo a generare i grafici.
+I quartili inclusivi sono calcolati con la stessa interpolazione di
+`statistics.quantiles(..., method="inclusive")`, anche su Python 3.6/3.7 dove
+quella funzione non esiste. Tutti i comandi assumono la root del repository.
+
+Per installare le dipendenze grafiche dal file del progetto, usare
+`python3 -m pip install -r requirements.txt` (con `-r`). Attivare un venv non
+cambia la versione Python con cui è stato creato.
 
 Prima di misurare confronta CPU/topologia, uenv/view e numero di nodi con i
 metadati storici. Mantenere anche la stessa versione Julia/MPI e Project/Manifest:

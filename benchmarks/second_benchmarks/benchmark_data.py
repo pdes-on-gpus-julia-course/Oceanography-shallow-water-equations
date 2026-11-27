@@ -6,6 +6,7 @@ import math
 import re
 from collections import defaultdict
 from pathlib import Path
+from statistics import median
 
 EXPERIMENTS = ("size", "strong_threads", "strong_mpi", "weak_threads", "weak_mpi")
 SOLVERS = ("serial", "base", "v1", "v2")
@@ -111,3 +112,85 @@ def read_samples(paths):
     if len(node_counts) > 1:
         raise ValueError("Different recorded node counts; keep intra/inter-node results separate")
     return rows, origins
+
+
+
+def inclusive_quartiles(values):
+    """Same interpolation as statistics.quantiles(n=4, method="inclusive").
+
+    Kept here so Python 3.6/3.7 compute the same statistics as newer Python.
+    """
+    data = sorted(values)
+    if len(data) < 2:
+        raise ValueError("At least two values are required for quartiles")
+    result = []
+    for i in (1, 2, 3):
+        j, remainder = divmod(i * (len(data) - 1), 4)
+        result.append((data[j] * (4 - remainder) + data[j + 1] * remainder) / 4)
+    return result
+
+
+def load(paths):
+    if isinstance(paths, (str, Path)):
+        paths = [Path(paths)]
+    rows, _ = read_samples(paths)
+    return summarize(rows)
+
+
+def summarize(rows):
+    groups = defaultdict(list)
+    for original in rows:
+        row = dict(original)
+        for name in INTEGERS:
+            row[name] = int(row[name])
+        row["runtime_s"] = float(row["runtime_s"])
+        key = tuple(row[k] for k in ("experiment", "solver", "ranks", "threads", "nx", "ny"))
+        groups[key].append(row)
+    summaries = []
+    for rows in groups.values():
+        row = rows[0]
+        repeats = row["repeats"]
+        if repeats < 4 or sorted(r["sample"] for r in rows) != list(range(1, repeats + 1)):
+            raise ValueError(f"Missing/duplicate samples for {row['experiment']}, {row['solver']}")
+        times = [r["runtime_s"] for r in rows]
+        q25, _, q75 = inclusive_quartiles(times)
+        summaries.append({**{k: row[k] for k in ("experiment", "solver", "ranks", "threads", "nx", "ny", "steps")},
+                          "samples": repeats, "median_s": median(times), "q25_s": q25, "q75_s": q75})
+    return summaries
+
+
+def curves_for(rows, experiment):
+    curves = {}
+    solvers = [s for s in SOLVERS if any(r["solver"] == s and r["experiment"] == experiment for r in rows)]
+    if not solvers:
+        raise ValueError(f"No data for {experiment}")
+    if experiment != "size" and "serial" in solvers:
+        raise ValueError("Serial solver cannot participate in scaling experiments")
+    axis = "nx" if experiment == "size" else "threads" if experiment.endswith("threads") else "ranks"
+    for solver in solvers:
+        points = sorted((r for r in rows if r["experiment"] == experiment and r["solver"] == solver),
+                        key=lambda r: r[axis])
+        if len(points) < 2 or len({p[axis] for p in points}) != len(points):
+            raise ValueError(f"Need at least two distinct points: {experiment}/{solver}")
+        if experiment != "size" and points[0][axis] != 1:
+            raise ValueError(f"Missing one-worker baseline: {experiment}/{solver}")
+        for p in points:
+            if experiment == "size" and (p["ranks"], p["threads"], p["nx"]) != (1, 1, p["ny"]):
+                raise ValueError("Size comparison requires square grids, 1 rank and 1 thread")
+            if experiment.endswith("threads") and p["ranks"] != 1:
+                raise ValueError("Thread scaling requires 1 rank")
+        if experiment.endswith("mpi") and len({p["threads"] for p in points}) != 1:
+            raise ValueError("MPI scaling requires fixed threads per rank")
+        if experiment.startswith("strong") and len({(p["nx"], p["ny"]) for p in points}) != 1:
+            raise ValueError("Strong scaling requires a fixed global grid")
+        if experiment.startswith("weak"):
+            cells = points[0]["nx"] * points[0]["ny"]
+            if any(p["nx"] * p["ny"] != cells * p[axis] for p in points):
+                raise ValueError("Weak scaling requires constant cells per worker")
+        curves[solver] = points
+    # Every implementation present must have the same problems and resources.
+    configs = {tuple((p["ranks"], p["threads"], p["nx"], p["ny"]) for p in points)
+               for points in curves.values()}
+    if len(configs) != 1:
+        raise ValueError(f"Solver configurations do not match: {experiment}")
+    return axis, curves

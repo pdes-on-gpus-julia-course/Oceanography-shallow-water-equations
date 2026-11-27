@@ -15,9 +15,8 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 TOOLS = ROOT / "benchmarks" / "second_benchmarks"
 sys.path.insert(0, str(TOOLS))
-from benchmark_data import CONFIG, EXPERIMENTS, FIELDS, digest, read_samples
+from benchmark_data import CONFIG, EXPERIMENTS, FIELDS, curves_for, digest, inclusive_quartiles, load, read_samples
 from plan_extension import plan
-from plot import curves_for, load
 
 HISTORICAL = TOOLS / "results" / "5463815" / "samples.csv"
 
@@ -62,6 +61,33 @@ class BenchmarkDataTests(unittest.TestCase):
         self.assertFalse(any(r["experiment"].endswith("threads") for r in cases))
         complete = self.write_fixture(self.synthetic_v2, "synthetic-complete.csv")
         self.assertEqual(plan([HISTORICAL, complete])[0], [])
+
+    def test_inclusive_quartiles_compatibility(self):
+        self.assertEqual(inclusive_quartiles([0, 10, 20, 30]), [7.5, 15.0, 22.5])
+        try:
+            from statistics import quantiles
+        except ImportError:
+            return  # Python 3.6/3.7 have no standard implementation to compare.
+        for count in range(2, 35):
+            values = [float(r["runtime_s"]) for r in self.rows[:count]]
+            self.assertEqual(inclusive_quartiles(values), quantiles(values, n=4, method="inclusive"))
+
+    def test_merge_without_site_packages_or_statistics_quantiles(self):
+        fixture = self.write_fixture(self.synthetic_v2)
+        combined = self.folder / "stdlib-only.csv"
+        # Hide site-packages (including Matplotlib) and the newer statistics
+        # API, then exercise the real merge CLI with synthetic temporary data.
+        code = '''import runpy, statistics, sys
+if hasattr(statistics, "quantiles"):
+    del statistics.quantiles
+sys.path.insert(0, sys.argv[1])
+sys.argv = sys.argv[2:]
+runpy.run_path(sys.argv[0], run_name="__main__")
+'''
+        subprocess.run([sys.executable, "-B", "-S", "-c", code, str(TOOLS),
+                        str(TOOLS / "merge_samples.py"), str(HISTORICAL), str(fixture),
+                        "--out", str(combined)], check=True, capture_output=True, text=True)
+        self.assertEqual(len(read_samples([combined])[0]), 1026)
 
     def test_resume_after_first_configuration(self):
         first = [r for r in self.synthetic_v2 if r["experiment"] == "size" and r["nx"] == "128"]

@@ -4,8 +4,7 @@ import csv
 import json
 from pathlib import Path
 
-from benchmark_data import FIELDS, read_samples
-from plot import EXPERIMENTS, curves_for, summarize
+from benchmark_data import EXPERIMENTS, FIELDS, curves_for, read_samples, summarize
 
 
 def main():
