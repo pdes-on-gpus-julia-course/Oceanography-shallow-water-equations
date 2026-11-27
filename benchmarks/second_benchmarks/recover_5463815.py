@@ -16,7 +16,12 @@ def key(row):
 
 
 def weak(workers):
-    a = max(d for d in range(1, math.isqrt(workers) + 1) if workers % d == 0)
+    # Integer factorization, also available on the cluster's Python 3.6.
+    a, d = 1, 1
+    while d * d <= workers:
+        if workers % d == 0:
+            a = d
+        d += 1
     return 512 * a, 512 * (workers // a)
 
 
@@ -67,13 +72,15 @@ def complete(rows):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    sub = parser.add_subparsers(dest='command', required=True)
+    sub = parser.add_subparsers(dest='command')
     plan = sub.add_parser('plan')
     plan.add_argument('--group', type=int, choices=range(11))
     merge = sub.add_parser('merge')
     merge.add_argument('csv', type=Path, nargs='+', help='Recovery CSV files only')
     merge.add_argument('--out', type=Path, required=True)
     args = parser.parse_args()
+    if args.command is None:
+        parser.error('Choose plan or merge')
     fields, old = read(ORIGINAL)
     missing = [k for k in expected() if not complete(old.get(k, []))]
     # Freeze the recovery boundary; never silently schedule a different campaign.

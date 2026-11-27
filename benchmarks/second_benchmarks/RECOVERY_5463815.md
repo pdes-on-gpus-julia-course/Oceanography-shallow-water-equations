@@ -3,6 +3,8 @@
 Il job originale aveva un limite di **4 ore**. Ha completato 36 configurazioni
 (324 campioni), poi scritto 2 dei 9 campioni di strong_threads/v1 a 16 thread.
 Restano 42 configurazioni, includendo quella parziale da ripetere integralmente.
+Lo script di pianificazione/unione usa solo la libreria standard ed è compatibile
+con Python 3.6, presente come `python3` sul cluster.
 
 ## Lancio su Daint
 
@@ -21,9 +23,10 @@ L'array contiene 11 job, con concorrenza massima 1 e **4 ore per ciascun job**:
 | 1–3 | strong/weak base e v1 a 32, 64, 72 thread (4 punti per job) |
 | 4–10 | strong/weak base e v1 a 1, 2, 4, 8, 16, 32, 64 rank MPI; 4 thread/rank (4 punti per job) |
 
-Il job richiede esplicitamente **nid006496**, lo stesso nodo fisico originale:
+Il job permette qualsiasi nodo Daint GH200 con lo stesso hardware originale:
 288 CPU, nodo esclusivo, tutta la memoria, nessun SMT, stesso binding e
-distribuzione degli step. Questo può allungare l'attesa in coda.
+distribuzione degli step. Non impone il nodo fisico nid006496; ogni elemento
+dell'array può ricevere un nodo diverso, registrato nei metadati.
 Restano invariati 200 passi misurati, 20 passi di warm-up per run, 2 run scartate,
 9 ripetizioni, driver Julia e impostazioni CPU/MPI. Ogni punto riparte in un
 processo Julia nuovo, esattamente come nella suite originale.
