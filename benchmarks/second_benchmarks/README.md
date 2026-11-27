@@ -39,8 +39,9 @@ sessione Daint utilizzata per questo progetto. Si possono cambiare con
 Non installa pacchetti e non esegue automaticamente la suite numerica dei test.
 
 I dati vanno in `benchmarks/second_benchmarks/results/<job-id>/samples.csv`.
-La cartella contiene anche configurazione Slurm, commit e stato Git, diff dei
-sorgenti tracciati, Project/Manifest se presente e copie degli script benchmark.
+La cartella contiene solo risultati e metadati delle misure: configurazione
+Slurm, commit, stato Git e informazioni hardware. Gli script e il progetto
+Julia rimangono nelle rispettive posizioni nel repository.
 Usare un checkout pulito per identificare senza ambiguità il codice misurato.
 Ogni job ha la propria cartella; un CSV già presente non viene riutilizzato.
 

@@ -92,10 +92,6 @@ done
     hostname
     lscpu
 } > "$out/hardware.txt"
-git diff HEAD -- src scripts Project.toml > "$out/source.diff"
-cp Project.toml "$out/"
-if [[ -f Manifest.toml ]]; then cp Manifest.toml "$out/"; fi
-cp benchmarks/second_benchmarks/{suite.slurm,benchmark.jl,plot.py} "$out/"
 
 run() {
     local solver="$1" experiment="$2" nx="$3" ny="$4" ranks="$5" threads="$6"
