@@ -5,6 +5,14 @@ The model is 2D, with a staggered C-grid, upwind advection and explicit time ste
 `src/ShallowWater2D.jl` contains the original serial solver.
 `src/ShallowWater2D_xPU_MPI.jl` contains the parallel solver used by the case and benchmark scripts.
 `src/ShallowWater2D_xPU_MPI_v1.jl` is the newer solver with a Cartesian 2D process grid.
+`src/ShallowWater2D_CPU_v2.jl` is CPU-only and uses MPI.jl directly for its
+Cartesian process grid and halo exchanges, without ImplicitGlobalGrid.
+The CUDA mode of `src/ShallowWater2D_xPU_MPI_v1.jl` is the GPU v1 reference.
+`src/ShallowWater2D_GPU_v2.jl` queues the separate averages, velocity, flux, depth
+and surface kernels asynchronously on the current task's CUDA stream. Each step
+synchronizes once before returning; MPI halo packing/unpacking remains synchronous
+so device buffers are ready before MPI accesses them. Direct MPI.jl halo exchanges
+require CUDA-aware MPI for neighboring ranks. Communication hiding is disabled.
 ParallelStencil runs the same kernels on CPU threads or CUDA GPUs.
 The base solver splits the domain into y-slabs.
 
@@ -33,11 +41,21 @@ julia --project -t 4 tests/runtests.jl --cpu --no-mpi
 julia --project -t 4 tests/runtests_v1.jl --cpu --no-mpi
 julia --project -t 1 tests/runtests_v1.jl --cpu --mpi --ranks 4
 julia --project -t 1 tests/runtests_v1.jl --cpu --mpi --ranks 4 --hide-communication
+julia --project -t 4 tests/runtests_cpu_v2.jl --cpu --no-mpi
+julia --project -t 2 tests/runtests_cpu_v2.jl --cpu --mpi --ranks 4
+julia --project tests/runtests_gpu_v2.jl --no-mpi
+julia --project tests/runtests_gpu_v2.jl --mpi --ranks 4
 julia --project tests/runtests_v1.jl --help
 ```
 
 These commands work in PowerShell and Bash. The runner invokes MPI.jl's launcher
 automatically and preserves the active Julia project and threads per rank.
+The CPU-only v2 runner also supports the shared regression and Stoker flags.
+Its `--hide-communication` path is retained for compatibility; on the Threads
+backend, launches and MPI halo exchanges complete synchronously.
+The GPU_v2 runner defaults to CUDA. For development without a GPU, its `--cpu`
+flag runs the same numerical and halo-packing kernels with a test-only CPU
+backend substitution; this does not validate asynchronous CUDA execution or GPU-aware MPI.
 `--gpu` selects CUDA; `--no-hide-communication` disables hiding explicitly.
 Environment variables remain defaults for omitted flags. Under an existing
 MPI/Slurm launcher no extra ranks are launched.
