@@ -1,23 +1,38 @@
-# One configuration per Julia process. Launched by suite.slurm, on CPU only.
+# One configuration/backend per Julia process. Launched by suite.slurm.
 using Printf
 using LinearAlgebra
 using Sockets: gethostname
 BLAS.set_num_threads(1)
 
 length(ARGS) == 6 || error("Usage: benchmark.jl solver experiment nx ny ranks output.csv")
-const SOLVER_VERSION = ARGS[1]
+const SOLVER_VERSION = get(Dict("xpu" => "base", "xpu_v1" => "v1", "xpu_v2" => "v2",
+                               "cpu" => "cpu_v2", "gpu" => "gpu_v2"), lowercase(ARGS[1]), lowercase(ARGS[1]))
 const EXPERIMENT = ARGS[2]
-SOLVER_VERSION in ("serial", "base", "v1", "v2") || error("Unknown solver: $SOLVER_VERSION")
-ENV["USE_GPU"] = "false" # Must be set before loading ParallelStencil.
+SOLVER_VERSION in ("serial", "base", "v1", "v2", "cpu_v2", "gpu_v2") || error("Unknown solver: $SOLVER_VERSION")
+const BACKEND = get(ENV, "BENCHMARK_BACKEND", SOLVER_VERSION == "gpu_v2" ? "gpu" : "cpu")
+BACKEND in ("cpu", "gpu") || error("BENCHMARK_BACKEND must be cpu or gpu")
+SOLVER_VERSION in ("serial", "cpu_v2") && BACKEND != "cpu" && error("$SOLVER_VERSION requires CPU")
+SOLVER_VERSION == "gpu_v2" && BACKEND != "gpu" && error("GPU_v2 requires CUDA")
+SOLVER_VERSION == "gpu_v2" && parse(Bool, get(ENV, "HIDE_COMMUNICATION", "false")) &&
+    error("GPU_v2 does not support communication hiding")
+ENV["USE_GPU"] = string(BACKEND == "gpu") # Before loading ParallelStencil.
 const ROOT = normpath(joinpath(@__DIR__, "..", ".."))
+using MPI
+if BACKEND == "gpu"
+    include(joinpath(ROOT, "scripts", "gpu_device.jl"))
+    GPUDeviceSelection.select_device!(parse(Bool, get(ENV, "USE_MPI", "true")))
+end
 const FILE = Dict("serial" => "ShallowWater2D.jl", "base" => "ShallowWater2D_xPU_MPI.jl",
                   "v1" => "ShallowWater2D_xPU_MPI_v1.jl",
-                  "v2" => "ShallowWater2D_xPU_MPI_v2.jl")[SOLVER_VERSION]
+                  "v2" => "ShallowWater2D_xPU_MPI_v2.jl",
+                  "cpu_v2" => "ShallowWater2D_CPU_v2.jl",
+                  "gpu_v2" => "ShallowWater2D_GPU_v2.jl")[SOLVER_VERSION]
 include(joinpath(ROOT, "src", FILE))
 include(joinpath(ROOT, "scripts", "parameters.jl"))
 include(joinpath(ROOT, "scripts", "initial_conditions.jl"))
-const Solver = SOLVER_VERSION == "serial" ? ShallowWater2D : ShallowWater2D_xPU_MPI
-using MPI
+const Solver = getfield(Main, SOLVER_VERSION == "serial" ? :ShallowWater2D :
+    SOLVER_VERSION == "cpu_v2" ? :ShallowWater2D_CPU_MPI :
+    SOLVER_VERSION == "gpu_v2" ? :ShallowWater2D_GPU_MPI : :ShallowWater2D_xPU_MPI)
 
 function benchmark()
     nx, ny, ranks = parse.(Int, ARGS[3:5])
@@ -53,7 +68,7 @@ function benchmark()
     try
         !serial && grid.nprocs != ranks && error("MPI size differs from requested ranks")
         root = serial || grid.me == 0
-        root && println("Julia $VERSION; CPU $(Sys.CPU_NAME); solver=$SOLVER_VERSION")
+        root && println("Julia $VERSION; CPU $(Sys.CPU_NAME); solver=$SOLVER_VERSION backend=$BACKEND")
         rank = serial ? 0 : grid.me
         affinity = isfile("/proc/self/status") ? join(filter(line -> startswith(line, "Cpus_allowed_list:"),
                                readlines("/proc/self/status")), " ") : "affinity unavailable"
@@ -96,7 +111,7 @@ function benchmark()
             # Discard whole-run warm-ups, including the first calls to diagnostics.
             sample = run - warmup_runs
             if root && sample > 0
-                header = "experiment,solver,ranks,threads,nx,ny,steps,warmup_steps,warmup_runs,repeats,sample,runtime_s,physical_time,hmin,volume_error,use_mpi,hide_communication,bw_x,bw_y,case,base_nx,base_ny,cfl,lx,ly"
+                header = "experiment,solver,ranks,threads,nx,ny,steps,warmup_steps,warmup_runs,repeats,sample,runtime_s,physical_time,hmin,volume_error,use_mpi,hide_communication,bw_x,bw_y,case,base_nx,base_ny,cfl,lx,ly,backend,gpus"
                 mkpath(dirname(output))
                 if isfile(output)
                     first(readlines(output)) == header || error("Unexpected CSV header")
@@ -108,7 +123,8 @@ function benchmark()
                         steps, warmup_steps, warmup_runs, repeats, sample, elapsed, t, hmin,
                         volume_error, use_mpi, hide_communication,
                         serial ? 0 : boundary_width[1], serial ? 0 : boundary_width[2],
-                        case, base_nx, base_ny, p.cfl, p.lx, p.ly), ','))
+                        case, base_nx, base_ny, p.cfl, p.lx, p.ly,
+                        BACKEND, BACKEND == "gpu" ? ranks : 0), ','))
                 end
                 @printf("%s %s %dx%d ranks=%d threads=%d sample=%d runtime=%.6g s\n",
                     EXPERIMENT, SOLVER_VERSION, nx, ny, ranks, Threads.nthreads(), sample, elapsed)

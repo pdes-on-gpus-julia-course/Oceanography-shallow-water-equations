@@ -1,4 +1,4 @@
-# Numerical validation shared by the base, v1 and v2 test runners
+# Numerical validation shared by xPU, xPU_v1, CPU_v2, GPU_v2 and optional xPU_v2.
 
 # Regression cases compare lake rest, planar/circular dam breaks and signed flow
 # against the actual src/ShallowWater2D.jl solver at every step. Checks include

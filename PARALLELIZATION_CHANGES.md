@@ -1,5 +1,11 @@
 # Parallelization notes
 
+Historical notes for the original xPU/base implementation. For current solver
+selection, tests and CPU/GPU benchmark commands, see [README.md](README.md) and
+[the current suite](benchmarks/second_benchmarks/README.md). In historical CSVs,
+v2 means xPU_v2; CPU_v2 and GPU_v2 are separate current implementations.
+The benchmark and launcher examples below describe the earlier workflow.
+
 Current layout: `tests/runtests.jl` validates the base solver and
 `tests/runtests_v1.jl` validates v1. Both run analytical Stoker, lake-at-rest,
 conservation, halo and serial-equivalence checks through `tests/support/`.

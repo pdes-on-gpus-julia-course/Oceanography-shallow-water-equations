@@ -1,8 +1,8 @@
-# Benchmark CPU con flag
+# Benchmark CPU e GPU con flag
 
 Quattro file operativi, nessun JSON e nessuna dipendenza da benchmark precedenti:
 
-- benchmark.jl: misura una configurazione su CPU (serial, base, v1 o v2).
+- benchmark.jl: misura una configurazione e un backend per processo Julia.
 - suite.slurm: unico launcher; riceve le flag, genera il piano e lancia i casi.
 - benchmark_data.py: genera il piano e legge i CSV; sola libreria standard Python.
 - plot.py: genera i grafici, con un comando separato, anche sul PC.
@@ -21,7 +21,8 @@ Julia controlla su ogni nodo allocato che l'architettura sia aarch64 e che
 lscpu riporti Neoverse-V2; se il controllo fallisce, non avvia i benchmark.
 Il risultato del controllo è stampato nel log e salvato in metadata.txt.
 
-Il calcolo rimane su CPU (USE_GPU=false). Su CPU il percorso hiding è misurabile,
+Il backend si seleziona con --backend cpu/gpu/both per i solver xPU.
+Serial e CPU_v2 usano sempre CPU; GPU_v2 usa sempre CUDA. Su CPU il percorso hiding è misurabile,
 ma ParallelStencil non offre lo stesso overlap asincrono disponibile sulle GPU.
 Riferimenti: [feature Slurm CSCS](https://docs.cscs.ch/running/slurm/) e
 [partizioni Daint](https://docs.cscs.ch/clusters/daint/).
@@ -34,7 +35,7 @@ benchmark dopo:
 ~~~bash
 sbatch --uenv-passthrough=ignore --account=pde-on-gpu-2026 \
     benchmarks/second_benchmarks/suite.slurm \
-    --solvers v2 \
+    --solvers cpu_v2 \
     --experiments strong weak \
     --threads 1 2 4 8 \
     --ranks 1 2 4 \
@@ -58,13 +59,85 @@ results/JOB_ID/
 Il plotting non viene lanciato. Questi tre file non devono esistere prima
 del job. Nessun dato storico, JSON o file di test è necessario per avviarlo.
 
+## Selezione delle versioni e campagne GPU
+
+| Flag solver | File | Backend |
+| --- | --- | --- |
+| serial | src/ShallowWater2D.jl | CPU seriale |
+| xpu oppure base | src/ShallowWater2D_xPU_MPI.jl | CPU/CUDA |
+| xpu_v1 oppure v1 | src/ShallowWater2D_xPU_MPI_v1.jl | CPU/CUDA |
+| cpu_v2 oppure cpu | src/ShallowWater2D_CPU_v2.jl | Solo CPU |
+| gpu_v2 oppure gpu | src/ShallowWater2D_GPU_v2.jl | Solo CUDA |
+| xpu_v2 oppure v2 | src/ShallowWater2D_xPU_MPI_v2.jl | CPU/CUDA, solo su selezione esplicita |
+
+I nomi brevi base/v1/v2 restano nei CSV per compatibilità: **v2 non indica CPU_v2
+né GPU_v2**. Il backend si applica soltanto ai solver xPU. Si possono scegliere
+solver esclusivi anche in una campagna mista, ad esempio --solvers cpu_v2 gpu_v2.
+
+Confronto corrente su CPU:
+
+~~~bash
+sbatch --uenv-passthrough=ignore --account=pde-on-gpu-2026 \
+    benchmarks/second_benchmarks/suite.slurm \
+    --backend cpu --solvers serial xpu xpu_v1 cpu_v2 --serial-baseline
+~~~
+
+Confronto su GPU, con riferimento seriale CPU. Richiedere le GPU nelle opzioni
+sbatch **prima** del percorso dello script; lo script controlla le risorse prima
+di lanciare Julia:
+
+~~~bash
+sbatch --uenv-passthrough=ignore --account=pde-on-gpu-2026 --gpus-per-node=4 \
+    benchmarks/second_benchmarks/suite.slurm \
+    --backend gpu --solvers serial xpu xpu_v1 gpu_v2 \
+    --experiments size strong_mpi weak_mpi --ranks 1 2 4 \
+    --nx 1024 4096 --weak-nx 512 --serial-baseline
+~~~
+
+I test di thread scaling sono applicabili soltanto alle CPU e vengono omessi
+con una spiegazione per i solver CUDA, anche con --experiments all. Su GPU,
+strong_mpi e weak_mpi variano il numero di GPU, una per rank; --threads non è
+il numero di GPU. --gpu-threads-per-rank imposta i thread host (default 1).
+Il caso size usa sempre un rank, un thread host e, su CUDA, una GPU.
+
+Il backend GPU viene sincronizzato prima e dopo il blocco cronometrato tramite
+l'interfaccia del solver. La selezione del device precede le allocazioni:
+con una sola GPU visibile si usa quella assegnata da Slurm; altrimenti si usa
+il rank locale al nodo. Il launcher usa --gpus-per-task=1 e --gpu-bind=single:1,
+abilita MPICH_GPU_SUPPORT_ENABLED e IGG_CUDAAWARE_MPI. Le run MPI su GPU
+richiedono MPI CUDA-aware nell'uenv.
+
+GPU_v2 rifiuta hiding=on perché gli scambi MPI sono sincroni. Con
+--hide-communication both il planner mantiene soltanto off per GPU_v2 e lo
+segnala, mentre misura entrambe le modalità per gli altri solver.
+Con on esplicito si ottiene un errore, oppure un'esclusione con --skip-invalid.
+
+Per raccogliere CPU_v2 e GPU_v2 nello stesso formato:
+
+~~~bash
+sbatch --uenv-passthrough=ignore --account=pde-on-gpu-2026 --gpus-per-node=4 \
+    benchmarks/second_benchmarks/suite.slurm \
+    --solvers cpu_v2 gpu_v2 --experiments size strong_mpi \
+    --nx 1024 4096 --ranks 1 2 4 \
+    --threads-per-rank 4 --gpu-threads-per-rank 1 --serial-baseline
+~~~
+
+I grafici runtime possono già mostrare entrambe le versioni, con risorse e
+backend distinti. Un grafico dedicato al rapporto CPU_v2/GPU_v2 e alla scelta
+delle risorse CPU equivalenti resta un lavoro successivo. Per misurare xPU su
+entrambi i backend nella stessa campagna usare --backend both.
+
+L'ingresso slurm/benchmark.slurm inoltra le stesse flag alla suite corrente;
+il vecchio primo argomento cpu/gpu è accettato come --backend. I vecchi script
+in first_benchmarks rimangono storici e non sono usati dal launcher corrente.
+
 ## Ispezione senza lanciare benchmark
 
 ~~~bash
 bash benchmarks/second_benchmarks/suite.slurm --help
 
 bash benchmarks/second_benchmarks/suite.slurm \
-    --solvers v2 --experiments strong_threads \
+    --solvers cpu_v2 --experiments strong_threads \
     --nx 512 1024 --threads 1 2 4 --dry-run
 ~~~
 
@@ -73,19 +146,21 @@ campioni. In alternativa, anche su Windows:
 
 ~~~bash
 python3 benchmarks/second_benchmarks/benchmark_data.py plan --help
-python3 benchmarks/second_benchmarks/benchmark_data.py plan --dry-run --solvers v2 --experiments strong_threads --nx 512 1024 --threads 1 2 4
+python3 benchmarks/second_benchmarks/benchmark_data.py plan --dry-run --solvers cpu_v2 --experiments strong_threads --nx 512 1024 --threads 1 2 4
 ~~~
 
 ## Flag dei benchmark
 
 | Flag | Significato e default |
 | --- | --- |
-| --solvers | Elenco: serial base v1 v2; default tutti |
+| --solvers | serial, xpu/base, xpu_v1/v1, cpu_v2/cpu, gpu_v2/gpu, xpu_v2/v2; maiuscole accettate. Default: serial+xpu+xpu_v1+CPU_v2 su CPU, +GPU_v2 su GPU, entrambe con backend both. xPU_v2 solo esplicito |
+| --backend cpu / gpu / both | Backend dei solver xPU; default cpu. I solver esclusivi conservano il proprio backend |
 | --experiments | size, strong_threads, strong_mpi, weak_threads, weak_mpi; default all |
 | --experiments strong / weak | Seleziona entrambe le varianti thread e MPI |
 | --threads | Thread per il test su un solo rank; default 1 2 4 8 16 32 64 72 |
-| --ranks | Processi MPI; default 1 2 4 8 16 32 64 |
-| --threads-per-rank | Thread fissi nelle prove MPI; default 4 |
+| --ranks | Processi MPI; default CPU 1 2 4 8 16 32 64, GPU 1 2 4; su CUDA un rank per GPU |
+| --threads-per-rank | Thread fissi nelle prove MPI su CPU; default 4 |
+| --gpu-threads-per-rank | Thread host nelle prove MPI su GPU; default 1 |
 | --nx / --ny | Elenchi delle griglie per size e strong; ny omesso significa griglie quadrate |
 | --strong-nx / --strong-ny | Griglie strong specifiche, separate da quelle di size |
 | --weak-nx / --weak-ny | Griglia di partenza per worker nel weak scaling; default 512×512 |
@@ -96,7 +171,7 @@ python3 benchmarks/second_benchmarks/benchmark_data.py plan --dry-run --solvers 
 | --hide-communication off / on / both | Nessun hiding, solo hiding, oppure entrambe le configurazioni; default off |
 | --hide-communication | Senza valore equivale a on |
 | --no-hide-communication | Equivale a off |
-| --boundary-width BX BY | Larghezze esplicite; altrimenti default del solver: base (8,2), v1/v2 (2,2) |
+| --boundary-width BX BY | Larghezze esplicite; altrimenti default del solver: xpu/base (8,2), altri (2,2) |
 | --mpi / --no-mpi | Default MPI anche a un rank; --no-mpi è per size/thread scaling |
 | --serial-baseline | Aggiunge una misura seriale per ogni griglia globale usata, anche rettangolare |
 | --steps | Passi cronometrati; default 200 |
@@ -133,7 +208,8 @@ Per misurare solo il caso a un processo scegliere
 partecipa a size; --serial-baseline aggiunge le baseline anche per le griglie
 usate dagli altri esperimenti. Non ripete una baseline seriale già nel piano.
 
-Il solver base richiede ny divisibile per i rank. V1/v2 supportano blocchi
+Il solver xpu/base richiede ny divisibile per i rank. xPU_v1, CPU_v2, GPU_v2
+e xPU_v2 supportano blocchi
 non uniformi, ma hanno limiti minimi locali; il hiding richiede ulteriore
 spazio interno. Il planner rifiuta questi errori prima di eseguire il solver.
 Controlla anche che rank e thread rientrino nell'allocazione Slurm. Per cambiare
@@ -177,7 +253,8 @@ Le flag del plotter sono:
 | --plots strong / weak | Speedup/efficienza e runtime dei rispettivi test |
 | --plots speedup / efficiency / serial | Solo la famiglia selezionata |
 | --plots NOME ... | Selezione precisa tra gli undici nomi elencati sotto |
-| --solvers | Selezione dei solver; conserva i riferimenti seriali per i rapporti |
+| --solvers | Selezione con gli stessi nomi/alias del planner; conserva i riferimenti seriali per i rapporti |
+| --backend cpu / gpu / both | Filtro del backend; default both; conserva il riferimento seriale CPU anche per i confronti GPU |
 | --hide-communication off / on / both | Filtro; default both |
 | --threads-per-rank | Filtro per il confronto MPI con il seriale |
 | --formats png pdf svg | Formati da salvare; default png pdf |
@@ -194,6 +271,10 @@ restano disponibili i runtime e i confronti con il seriale. Per questi ultimi
 serve una run seriale con la stessa identica griglia, caso, CFL, dominio e
 protocollo: --serial-baseline può misurare i riferimenti necessari.
 
+Le curve distinguono solver, backend CPU/CUDA e hiding on/off.
+Nei grafici MPI, per le curve CUDA il numero di rank coincide con il numero di GPU.
+Lo speedup strong usa la baseline dello stesso solver/backend; i confronti col
+seriale usano il riferimento CPU sulla stessa griglia.
 Le curve hiding on/off sono distinte. Più griglie strong o weak producono
 pannelli separati; i grafici rispetto al seriale hanno linee per griglia e
 pannelli per solver/configurazione. I marker sono misure effettive; le linee
@@ -201,21 +282,27 @@ sono guide visive. Non vengono inventati punti o interpolati campioni.
 
 ## Riprodurre la campagna già presente
 
-Tutti i default riproducono le **114 configurazioni** già registrate:
+La campagna storica contiene **114 configurazioni**:
 serial/base/v1/v2; size 128²..4096²; strong 4096²; weak 512² celle per worker;
 thread 1..72, rank 1..64 con 4 thread/rank; hiding off; circular_dam_break;
 200 passi, 20 di warm-up, 2 run scartate, 9 ripetizioni.
 
 ~~~bash
 sbatch --uenv-passthrough=ignore --account=pde-on-gpu-2026 \
-    benchmarks/second_benchmarks/suite.slurm
+    benchmarks/second_benchmarks/suite.slurm \
+    --backend cpu --solvers serial xpu xpu_v1 xpu_v2
 ~~~
+
+Il default corrente sostituisce la vecchia xPU_v2 con CPU_v2: non riproduce
+quella campagna. I dati storici v2 identificano sempre ShallowWater2D_xPU_MPI_v2.jl.
 
 Ogni nuovo job rimane separato: non aggiunge righe né sovrascrive campagne
 precedenti. Il dataset storico combinato è in results/5469044/samples.csv:
 **1026 campioni originali**, provenienti dai job 5463815, 5468869 e 5469044.
 Il suo metadata.txt conserva la provenienza in testo, senza essere letto dal
-codice. Il CSV storico a 15 colonne resta supportato senza modificarlo.
+codice. I CSV storici a 15 e 25 colonne restano supportati senza modificarli;
+sono campagne CPU. I nuovi CSV hanno 27 colonne, aggiungendo backend e gpus.
+Il backend entra nell’identità delle serie: CPU e GPU non vengono aggregati.
 
 ## Misurazione e limiti
 
@@ -226,7 +313,7 @@ OpenBLAS/OpenMP sono limitati a un thread. Il driver controlla profondità e
 volume. Con i warm-up di default la compilazione è riscaldata; azzerando i
 warm-up può entrare nel tempo misurato.
 
-Il CSV nuovo registra anche MPI, hiding, larghezze dei bordi, caso, griglia base
+Il CSV nuovo registra anche backend, numero di GPU, MPI, hiding, larghezze dei bordi, caso, griglia base
 weak, CFL e dominio. I quartili usano interpolazione inclusiva. Le fasce dei
 rapporti mantengono fisso il baseline mediano, senza propagarne l'incertezza.
 Le ripetizioni interne a un job non stimano la variabilità tra allocazioni.

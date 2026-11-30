@@ -8,10 +8,12 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-from benchmark_data import DEFAULT_CSV, EXPERIMENTS, SOLVERS, load, serial_comparisons, series_key, physics_key
+from benchmark_data import DEFAULT_CSV, EXPERIMENTS, SOLVERS, solver_name, load, serial_comparisons, series_key, physics_key
 
-LABELS = {"serial": "Serial", "base": "xPU MPI (slabs)", "v1": "xPU MPI v1 (2D)", "v2": "xPU MPI v2 (fused/SIMD)"}
-COLORS = {"serial": "#555555", "base": "#0072B2", "v1": "#D55E00", "v2": "#009E73"}
+LABELS = {"serial": "Serial", "base": "xPU MPI (slabs)", "v1": "xPU MPI v1 (2D)",
+          "cpu_v2": "CPU v2", "gpu_v2": "GPU v2", "v2": "xPU MPI v2 (optional)"}
+COLORS = {"serial": "#555555", "base": "#0072B2", "v1": "#D55E00",
+          "cpu_v2": "#009E73", "gpu_v2": "#CC79A7", "v2": "#8C6D31"}
 RUNTIME_PLOTS = tuple(e + "_runtime" for e in EXPERIMENTS if e != "size")
 SERIAL_PLOTS = ("serial_speedup_threads", "serial_speedup_mpi")
 PLOT_NAMES = EXPERIMENTS + RUNTIME_PLOTS + SERIAL_PLOTS
@@ -28,6 +30,7 @@ ALIASES = {
 
 def label(row, mpi_threads=False):
     text = LABELS[row["solver"]]
+    text += " [CUDA, 1 GPU/rank]" if row["backend"] == "gpu" else " [CPU]"
     if row["solver"] != "serial" and not row["use_mpi"]:
         text += " (no MPI)"
     if row["hide_communication"]:
@@ -46,7 +49,7 @@ def physics_title(row):
 
 def ordered_series(groups):
     return sorted(groups.values(), key=lambda points: (
-        SOLVERS.index(points[0]["solver"]), points[0]["hide_communication"],
+        SOLVERS.index(points[0]["solver"]), points[0]["backend"], points[0]["hide_communication"],
         points[0]["use_mpi"], points[0]["bw_x"], points[0]["bw_y"]))
 
 
@@ -100,7 +103,7 @@ def scaling_figure(rows, experiment, runtime=False):
                     high = [scale * baseline / p["q25_s"] for p in points]
                 row = points[0]
                 style = "--" if row["hide_communication"] else "-"
-                ax.plot(x, y, marker="o", linestyle=style, linewidth=2,
+                ax.plot(x, y, marker="s" if row["backend"] == "gpu" else "o", linestyle=style, linewidth=2,
                         color=COLORS[row["solver"]], label=label(row, axis == "ranks" and not size))
                 ax.fill_between(x, low, high, color=COLORS[row["solver"]], alpha=0.15, linewidth=0)
             first = series[0][0]
@@ -114,13 +117,15 @@ def scaling_figure(rows, experiment, runtime=False):
                     ax.set_xticks(list(range(len(all_grids))))
                     ax.set_xticklabels(["{}×{}".format(*grid) for grid in all_grids], rotation=45)
                     ax.set_xlabel("Global grid (nx × ny)")
-                ax.set_title("CPU runtime · 1 rank, 1 thread\n" + physics_title(first))
+                ax.set_title("Runtime · 1 rank, 1 host thread; CUDA: 1 GPU\n" + physics_title(first))
             else:
                 ticks = sorted(worker_ticks)
                 ax.set_xscale("log", base=2)
                 ax.set_xticks(ticks)
                 ax.set_xticklabels([str(t) for t in ticks], rotation=45)
-                ax.set_xlabel("Julia threads (1 rank)" if axis == "threads" else "MPI ranks")
+                gpu = any(p["backend"] == "gpu" for points in series for p in points)
+                ax.set_xlabel("Julia threads (1 rank)" if axis == "threads" else
+                              "MPI ranks (CUDA: one GPU per rank)" if gpu else "MPI ranks")
                 grid_text = ("{}×{} base cells per worker".format(panel[0], panel[1]) if weak
                              else "{}×{} global cells".format(panel[0], panel[1]))
                 ax.set_title("{} scaling · {}\n{}".format("Weak" if weak else "Strong", grid_text, physics_title(first)))
@@ -155,7 +160,8 @@ def serial_speedup_figure(rows, mode, threads_per_rank=None):
         key = series_key(row) + (() if mode == "threads" else (row["threads"],))
         panels[key].append(row)
     groups = sorted(panels.values(), key=lambda values: (SOLVERS.index(values[0]["solver"]),
-                                                       values[0]["hide_communication"], values[0]["threads"] if mode == "mpi" else 0))
+                                                       values[0]["backend"], values[0]["hide_communication"],
+                                                       values[0]["threads"] if mode == "mpi" else 0))
     workers = sorted({p[worker_key] for p in comparisons})
     grids = sorted({(p["nx"], p["ny"]) for p in comparisons}, key=lambda grid: (grid[0] * grid[1], grid))
     fig, axes = plt.subplots(len(groups), 1, figsize=(9, 3.8 * len(groups)), sharex=True, sharey=True,
@@ -181,7 +187,8 @@ def serial_speedup_figure(rows, mode, threads_per_rank=None):
         ax.tick_params(axis="x", labelbottom=True)
         ax.grid(True, alpha=0.25)
         ax.legend(fontsize=9, ncol=3, loc="upper left")
-    axes[-1, 0].set_xlabel("Julia threads (1 MPI rank)" if mode == "threads" else "MPI ranks (fixed threads/rank in each panel)")
+    axes[-1, 0].set_xlabel("Julia threads (1 MPI rank)" if mode == "threads" else
+                          "MPI ranks (CUDA: one GPU/rank; fixed host threads/rank in each panel)")
     fig.suptitle("Speedup over serial at the same grid · {} steps".format(comparisons[0]["steps"]), fontsize=14)
     fig.text(0.99, -0.015, "Markers: measured runs. Lines: visual guides. Shading: parallel IQR; serial median fixed.",
              ha="right", fontsize=8)
@@ -200,7 +207,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("csv", nargs="?", type=Path, default=DEFAULT_CSV)
     parser.add_argument("--plots", nargs="+", choices=PLOT_NAMES + tuple(ALIASES), default=["all"])
-    parser.add_argument("--solvers", nargs="+", choices=SOLVERS)
+    parser.add_argument("--solvers", type=solver_name, nargs="+", choices=SOLVERS)
+    parser.add_argument("--backend", choices=("cpu", "gpu", "both"), default="both")
     parser.add_argument("--hide-communication", choices=("off", "on", "both"), default="both")
     parser.add_argument("--threads-per-rank", type=int, help="MPI serial-relative comparison filter")
     parser.add_argument("--out", type=Path, help="Default: plots/ beside the input CSV")
@@ -210,6 +218,8 @@ def main():
     rows = load(args.csv)
     if args.solvers:
         rows = [r for r in rows if r["solver"] in args.solvers or r["solver"] == "serial"]
+    if args.backend != "both":
+        rows = [r for r in rows if r["solver"] == "serial" or r["backend"] == args.backend]
     if args.hide_communication != "both":
         rows = [r for r in rows if r["solver"] == "serial" or r["hide_communication"] == (args.hide_communication == "on")]
     selected = list(dict.fromkeys(p for name in args.plots for p in ALIASES.get(name, (name,))))

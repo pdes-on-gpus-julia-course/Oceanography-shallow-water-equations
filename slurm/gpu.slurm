@@ -7,4 +7,6 @@
 set -euo pipefail
 cd "${SLURM_SUBMIT_DIR:?Submit from the repository root}"
 export USE_GPU=true USE_MPI=false HIDE_COMMUNICATION=false
-srun --uenv=julia/26.3:v1 --view=juliaup julia --project -t 1 "${1:-scripts/dam_break.jl}"
+script="${1:-scripts/dam_break.jl}"
+if (( $# > 0 )); then shift; fi
+srun --uenv=julia/26.3:v1 --view=juliaup --gpu-bind=single:1 julia --project -t 1 "$script" "$@"

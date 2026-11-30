@@ -2,19 +2,22 @@
 
 Project for ETH Zürich's [PDE-on-GPU course](https://pde-on-gpu.vaw.ethz.ch/).
 The model is 2D, with a staggered C-grid, upwind advection and explicit time stepping.
-`src/ShallowWater2D.jl` contains the original serial solver.
-`src/ShallowWater2D_xPU_MPI.jl` contains the parallel solver used by the case and benchmark scripts.
-`src/ShallowWater2D_xPU_MPI_v1.jl` is the newer solver with a Cartesian 2D process grid.
-`src/ShallowWater2D_CPU_v2.jl` is CPU-only and uses MPI.jl directly for its
-Cartesian process grid and halo exchanges, without ImplicitGlobalGrid.
-The CUDA mode of `src/ShallowWater2D_xPU_MPI_v1.jl` is the GPU v1 reference.
-`src/ShallowWater2D_GPU_v2.jl` queues the separate averages, velocity, flux, depth
-and surface kernels asynchronously on the current task's CUDA stream. Each step
-synchronizes once before returning; MPI halo packing/unpacking remains synchronous
-so device buffers are ready before MPI accesses them. Direct MPI.jl halo exchanges
-require CUDA-aware MPI for neighboring ranks. Communication hiding is disabled.
-ParallelStencil runs the same kernels on CPU threads or CUDA GPUs.
-The base solver splits the domain into y-slabs.
+Current solver versions:
+
+| Selection | Source | Backend |
+| --- | --- | --- |
+| serial | src/ShallowWater2D.jl | Serial CPU reference |
+| xpu / base | src/ShallowWater2D_xPU_MPI.jl | Threads or CUDA; MPI y-slabs |
+| xpu_v1 / v1 | src/ShallowWater2D_xPU_MPI_v1.jl | Threads or CUDA; Cartesian MPI |
+| cpu_v2 / cpu | src/ShallowWater2D_CPU_v2.jl | CPU only; direct MPI, fused/SIMD kernels |
+| gpu_v2 / gpu | src/ShallowWater2D_GPU_v2.jl | CUDA only; asynchronous kernel launches, direct synchronous MPI |
+| xpu_v2 / v2 | src/ShallowWater2D_xPU_MPI_v2.jl | Retained for explicit selection; excluded from default campaigns |
+
+GPU_v2 synchronizes before returning from each step. Its MPI path requires
+CUDA-aware MPI; communication hiding is disabled. CPU_v2 retains the hiding
+flag for compatibility, but CPU kernels and MPI exchanges run synchronously.
+The case scripts currently load xpu/base. Tests and the current benchmark suite
+select all versions explicitly without moving the existing directories.
 
 From the project directory:
 
@@ -29,119 +32,112 @@ CairoMakie saves the animations in `videos/`.
 
 The local `Manifest.toml` is ignored by Git. After updating the repository,
 run the setup command above to align an older local manifest with Project.toml.
-MPI and ImplicitGlobalGrid are required dependencies of both xPU/MPI solvers,
+MPI and ImplicitGlobalGrid are required dependencies of the xPU solvers,
 even when tests run with `--no-mpi`; that flag disables distributed execution.
 
 ## Tests
 
-Run the runner corresponding to the solver being changed:
+All current versions use one shared command-line interface. Choose a solver
+through the main runner or use the existing versioned entry points:
 
 ```bash
-julia --project -t 4 tests/runtests.jl --cpu --no-mpi
-julia --project -t 4 tests/runtests_v1.jl --cpu --no-mpi
-julia --project -t 1 tests/runtests_v1.jl --cpu --mpi --ranks 4
-julia --project -t 1 tests/runtests_v1.jl --cpu --mpi --ranks 4 --hide-communication
+julia --project tests/runtests.jl --solver serial --cpu --no-mpi
+julia --project -t 4 tests/runtests.jl --solver xpu --cpu --no-mpi
+julia --project -t 4 tests/runtests.jl --solver xpu_v1 --cpu --no-mpi
 julia --project -t 4 tests/runtests_cpu_v2.jl --cpu --no-mpi
 julia --project -t 2 tests/runtests_cpu_v2.jl --cpu --mpi --ranks 4
 julia --project tests/runtests_gpu_v2.jl --no-mpi
 julia --project tests/runtests_gpu_v2.jl --mpi --ranks 4
-julia --project tests/runtests_v1.jl --help
+julia --project tests/runtests_v1.jl --gpu --mpi --ranks 4 --hide-communication
+julia --project tests/runtests.jl --help
 ```
 
-These commands work in PowerShell and Bash. The runner invokes MPI.jl's launcher
-automatically and preserves the active Julia project and threads per rank.
-The CPU-only v2 runner also supports the shared regression and Stoker flags.
-Its `--hide-communication` path is retained for compatibility; on the Threads
-backend, launches and MPI halo exchanges complete synchronously.
-The GPU_v2 runner defaults to CUDA. For development without a GPU, its `--cpu`
-flag runs the same numerical and halo-packing kernels with a test-only CPU
-backend substitution; this does not validate asynchronous CUDA execution or GPU-aware MPI.
-`--gpu` selects CUDA; `--no-hide-communication` disables hiding explicitly.
-Environment variables remain defaults for omitted flags. Under an existing
-MPI/Slurm launcher no extra ranks are launched.
-
-The flags are identical for `runtests.jl` and `runtests_v1.jl`. For example,
-run either solver on a custom global regression grid with custom boundary widths:
+These test commands work in PowerShell and Bash. MPI.jl's launcher is invoked
+automatically when requested, preserving the project and threads per rank.
+An existing Slurm/MPI launcher is reused. CUDA runs select the GPU before
+allocating solver fields: use the scheduler-assigned device when only one is
+visible, otherwise the node-local rank. Assign one GPU to each MPI rank.
+On Daint use the GPU Slurm launchers or an equivalent allocation/uenv with
+CUDA-aware MPI. For example, after entering the Julia uenv:
 
 ```bash
-julia --project -t 1 tests/runtests.jl --cpu --mpi --ranks 4 --hide-communication --nx 64 --ny 64 --steps 50 --boundary-width 4 4
-julia --project -t 1 tests/runtests_v1.jl --cpu --mpi --ranks 4 --hide-communication --nx 64 --ny 64 --steps 50 --boundary-width 4 4
+sbatch --account=pde-on-gpu-2026 --cpus-per-task=1 slurm/gpu.slurm tests/runtests_gpu_v2.jl
+NY=256 sbatch --account=pde-on-gpu-2026 -n4 --ntasks-per-node=4 --cpus-per-task=1 slurm/mpi_gpu.slurm tests/runtests_gpu_v2.jl
 ```
 
-`--nx`, `--ny` and `--steps` customize the regression cases. Without grid flags,
-the runner chooses its standard grids (including uneven blocks for v1).
-Analytical Stoker defaults to 128 columns and final time 2; its row count
-accommodates ranks and the selected boundary width.
-`--boundary-width` defaults to the chosen solver's setting. The base solver
-requires `ny` divisible by ranks; v1 distributes remainder cells in both directions.
-The naive solver's standalone `tests/stoker_validation.jl` needs no backend/MPI flags.
+The dedicated serial entry point is tests/runtests_serial.jl. The optional old
+xPU_v2 entry point remains tests/runtests_v2.jl, or --solver xpu_v2.
+No test campaign selects this version implicitly.
 
-For the extended Stoker validation, add `--stoker-full` to either runner:
-
-```bash
-julia --project -t 4 tests/runtests.jl --cpu --no-mpi --stoker-full
-julia --project -t 4 tests/runtests_v1.jl --cpu --no-mpi --stoker-full
-julia --project -t 1 tests/runtests_v1.jl --cpu --mpi --ranks 4 --stoker-full
-```
-
-This preserves the former xPU Stoker test: 255 columns, time 8, relative L1
-errors normalized by the exact solution below 1% for depth and 3% for velocity,
-volume drift below 1e-10 and transverse velocity below 1e-12 at every step.
-All evolving fields must remain finite, depth must remain positive, and final
-time must precede the arrival of the analytical waves at the walls.
-Without MPI its grid is 255x255; with MPI, rows are rounded up as needed for
-the base solver's equal slabs (255x256 on four ranks). Larger boundary widths
-can require additional rows. `--nx`, `--ny` and `--steps` do not alter this preset.
-Add `--verbose` for diagnostics every ten steps; final L1/Linf errors and maximum
-invariant drift are printed automatically. Both presets reuse the same analytical
-implementation in `tests/stoker_validation.jl`; there is no separate xPU copy.
-
-Both runners check the analytical Stoker solution, lake at rest, positive finite
-depth, volume conservation, walls, halos, gathering and agreement with the naive
-solver. Shared checks live in `tests/support/`, so new versions can reuse them.
-The serial reference is `src/ShallowWater2D.jl` itself.
-`tests/stoker_validation.jl` remains runnable on its own for the original
-naive-solver validation and exposes the analytical solution to both runners.
+The numerical suites check lake at rest, planar/circular dam breaks, finite
+positive depth, volume conservation, wall conditions and analytical Stoker.
+Parallel versions also check CFL and field agreement with the actual serial
+solver, halos/corners, shared faces and gathering. Cartesian solvers cover
+uniform, uneven and small local blocks. Shared validation lives in tests/support/.
 Numerical tests do not write videos.
-With `--hide-communication`, both runners also check boundary-first flux
-readiness using ParallelStencil's actual range splitter and the selected
-CPU/GPU kernel. This shared check uses temporary buffers and leaves the
-simulation state unchanged; no source parsing or scalar kernel copy is used.
+
+--nx, --ny and --steps customize regression cases. --boundary-width BX BY sets
+communication boundary widths. --hide-communication additionally checks that
+boundary fluxes are ready using the actual ParallelStencil splitter.
+GPU_v2 rejects this flag. CPU_v2 and serial reject --gpu; serial also rejects MPI.
+
+Add --stoker-full to any runner for the original 255-column, t=8 analytical
+validation, including relative L1 limits of 1% for depth and 3% for velocity,
+volume drift below 1e-10 and transverse velocity below 1e-12. The serial/no-MPI
+preset is 255×255; MPI rows are rounded as needed. The quick preset uses 128
+columns and t=2. Regression grid flags do not change these analytical presets.
+--verbose prints Stoker progress. The analytical implementation remains shared
+with tests/stoker_validation.jl, which can also run standalone for diagnostics.
+
+For development without a GPU, --cpu on tests/runtests_gpu_v2.jl uses the same
+numerical/packing kernels with a test-only backend substitution. This does not
+validate CUDA execution, asynchronous stream ordering or CUDA-aware MPI.
 
 ## Performance measurements
 
-The current CPU comparison of serial/base/v1/v2 is documented in
-[the second benchmark suite](benchmarks/second_benchmarks/README.md).
-Its preserved historical data is `benchmarks/second_benchmarks/results/5469044/samples.csv`, with
-the current runtime, scaling and serial-relative figures in
-`benchmarks/second_benchmarks/results/5469044/plots/`.
-The Slurm launcher accepts flags for grids, solvers, scaling, resources and
-communication hiding; every run starts independently in `results/JOB_ID/`.
-Plotting is a separate command and needs only the CSV, including on a local PC.
-
-`benchmarks/benchmark.jl` measures iteration time and effective throughput,
-excluding ten warm-up steps and visualization. It writes a CSV when
-`BENCHMARK_CSV` is set. `SOLVER_VERSION` selects `base` (default) or `v1`.
-The solver versions are hypotheses about performance; measure before choosing.
+Use [the current benchmark suite](benchmarks/second_benchmarks/README.md).
+It preserves size sweeps, strong/weak scaling, serial-relative speedups, repeated
+measurements and separate plotting. Solver selection is case-insensitive:
 
 ```bash
-SOLVER_VERSION=base BENCHMARK_CSV=benchmarks/base.csv julia --project -t 4 benchmarks/benchmark.jl
-SOLVER_VERSION=v1 BENCHMARK_CSV=benchmarks/v1.csv julia --project -t 4 benchmarks/benchmark.jl
-julia --project benchmarks/compare_benchmarks.jl benchmarks/base.csv benchmarks/v1.csv
+# CPU comparison; these solvers are also the default with --backend cpu.
+sbatch --account=pde-on-gpu-2026 benchmarks/second_benchmarks/suite.slurm --backend cpu --solvers serial xpu xpu_v1 cpu_v2
+
+# GPU comparison, with serial CPU baselines.
+sbatch --account=pde-on-gpu-2026 --gpus-per-node=4 benchmarks/second_benchmarks/suite.slurm --backend gpu --solvers serial xpu xpu_v1 gpu_v2 --experiments size strong_mpi weak_mpi --ranks 1 2 4 --serial-baseline
+
+# Optional old xPU_v2, only when requested.
+sbatch --account=pde-on-gpu-2026 benchmarks/second_benchmarks/suite.slurm --solvers xpu_v2
 ```
 
-`compare_benchmarks.jl` reports speedup between solvers with matching resources,
-or speedup and efficiency relative to a one-worker baseline for scaling tests.
-Historical `local_cpu*.csv` and `local_mpi2.csv` contain base-solver measurements.
-The simulation scripts in `scripts/` are independent of these measurements:
-`run_case.jl` drives the time loop, `parameters.jl` supplies defaults,
-`initial_conditions.jl` initializes fields and `visualize.jl` writes animations.
+--backend cpu/gpu/both controls the xPU implementations. Serial and CPU_v2
+always use CPU; GPU_v2 always uses CUDA. Default solvers follow the selected
+backend; xPU_v2 is excluded. CUDA scaling uses one GPU per MPI rank; thread
+sweeps are omitted for CUDA. GPU_v2 supports hiding=off only; with hiding=both,
+only its ordinary path is planned while other solvers retain both modes.
 
-See [parallelization notes](PARALLELIZATION_CHANGES.md) for GPU/MPI commands, tests and timings,
-and [the numerical method](firstversion/explanation.md) for the discretization.
+Each campaign writes cases.tsv, metadata.txt and samples.csv under
+benchmarks/second_benchmarks/results/JOB_ID/. New CSVs include backend and GPU
+count, keeping CPU/CUDA series separate. The plotter also reads historical CPU
+CSVs and accepts --solvers and --backend filters. Plot separately on any PC:
 
-Daint GPU results, calculated from [benchmarks/gpu](benchmarks/gpu/) and
-[benchmarks/gpu-large](benchmarks/gpu-large/), relative to one GPU at each size:
+```bash
+python benchmarks/second_benchmarks/plot.py benchmarks/second_benchmarks/results/JOB_ID/samples.csv
+```
+
+CPU_v2 and GPU_v2 can be selected together to collect runtime/scaling data in
+the same format. A dedicated CPU_v2/GPU_v2 ratio analysis is deferred.
+slurm/benchmark.slurm forwards flags to the current suite. first_benchmarks/
+and the preserved result campaigns remain historical: their v2 measurements
+refer to ShallowWater2D_xPU_MPI_v2.jl, not the new CPU_v2/GPU_v2 files.
+
+The simulation scripts remain independent: run_case.jl drives the loop,
+parameters.jl supplies defaults, initial_conditions.jl initializes fields and
+visualize.jl writes animations. See [the numerical method](firstversion/explanation.md)
+and [historical parallelization notes](PARALLELIZATION_CHANGES.md).
+
+Daint GPU results, calculated from [first_benchmarks/gpu](benchmarks/first_benchmarks/gpu/) and
+[first_benchmarks/gpu-large](benchmarks/first_benchmarks/gpu-large/), relative to one GPU at each size:
 
 | Global grid | Steps | Run | Speedup | Efficiency |
 | --- | ---: | --- | ---: | ---: |
@@ -152,4 +148,5 @@ Daint GPU results, calculated from [benchmarks/gpu](benchmarks/gpu/) and
 | 8192×8192 | 300 | 4 GPUs, MPI | 3.0447× | 76.12% |
 | 8192×8192 | 300 | 4 GPUs, MPI + hiding | 3.3298× | 83.25% |
 
-The parallelization notes also contain the local CPU results and test status.
+These GPU measurements concern the original xPU implementation; they do not
+validate or benchmark the new GPU_v2 implementation.

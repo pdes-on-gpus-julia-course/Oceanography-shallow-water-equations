@@ -10,22 +10,34 @@ from statistics import median
 ROOT = Path(__file__).resolve().parent
 DEFAULT_CSV = ROOT / "results" / "5469044" / "samples.csv"
 EXPERIMENTS = ("size", "strong_threads", "strong_mpi", "weak_threads", "weak_mpi")
-SOLVERS = ("serial", "base", "v1", "v2")
+SOLVERS = ("serial", "base", "v1", "cpu_v2", "gpu_v2", "v2")
+DEFAULT_SOLVERS = ("serial", "base", "v1", "cpu_v2")
+SOLVER_ALIASES = {"xpu": "base", "xpu_v1": "v1", "xpu_v2": "v2",
+                  "cpu": "cpu_v2", "gpu": "gpu_v2"}
 CASES = ("circular_dam_break", "planar_dam_break", "lake_rest")
 LEGACY_FIELDS = ("experiment", "solver", "ranks", "threads", "nx", "ny", "steps",
                  "warmup_steps", "warmup_runs", "repeats", "sample",
                  "runtime_s", "physical_time", "hmin", "volume_error")
 EXTRA_FIELDS = ("use_mpi", "hide_communication", "bw_x", "bw_y", "case",
                 "base_nx", "base_ny", "cfl", "lx", "ly")
-FIELDS = LEGACY_FIELDS + EXTRA_FIELDS
+PRE_BACKEND_FIELDS = LEGACY_FIELDS + EXTRA_FIELDS
+FIELDS = PRE_BACKEND_FIELDS + ("backend", "gpus")
 PROTOCOL = ("steps", "warmup_steps", "warmup_runs", "repeats")
 # A series may vary workers/grid, but never mix hiding, physics or protocol.
-SERIES = ("solver", "use_mpi", "hide_communication", "bw_x", "bw_y", "case", "cfl", "lx", "ly") + PROTOCOL
+SERIES = ("solver", "backend", "use_mpi", "hide_communication", "bw_x", "bw_y", "case", "cfl", "lx", "ly") + PROTOCOL
 CONFIG = ("experiment", "ranks", "threads", "nx", "ny", "base_nx", "base_ny") + SERIES
-PLAN_FIELDS = ("solver", "experiment", "nx", "ny", "ranks", "threads") + PROTOCOL + EXTRA_FIELDS + ("uenv", "view")
+PLAN_FIELDS = ("solver", "experiment", "nx", "ny", "ranks", "threads") + PROTOCOL + EXTRA_FIELDS + ("backend", "gpus", "uenv", "view")
 DEFAULT_N = (128, 256, 512, 1024, 2048, 4096)
 DEFAULT_THREADS = (1, 2, 4, 8, 16, 32, 64, 72)
 DEFAULT_RANKS = (1, 2, 4, 8, 16, 32, 64)
+
+
+def solver_name(value):
+    value = value.lower()
+    value = SOLVER_ALIASES.get(value, value)
+    if value not in SOLVERS:
+        raise argparse.ArgumentTypeError("Unknown solver: {}".format(value))
+    return value
 
 
 def factors(workers):
@@ -48,10 +60,11 @@ def parse_bool(value):
 
 def normalize(row):
     row = dict(row)
-    solver = row["solver"]
+    solver = row["solver"] = solver_name(row["solver"])
     worker = int(row["threads"] if row["experiment"].endswith("threads") else row["ranks"])
     fx, fy = factors(worker) if row["experiment"].startswith("weak") else (1, 1)
-    defaults = dict(use_mpi=str(solver != "serial").lower(), hide_communication="false",
+    defaults = dict(backend="cpu", gpus="0",
+                    use_mpi=str(solver != "serial").lower(), hide_communication="false",
                     bw_x=str(8 if solver == "base" else (0 if solver == "serial" else 2)),
                     bw_y=str(0 if solver == "serial" else 2), case="circular_dam_break",
                     base_nx=str(int(row["nx"]) // fx), base_ny=str(int(row["ny"]) // fy),
@@ -59,7 +72,7 @@ def normalize(row):
     for key, value in defaults.items():
         row.setdefault(key, value)
     # Canonical textual types prevent 1 / 01 and true / True becoming two groups.
-    for key in ("ranks", "threads", "nx", "ny", "sample", "base_nx", "base_ny", "bw_x", "bw_y") + PROTOCOL:
+    for key in ("ranks", "threads", "nx", "ny", "sample", "base_nx", "base_ny", "bw_x", "bw_y", "gpus") + PROTOCOL:
         row[key] = str(int(row[key]))
     for key in ("use_mpi", "hide_communication"):
         row[key] = str(parse_bool(row[key])).lower()
@@ -69,14 +82,14 @@ def normalize(row):
 
 
 def read_samples(paths):
-    """Accept a standalone new CSV or the historical 15-column format. No sidecars."""
+    """Accept 27-column CPU/CUDA and historical 15/25-column CPU CSVs. No sidecars."""
     if isinstance(paths, (str, Path)):
         paths = [paths]
     rows, groups, seen = [], defaultdict(list), set()
     for path in paths:
         with Path(path).open(newline="") as handle:
             reader = csv.DictReader(handle)
-            if tuple(reader.fieldnames or ()) not in (LEGACY_FIELDS, FIELDS):
+            if tuple(reader.fieldnames or ()) not in (LEGACY_FIELDS, PRE_BACKEND_FIELDS, FIELDS):
                 raise ValueError("Unexpected CSV header: {}".format(path))
             for raw in reader:
                 if None in raw or any(v is None for v in raw.values()):
@@ -84,6 +97,14 @@ def read_samples(paths):
                 row = normalize(raw)
                 if row["solver"] not in SOLVERS or row["experiment"] not in EXPERIMENTS or row["case"] not in CASES:
                     raise ValueError("Unknown solver, experiment or case")
+                if row["backend"] not in ("cpu", "gpu"):
+                    raise ValueError("Unknown backend")
+                if int(row["gpus"]) != (int(row["ranks"]) if row["backend"] == "gpu" else 0):
+                    raise ValueError("GPU measurements require one GPU per rank; CPU measurements use zero GPUs")
+                if row["solver"] in ("serial", "cpu_v2") and row["backend"] != "cpu":
+                    raise ValueError("Serial/CPU_v2 require the CPU backend")
+                if row["solver"] == "gpu_v2" and (row["backend"] != "gpu" or parse_bool(row["hide_communication"])):
+                    raise ValueError("GPU_v2 requires CUDA without communication hiding")
                 for key in ("ranks", "threads", "nx", "ny", "sample", "base_nx", "base_ny", "steps"):
                     if int(row[key]) <= 0:
                         raise ValueError("Expected positive {}".format(key))
@@ -140,6 +161,7 @@ def summarize(rows):
     for values in groups.values():
         first = values[0]
         item = {k: first[k] for k in CONFIG}
+        item["gpus"] = int(first["gpus"])
         for key in integers:
             item[key] = int(item[key])
         for key in ("use_mpi", "hide_communication"):
@@ -170,9 +192,10 @@ def serial_comparisons(rows, mode, threads_per_rank=None):
     if mode not in ("threads", "mpi"):
         raise ValueError("Expected threads or mpi")
     serial = {(r["nx"], r["ny"], physics_key(r)): r for r in rows if r["solver"] == "serial"}
-    mpi_threads = {r["threads"] for r in rows if r["experiment"].endswith("_mpi") and r["use_mpi"]}
+    mpi_threads = {(r["backend"], r["threads"]) for r in rows
+                   if r["experiment"].endswith("_mpi") and r["use_mpi"]}
     if threads_per_rank is not None:
-        mpi_threads = {threads_per_rank} if threads_per_rank in mpi_threads else set()
+        mpi_threads = {pair for pair in mpi_threads if pair[1] == threads_per_rank}
     priorities = (("size", "strong_threads", "weak_threads", "strong_mpi", "weak_mpi") if mode == "threads"
                   else ("strong_mpi", "weak_mpi", "strong_threads", "weak_threads", "size"))
     selected = {}
@@ -180,9 +203,9 @@ def serial_comparisons(rows, mode, threads_per_rank=None):
         for row in rows:
             if row["experiment"] != experiment or row["solver"] == "serial":
                 continue
-            if mode == "threads" and row["ranks"] != 1:
+            if mode == "threads" and (row["ranks"] != 1 or row["backend"] != "cpu"):
                 continue
-            if mode == "mpi" and (row["threads"] not in mpi_threads or not row["use_mpi"]):
+            if mode == "mpi" and ((row["backend"], row["threads"]) not in mpi_threads or not row["use_mpi"]):
                 continue
             key = (row["nx"], row["ny"], physics_key(row))
             if key not in serial:
@@ -256,6 +279,8 @@ def case_error(case):
         return "Each global dimension must be at least 3"
     if case["solver"] == "serial":
         return None
+    if case["solver"] == "gpu_v2" and case["hide_communication"]:
+        return "GPU_v2 does not support communication hiding"
     mpi, hide = case["use_mpi"], case["hide_communication"]
     bx, by = case["bw_x"], case["bw_y"]
     if not mpi and ranks != 1:
@@ -282,7 +307,11 @@ def case_error(case):
 
 def make_plan(args):
     experiments = expand_experiments(args.experiments)
-    for values in (args.threads, args.ranks, args.solvers):
+    if args.solvers is None:
+        args.solvers = list(DEFAULT_SOLVERS if args.backend == "cpu" else
+                            (("serial", "base", "v1", "gpu_v2") if args.backend == "gpu" else
+                             ("serial", "base", "v1", "cpu_v2", "gpu_v2")))
+    for values in (args.threads, args.ranks or (), args.solvers):
         if len(set(values)) != len(values):
             raise ValueError("Solver/worker lists must not contain duplicates")
     if args.repeats < 4:
@@ -302,7 +331,7 @@ def make_plan(args):
     cases, skipped = [], []
     seen = set()
 
-    def add(solver, experiment, nx, ny, ranks, threads, base_nx, base_ny, hidden=False):
+    def add(solver, backend, experiment, nx, ny, ranks, threads, base_nx, base_ny, hidden=False):
         widths = args.boundary_width or ((8, 2) if solver == "base" else (2, 2))
         item = dict(solver=solver, experiment=experiment, nx=nx, ny=ny, ranks=ranks, threads=threads,
                     steps=args.steps, warmup_steps=args.warmup_steps, warmup_runs=args.warmup_runs,
@@ -310,13 +339,14 @@ def make_plan(args):
                     hide_communication=hidden, bw_x=widths[0] if solver != "serial" else 0,
                     bw_y=widths[1] if solver != "serial" else 0, case=args.case,
                     base_nx=base_nx, base_ny=base_ny, cfl=args.cfl, lx=args.lx, ly=args.ly,
+                    backend=backend, gpus=ranks if backend == "gpu" else 0,
                     uenv=args.uenv, view=args.view)
         key = tuple(item[k] for k in PLAN_FIELDS)
         if key in seen:
             return
         error = case_error(item)
         if error:
-            message = "{} {} {}x{} ranks={} threads={}: {}".format(solver, experiment, nx, ny, ranks, threads, error)
+            message = "{} [{}] {} {}x{} ranks={} threads={}: {}".format(solver, backend, experiment, nx, ny, ranks, threads, error)
             if args.skip_invalid:
                 skipped.append(message)
                 return
@@ -324,29 +354,52 @@ def make_plan(args):
         seen.add(key)
         cases.append(item)
 
-    parallel = [s for s in args.solvers if s != "serial"]
+    def backends(solver):
+        if solver in ("serial", "cpu_v2"):
+            return ("cpu",)
+        if solver == "gpu_v2":
+            return ("gpu",)
+        return ("cpu", "gpu") if args.backend == "both" else (args.backend,)
+
+    def hiding(solver):
+        if solver == "serial":
+            return (False,)
+        # A mixed campaign may measure hiding on xPU and the ordinary GPU_v2 path.
+        if solver == "gpu_v2" and args.hide_communication == "both":
+            skipped.append("gpu_v2: hiding=on unsupported; keeping hiding=off")
+            return (False,)
+        return hide_modes
+
+    modes = [(s, b) for s in args.solvers for b in backends(s)]
+    solver_hiding = {s: hiding(s) for s in args.solvers}
     if "size" in experiments:
         for nx, ny in size_grids:
-            for solver in args.solvers:
-                for hidden in ((False,) if solver == "serial" else hide_modes):
-                    add(solver, "size", nx, ny, 1, 1, nx, ny, hidden)
+            for solver, backend in modes:
+                for hidden in solver_hiding[solver]:
+                    add(solver, backend, "size", nx, ny, 1, 1, nx, ny, hidden)
     for experiment in experiments:
         if experiment == "size":
             continue
         thread_axis = experiment.endswith("threads")
-        workers = args.threads if thread_axis else args.ranks
-        for base_nx, base_ny in (weak_grids if experiment.startswith("weak") else strong_grids):
-            for worker in workers:
-                nx, ny = (weak_grid(base_nx, base_ny, worker, args.weak_shape)
-                          if experiment.startswith("weak") else (base_nx, base_ny))
-                for solver in parallel:
-                    for hidden in hide_modes:
-                        add(solver, experiment, nx, ny, 1 if thread_axis else worker,
-                            worker if thread_axis else args.threads_per_rank, base_nx, base_ny, hidden)
+        for solver, backend in modes:
+            if solver == "serial":
+                continue
+            if thread_axis and backend == "gpu":
+                skipped.append("{} [{}]: {} omitted; use MPI sweeps for GPU scaling".format(solver, backend, experiment))
+                continue
+            workers = args.threads if thread_axis else (args.ranks or ((1, 2, 4) if backend == "gpu" else DEFAULT_RANKS))
+            for base_nx, base_ny in (weak_grids if experiment.startswith("weak") else strong_grids):
+                for worker in workers:
+                    nx, ny = (weak_grid(base_nx, base_ny, worker, args.weak_shape)
+                              if experiment.startswith("weak") else (base_nx, base_ny))
+                    for hidden in solver_hiding[solver]:
+                        add(solver, backend, experiment, nx, ny, 1 if thread_axis else worker,
+                            worker if thread_axis else (args.gpu_threads_per_rank if backend == "gpu" else args.threads_per_rank),
+                            base_nx, base_ny, hidden)
     if args.serial_baseline:
         grids = list(dict.fromkeys((c["nx"], c["ny"]) for c in cases))
         for nx, ny in grids:
-            add("serial", "size", nx, ny, 1, 1, nx, ny)
+            add("serial", "cpu", "size", nx, ny, 1, 1, nx, ny)
     if not cases:
         raise ValueError("No benchmark cases selected")
     return cases, skipped
@@ -355,10 +408,14 @@ def make_plan(args):
 def plan_parser(subparsers):
     parser = subparsers.add_parser("plan", help="Build a campaign from flags; no previous results needed")
     parser.add_argument("--experiments", nargs="+", choices=EXPERIMENTS + ("all", "strong", "weak"), default=["all"])
-    parser.add_argument("--solvers", nargs="+", choices=SOLVERS, default=list(SOLVERS))
+    parser.add_argument("--solvers", type=solver_name, nargs="+", choices=SOLVERS,
+                        help="Default: serial xpu xpu_v1 + CPU_v2/GPU_v2 according to --backend. Aliases: xpu/base, xpu_v1/v1, xpu_v2/v2, cpu, gpu")
+    parser.add_argument("--backend", choices=("cpu", "gpu", "both"), default="cpu",
+                        help="Backend for xPU solvers; serial/CPU_v2 always use CPU, GPU_v2 always uses CUDA")
     parser.add_argument("--threads", type=positive, nargs="+", default=list(DEFAULT_THREADS))
-    parser.add_argument("--ranks", type=positive, nargs="+", default=list(DEFAULT_RANKS))
+    parser.add_argument("--ranks", type=positive, nargs="+", help="MPI ranks; default CPU 1..64, GPU 1 2 4 (one GPU/rank)")
     parser.add_argument("--threads-per-rank", type=positive, default=4)
+    parser.add_argument("--gpu-threads-per-rank", type=positive, default=1, help="Host threads per GPU rank in MPI sweeps")
     parser.add_argument("--nx", type=positive, nargs="+", help="Size/strong grid columns; default size 128..4096, strong 4096")
     parser.add_argument("--ny", type=positive, nargs="+", help="Size/strong rows; omitted means square grids")
     parser.add_argument("--strong-nx", type=positive, nargs="+", help="Override --nx for strong scaling")

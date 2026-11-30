@@ -1,5 +1,5 @@
 #!/bin/bash -l
-# CPU benchmarks on Daint. Benchmark flags go AFTER the script path.
+# CPU/CUDA benchmarks on Daint. Benchmark flags go AFTER the script path.
 #SBATCH --job-name=swe_second
 #SBATCH --output=swe_second.%j.out
 #SBATCH --error=swe_second.%j.err
@@ -33,11 +33,17 @@ mkdir "$out" # Refuse to overwrite an existing job, including after requeue.
 import csv, os, sys
 cores = int(os.environ['SLURM_CPUS_ON_NODE'])
 nodes = int(os.environ['SLURM_JOB_NUM_NODES'])
+gpu_total = os.environ.get('SLURM_GPUS')
+gpu_per_node = os.environ.get('SLURM_GPUS_ON_NODE', '0')
+# SLURM_GPUS is total when set; otherwise use the per-node count.
+gpus = int(gpu_total) if gpu_total else int(gpu_per_node) * nodes
 with open(sys.argv[1]) as handle:
     for case in csv.DictReader(handle, delimiter='\t'):
         ranks, threads = int(case['ranks']), int(case['threads'])
         if threads > cores or ranks > (cores // threads) * nodes:
             raise ValueError('Allocated resources do not fit {} ranks x {} threads'.format(ranks, threads))
+        if case['backend'] == 'gpu' and int(case['gpus']) > gpus:
+            raise ValueError('Case needs {} GPUs, allocation has {}; request --gpus-per-node=4 (or suitable GPU resources) before the script path'.format(case['gpus'], gpus))
 PY
 
 # CSCS exposes gh,gpu for Grace-Hopper nodes. No hostname is pinned.
@@ -59,7 +65,7 @@ hardware_report=$(srun --input=none --exact \
     ' < /dev/null)
 printf '%s\n' "$hardware_report"
 
-export USE_GPU=false OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 LC_ALL=C
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 LC_ALL=C
 {
     date -u
     printf 'arguments:'; printf ' %q' "$@"; printf '\n'
@@ -70,7 +76,7 @@ export USE_GPU=false OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 LC_ALL=C
     git rev-parse HEAD || true
     git status --short || true
     scontrol show job "$SLURM_JOB_ID"
-    sha256sum src/ShallowWater2D*.jl scripts/parameters.jl scripts/initial_conditions.jl \
+    sha256sum src/ShallowWater2D*.jl scripts/parameters.jl scripts/initial_conditions.jl scripts/gpu_device.jl \
         benchmarks/second_benchmarks/benchmark.jl "$planner" \
         benchmarks/second_benchmarks/suite.slurm Project.toml
     if [[ -f Manifest.toml ]]; then sha256sum Manifest.toml; fi
@@ -81,16 +87,25 @@ completed=0
 # Descriptor 3 keeps the plan independent of srun's input.
 while IFS=$'\t' read -r -u 3 solver experiment nx ny ranks threads \
     steps warmup_steps warmup_runs repeats use_mpi hidden bw_x bw_y scenario \
-    base_nx base_ny cfl lx ly uenv view; do
+    base_nx base_ny cfl lx ly backend gpus uenv view; do
     [[ "$solver" == solver ]] && continue
     export STEPS="$steps" WARMUP_STEPS="$warmup_steps" WARMUP_RUNS="$warmup_runs" REPEATS="$repeats"
     export USE_MPI="$use_mpi" HIDE_COMMUNICATION="$hidden" BW_X="$bw_x" BW_Y="$bw_y"
     export BENCHMARK_CASE="$scenario" BASE_NX="$base_nx" BASE_NY="$base_ny"
     export BENCHMARK_CFL="$cfl" BENCHMARK_LX="$lx" BENCHMARK_LY="$ly"
-    echo "[$((completed + 1))/$planned] $experiment $solver ${nx}x${ny} ranks=$ranks threads=$threads hiding=$hidden"
+    export BENCHMARK_BACKEND="$backend"
+    gpu_options=()
+    if [[ "$backend" == gpu ]]; then
+        export USE_GPU=true MPICH_GPU_SUPPORT_ENABLED=1 IGG_CUDAAWARE_MPI=1
+        gpu_options=(--gpus-per-task=1 --gpu-bind=single:1)
+    else
+        export USE_GPU=false
+    fi
+    echo "[$((completed + 1))/$planned] $experiment $solver backend=$backend ${nx}x${ny} ranks=$ranks threads=$threads GPUs=$gpus hiding=$hidden"
     srun --input=none --uenv="$uenv" --view="$view" --exact \
         --nodes="1-${SLURM_JOB_NUM_NODES}" --distribution=block:block \
         --ntasks="$ranks" --cpus-per-task="$threads" --cpu-bind=cores \
+        "${gpu_options[@]}" \
         julia --project=. --startup-file=no -t "$threads" \
         benchmarks/second_benchmarks/benchmark.jl \
         "$solver" "$experiment" "$nx" "$ny" "$ranks" "$out/samples.csv" < /dev/null

@@ -1,4 +1,4 @@
-# Shared command-line handling for the base, v1 and v2 test runners.
+# Shared command-line handling for serial, xPU, CPU_v2 and GPU_v2 runners.
 # Parses backend, MPI ranks, communication hiding, regression grid/step limits
 # and boundary widths. Flags override legacy environment-variable defaults.
 
@@ -14,8 +14,12 @@ module TestCLI
 const HELP = """
 Usage: julia --project [-t THREADS] tests/runtests.jl [OPTIONS]
        julia --project [-t THREADS] tests/runtests_v1.jl [OPTIONS]
-       julia --project [-t THREADS] tests/runtests_v2.jl [OPTIONS]
+       julia --project [-t THREADS] tests/runtests_cpu_v2.jl [OPTIONS]
+       julia --project [-t THREADS] tests/runtests_gpu_v2.jl [OPTIONS]
+       julia --project tests/runtests_serial.jl [OPTIONS]
 
+  --solver NAME            serial, xpu/base, xpu_v1/v1, cpu_v2/cpu, gpu_v2/gpu
+                           xpu_v2/v2 remains available only when selected
   --cpu                    Use CPU threads
   --gpu                    Use CUDA
   --mpi                    Enable MPI (launch 4 local ranks by default)
@@ -34,6 +38,9 @@ Usage: julia --project [-t THREADS] tests/runtests.jl [OPTIONS]
 Julia's -t option sets threads per rank. Existing USE_GPU, USE_MPI and
 HIDE_COMMUNICATION environment settings remain defaults for omitted flags.
 Under an external MPI launcher the runner uses the existing ranks.
+GPU_v2 defaults to CUDA and rejects hiding; --cpu checks its kernels only.
+CPU_v2 and serial reject --gpu. Serial also rejects MPI and hiding.
+Real GPU runs select one visible GPU per local MPI rank before allocation.
 Grid/step options affect regression cases. Stoker defaults to nx=128, t=2;
 --stoker-full selects nx=255, t=8. Each preset has its own error tolerances.
 """
@@ -44,8 +51,10 @@ function positive_integer(value, flag; minimum=1)
     return parsed
 end
 
-function parse_options(args; env=ENV)
+function parse_options(args; env=ENV, default_solver="base")
+    solver = default_solver
     gpu = parse(Bool, get(env, "USE_GPU", "false"))
+    backend_explicit = false
     mpi = parse(Bool, get(env, "USE_MPI", "false"))
     hide = parse(Bool, get(env, "HIDE_COMMUNICATION", "false"))
     ranks, launch, worker = 4, false, false
@@ -60,8 +69,16 @@ function parse_options(args; env=ENV)
             return (; help=true)
         elseif arg == "--cpu"
             gpu = false
+            backend_explicit = true
         elseif arg == "--gpu"
             gpu = true
+            backend_explicit = true
+        elseif arg == "--solver"
+            i < length(args) || error("--solver requires a name")
+            i += 1
+            name = lowercase(args[i])
+            solver = get(Dict("xpu" => "base", "xpu_v1" => "v1", "xpu_v2" => "v2",
+                              "cpu" => "cpu_v2", "gpu" => "gpu_v2"), name, name)
         elseif arg == "--mpi"
             mpi, launch = true, true
         elseif arg == "--no-mpi"
@@ -98,8 +115,13 @@ function parse_options(args; env=ENV)
         end
         i += 1
     end
+    solver in ("serial", "base", "v1", "v2", "cpu_v2", "gpu_v2") || error("Unknown solver: $solver")
+    solver == "gpu_v2" && !backend_explicit && (gpu = true)
+    solver in ("serial", "cpu_v2") && gpu && error("$solver supports --cpu only")
+    solver == "serial" && (mpi || hide) && error("Serial tests require --no-mpi and no hiding")
+    solver == "gpu_v2" && hide && error("GPU_v2 uses synchronous MPI exchanges; disable hiding")
     hide && !mpi && error("--hide-communication requires --mpi (or USE_MPI=true)")
-    return (; help=false, gpu, mpi, hide, ranks, launch, worker, nx, ny, steps,
+    return (; help=false, solver, gpu, mpi, hide, ranks, launch, worker, nx, ny, steps,
             boundary_width, stoker_full, verbose)
 end
 
@@ -115,8 +137,8 @@ function launch_mpi(options, args, script)
     exit(process.exitcode)
 end
 
-function configure(args, script)
-    options = parse_options(args)
+function configure(args, script; default_solver="base")
+    options = parse_options(args; default_solver)
     if options.help
         println(HELP)
         exit(0)
