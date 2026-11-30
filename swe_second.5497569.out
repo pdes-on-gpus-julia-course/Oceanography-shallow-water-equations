@@ -1,0 +1,397 @@
+Planned 114 configurations -> benchmarks/second_benchmarks/results/5497569/cases.tsv
+Checking NVIDIA Grace ARM / Neoverse-V2 CPUs on all allocated nodes
+nid005542: NVIDIA Grace / Neoverse-V2 / aarch64
+[1/114] size serial backend=cpu 128x128 ranks=1 threads=1 GPUs=0 hiding=false
+Julia 1.12.7; CPU neoverse-v2; solver=serial backend=cpu
+placement: experiment=size solver=serial rank=0 node=nid005542 threads=1 Cpus_allowed_list:	0
+case=circular_dam_break mpi=false hiding=false boundary_width=(0, 0)
+size serial 128x128 ranks=1 threads=1 sample=1 runtime=0.0486251 s
+size serial 128x128 ranks=1 threads=1 sample=2 runtime=0.0484914 s
+size serial 128x128 ranks=1 threads=1 sample=3 runtime=0.0486973 s
+size serial 128x128 ranks=1 threads=1 sample=4 runtime=0.0485828 s
+size serial 128x128 ranks=1 threads=1 sample=5 runtime=0.048415 s
+[2/114] size base backend=cpu 128x128 ranks=1 threads=1 GPUs=0 hiding=true
+Global grid: 128x130x1 (nprocs: 1, dims: 1x1x1; device support: none)
+Julia 1.12.7; CPU neoverse-v2; solver=base backend=cpu
+placement: experiment=size solver=base rank=0 node=nid005542 threads=1 Cpus_allowed_list:	0
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(8, 2)
+size base 128x128 ranks=1 threads=1 sample=1 runtime=0.136519 s
+size base 128x128 ranks=1 threads=1 sample=2 runtime=0.133373 s
+size base 128x128 ranks=1 threads=1 sample=3 runtime=0.133637 s
+size base 128x128 ranks=1 threads=1 sample=4 runtime=0.133444 s
+size base 128x128 ranks=1 threads=1 sample=5 runtime=0.133671 s
+[3/114] size v1 backend=cpu 128x128 ranks=1 threads=1 GPUs=0 hiding=true
+Global grid: 130x130x1 (nprocs: 1, dims: 1x1x1; device support: none)
+Julia 1.12.7; CPU neoverse-v2; solver=v1 backend=cpu
+placement: experiment=size solver=v1 rank=0 node=nid005542 threads=1 Cpus_allowed_list:	0
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(2, 2)
+size v1 128x128 ranks=1 threads=1 sample=1 runtime=0.149255 s
+size v1 128x128 ranks=1 threads=1 sample=2 runtime=0.148745 s
+size v1 128x128 ranks=1 threads=1 sample=3 runtime=0.149954 s
+size v1 128x128 ranks=1 threads=1 sample=4 runtime=0.149998 s
+size v1 128x128 ranks=1 threads=1 sample=5 runtime=0.148585 s
+[4/114] size cpu_v2 backend=cpu 128x128 ranks=1 threads=1 GPUs=0 hiding=true
+Julia 1.12.7; CPU neoverse-v2; solver=cpu_v2 backend=cpu
+placement: experiment=size solver=cpu_v2 rank=0 node=nid005542 threads=1 Cpus_allowed_list:	0
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(2, 2)
+size cpu_v2 128x128 ranks=1 threads=1 sample=1 runtime=0.0626613 s
+size cpu_v2 128x128 ranks=1 threads=1 sample=2 runtime=0.062321 s
+size cpu_v2 128x128 ranks=1 threads=1 sample=3 runtime=0.0622579 s
+size cpu_v2 128x128 ranks=1 threads=1 sample=4 runtime=0.0622391 s
+size cpu_v2 128x128 ranks=1 threads=1 sample=5 runtime=0.0623454 s
+[5/114] size serial backend=cpu 256x256 ranks=1 threads=1 GPUs=0 hiding=false
+Julia 1.12.7; CPU neoverse-v2; solver=serial backend=cpu
+placement: experiment=size solver=serial rank=0 node=nid005542 threads=1 Cpus_allowed_list:	0
+case=circular_dam_break mpi=false hiding=false boundary_width=(0, 0)
+size serial 256x256 ranks=1 threads=1 sample=1 runtime=0.196977 s
+size serial 256x256 ranks=1 threads=1 sample=2 runtime=0.194529 s
+size serial 256x256 ranks=1 threads=1 sample=3 runtime=0.195601 s
+size serial 256x256 ranks=1 threads=1 sample=4 runtime=0.192943 s
+size serial 256x256 ranks=1 threads=1 sample=5 runtime=0.192539 s
+[6/114] size base backend=cpu 256x256 ranks=1 threads=1 GPUs=0 hiding=true
+Global grid: 256x258x1 (nprocs: 1, dims: 1x1x1; device support: none)
+Julia 1.12.7; CPU neoverse-v2; solver=base backend=cpu
+placement: experiment=size solver=base rank=0 node=nid005542 threads=1 Cpus_allowed_list:	0
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(8, 2)
+size base 256x256 ranks=1 threads=1 sample=1 runtime=0.479202 s
+size base 256x256 ranks=1 threads=1 sample=2 runtime=0.478516 s
+size base 256x256 ranks=1 threads=1 sample=3 runtime=0.486993 s
+size base 256x256 ranks=1 threads=1 sample=4 runtime=0.479457 s
+size base 256x256 ranks=1 threads=1 sample=5 runtime=0.490742 s
+[7/114] size v1 backend=cpu 256x256 ranks=1 threads=1 GPUs=0 hiding=true
+Global grid: 258x258x1 (nprocs: 1, dims: 1x1x1; device support: none)
+Julia 1.12.7; CPU neoverse-v2; solver=v1 backend=cpu
+placement: experiment=size solver=v1 rank=0 node=nid005542 threads=1 Cpus_allowed_list:	0
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(2, 2)
+size v1 256x256 ranks=1 threads=1 sample=1 runtime=0.535717 s
+size v1 256x256 ranks=1 threads=1 sample=2 runtime=0.53579 s
+size v1 256x256 ranks=1 threads=1 sample=3 runtime=0.536132 s
+size v1 256x256 ranks=1 threads=1 sample=4 runtime=0.534554 s
+size v1 256x256 ranks=1 threads=1 sample=5 runtime=0.533398 s
+[8/114] size cpu_v2 backend=cpu 256x256 ranks=1 threads=1 GPUs=0 hiding=true
+Julia 1.12.7; CPU neoverse-v2; solver=cpu_v2 backend=cpu
+placement: experiment=size solver=cpu_v2 rank=0 node=nid005542 threads=1 Cpus_allowed_list:	0
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(2, 2)
+size cpu_v2 256x256 ranks=1 threads=1 sample=1 runtime=0.220202 s
+size cpu_v2 256x256 ranks=1 threads=1 sample=2 runtime=0.219666 s
+size cpu_v2 256x256 ranks=1 threads=1 sample=3 runtime=0.219804 s
+size cpu_v2 256x256 ranks=1 threads=1 sample=4 runtime=0.229779 s
+size cpu_v2 256x256 ranks=1 threads=1 sample=5 runtime=0.2198 s
+[9/114] size serial backend=cpu 512x512 ranks=1 threads=1 GPUs=0 hiding=false
+Julia 1.12.7; CPU neoverse-v2; solver=serial backend=cpu
+placement: experiment=size solver=serial rank=0 node=nid005542 threads=1 Cpus_allowed_list:	0
+case=circular_dam_break mpi=false hiding=false boundary_width=(0, 0)
+size serial 512x512 ranks=1 threads=1 sample=1 runtime=0.783157 s
+size serial 512x512 ranks=1 threads=1 sample=2 runtime=0.791783 s
+size serial 512x512 ranks=1 threads=1 sample=3 runtime=0.781922 s
+size serial 512x512 ranks=1 threads=1 sample=4 runtime=0.780003 s
+size serial 512x512 ranks=1 threads=1 sample=5 runtime=0.780188 s
+[10/114] size base backend=cpu 512x512 ranks=1 threads=1 GPUs=0 hiding=true
+Global grid: 512x514x1 (nprocs: 1, dims: 1x1x1; device support: none)
+Julia 1.12.7; CPU neoverse-v2; solver=base backend=cpu
+placement: experiment=size solver=base rank=0 node=nid005542 threads=1 Cpus_allowed_list:	0
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(8, 2)
+size base 512x512 ranks=1 threads=1 sample=1 runtime=1.85722 s
+size base 512x512 ranks=1 threads=1 sample=2 runtime=1.84939 s
+size base 512x512 ranks=1 threads=1 sample=3 runtime=1.85623 s
+size base 512x512 ranks=1 threads=1 sample=4 runtime=1.86096 s
+size base 512x512 ranks=1 threads=1 sample=5 runtime=1.8498 s
+[11/114] size v1 backend=cpu 512x512 ranks=1 threads=1 GPUs=0 hiding=true
+Global grid: 514x514x1 (nprocs: 1, dims: 1x1x1; device support: none)
+Julia 1.12.7; CPU neoverse-v2; solver=v1 backend=cpu
+placement: experiment=size solver=v1 rank=0 node=nid005542 threads=1 Cpus_allowed_list:	0
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(2, 2)
+size v1 512x512 ranks=1 threads=1 sample=1 runtime=2.0749 s
+size v1 512x512 ranks=1 threads=1 sample=2 runtime=2.08002 s
+size v1 512x512 ranks=1 threads=1 sample=3 runtime=2.07505 s
+size v1 512x512 ranks=1 threads=1 sample=4 runtime=2.09217 s
+size v1 512x512 ranks=1 threads=1 sample=5 runtime=2.06946 s
+[12/114] size cpu_v2 backend=cpu 512x512 ranks=1 threads=1 GPUs=0 hiding=true
+Julia 1.12.7; CPU neoverse-v2; solver=cpu_v2 backend=cpu
+placement: experiment=size solver=cpu_v2 rank=0 node=nid005542 threads=1 Cpus_allowed_list:	0
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(2, 2)
+size cpu_v2 512x512 ranks=1 threads=1 sample=1 runtime=0.851138 s
+size cpu_v2 512x512 ranks=1 threads=1 sample=2 runtime=0.852642 s
+size cpu_v2 512x512 ranks=1 threads=1 sample=3 runtime=0.850245 s
+size cpu_v2 512x512 ranks=1 threads=1 sample=4 runtime=0.850362 s
+size cpu_v2 512x512 ranks=1 threads=1 sample=5 runtime=0.860549 s
+[13/114] size serial backend=cpu 1024x1024 ranks=1 threads=1 GPUs=0 hiding=false
+Julia 1.12.7; CPU neoverse-v2; solver=serial backend=cpu
+placement: experiment=size solver=serial rank=0 node=nid005542 threads=1 Cpus_allowed_list:	0
+case=circular_dam_break mpi=false hiding=false boundary_width=(0, 0)
+size serial 1024x1024 ranks=1 threads=1 sample=1 runtime=3.39416 s
+size serial 1024x1024 ranks=1 threads=1 sample=2 runtime=3.39439 s
+size serial 1024x1024 ranks=1 threads=1 sample=3 runtime=3.40258 s
+size serial 1024x1024 ranks=1 threads=1 sample=4 runtime=3.46087 s
+size serial 1024x1024 ranks=1 threads=1 sample=5 runtime=3.45909 s
+[14/114] size base backend=cpu 1024x1024 ranks=1 threads=1 GPUs=0 hiding=true
+Global grid: 1024x1026x1 (nprocs: 1, dims: 1x1x1; device support: none)
+Julia 1.12.7; CPU neoverse-v2; solver=base backend=cpu
+placement: experiment=size solver=base rank=0 node=nid005542 threads=1 Cpus_allowed_list:	0
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(8, 2)
+size base 1024x1024 ranks=1 threads=1 sample=1 runtime=7.53993 s
+size base 1024x1024 ranks=1 threads=1 sample=2 runtime=7.64717 s
+size base 1024x1024 ranks=1 threads=1 sample=3 runtime=7.56407 s
+size base 1024x1024 ranks=1 threads=1 sample=4 runtime=7.55054 s
+size base 1024x1024 ranks=1 threads=1 sample=5 runtime=7.56446 s
+[15/114] size v1 backend=cpu 1024x1024 ranks=1 threads=1 GPUs=0 hiding=true
+Global grid: 1026x1026x1 (nprocs: 1, dims: 1x1x1; device support: none)
+Julia 1.12.7; CPU neoverse-v2; solver=v1 backend=cpu
+placement: experiment=size solver=v1 rank=0 node=nid005542 threads=1 Cpus_allowed_list:	0
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(2, 2)
+size v1 1024x1024 ranks=1 threads=1 sample=1 runtime=8.50853 s
+size v1 1024x1024 ranks=1 threads=1 sample=2 runtime=8.49017 s
+size v1 1024x1024 ranks=1 threads=1 sample=3 runtime=8.48859 s
+size v1 1024x1024 ranks=1 threads=1 sample=4 runtime=8.4851 s
+size v1 1024x1024 ranks=1 threads=1 sample=5 runtime=8.48373 s
+[16/114] size cpu_v2 backend=cpu 1024x1024 ranks=1 threads=1 GPUs=0 hiding=true
+Julia 1.12.7; CPU neoverse-v2; solver=cpu_v2 backend=cpu
+placement: experiment=size solver=cpu_v2 rank=0 node=nid005542 threads=1 Cpus_allowed_list:	1
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(2, 2)
+size cpu_v2 1024x1024 ranks=1 threads=1 sample=1 runtime=3.58521 s
+size cpu_v2 1024x1024 ranks=1 threads=1 sample=2 runtime=3.58519 s
+size cpu_v2 1024x1024 ranks=1 threads=1 sample=3 runtime=3.58619 s
+size cpu_v2 1024x1024 ranks=1 threads=1 sample=4 runtime=3.58661 s
+size cpu_v2 1024x1024 ranks=1 threads=1 sample=5 runtime=3.59112 s
+[17/114] size serial backend=cpu 2048x2048 ranks=1 threads=1 GPUs=0 hiding=false
+Julia 1.12.7; CPU neoverse-v2; solver=serial backend=cpu
+placement: experiment=size solver=serial rank=0 node=nid005542 threads=1 Cpus_allowed_list:	0
+case=circular_dam_break mpi=false hiding=false boundary_width=(0, 0)
+size serial 2048x2048 ranks=1 threads=1 sample=1 runtime=15.3184 s
+size serial 2048x2048 ranks=1 threads=1 sample=2 runtime=15.3779 s
+size serial 2048x2048 ranks=1 threads=1 sample=3 runtime=15.3331 s
+size serial 2048x2048 ranks=1 threads=1 sample=4 runtime=15.3827 s
+size serial 2048x2048 ranks=1 threads=1 sample=5 runtime=15.3815 s
+[18/114] size base backend=cpu 2048x2048 ranks=1 threads=1 GPUs=0 hiding=true
+Global grid: 2048x2050x1 (nprocs: 1, dims: 1x1x1; device support: none)
+Julia 1.12.7; CPU neoverse-v2; solver=base backend=cpu
+placement: experiment=size solver=base rank=0 node=nid005542 threads=1 Cpus_allowed_list:	0
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(8, 2)
+size base 2048x2048 ranks=1 threads=1 sample=1 runtime=33.5176 s
+size base 2048x2048 ranks=1 threads=1 sample=2 runtime=33.4381 s
+size base 2048x2048 ranks=1 threads=1 sample=3 runtime=33.4623 s
+size base 2048x2048 ranks=1 threads=1 sample=4 runtime=33.4429 s
+size base 2048x2048 ranks=1 threads=1 sample=5 runtime=33.6767 s
+[19/114] size v1 backend=cpu 2048x2048 ranks=1 threads=1 GPUs=0 hiding=true
+Global grid: 2050x2050x1 (nprocs: 1, dims: 1x1x1; device support: none)
+Julia 1.12.7; CPU neoverse-v2; solver=v1 backend=cpu
+placement: experiment=size solver=v1 rank=0 node=nid005542 threads=1 Cpus_allowed_list:	0
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(2, 2)
+size v1 2048x2048 ranks=1 threads=1 sample=1 runtime=36.8165 s
+size v1 2048x2048 ranks=1 threads=1 sample=2 runtime=37.1931 s
+size v1 2048x2048 ranks=1 threads=1 sample=3 runtime=36.7903 s
+size v1 2048x2048 ranks=1 threads=1 sample=4 runtime=37.0116 s
+size v1 2048x2048 ranks=1 threads=1 sample=5 runtime=36.9034 s
+[20/114] size cpu_v2 backend=cpu 2048x2048 ranks=1 threads=1 GPUs=0 hiding=true
+Julia 1.12.7; CPU neoverse-v2; solver=cpu_v2 backend=cpu
+placement: experiment=size solver=cpu_v2 rank=0 node=nid005542 threads=1 Cpus_allowed_list:	0
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(2, 2)
+size cpu_v2 2048x2048 ranks=1 threads=1 sample=1 runtime=27.3444 s
+size cpu_v2 2048x2048 ranks=1 threads=1 sample=2 runtime=27.3379 s
+size cpu_v2 2048x2048 ranks=1 threads=1 sample=3 runtime=27.3431 s
+size cpu_v2 2048x2048 ranks=1 threads=1 sample=4 runtime=27.348 s
+size cpu_v2 2048x2048 ranks=1 threads=1 sample=5 runtime=27.3375 s
+[21/114] size serial backend=cpu 4096x4096 ranks=1 threads=1 GPUs=0 hiding=false
+Julia 1.12.7; CPU neoverse-v2; solver=serial backend=cpu
+placement: experiment=size solver=serial rank=0 node=nid005542 threads=1 Cpus_allowed_list:	0
+case=circular_dam_break mpi=false hiding=false boundary_width=(0, 0)
+size serial 4096x4096 ranks=1 threads=1 sample=1 runtime=66.7191 s
+size serial 4096x4096 ranks=1 threads=1 sample=2 runtime=66.8383 s
+size serial 4096x4096 ranks=1 threads=1 sample=3 runtime=66.7227 s
+size serial 4096x4096 ranks=1 threads=1 sample=4 runtime=66.7591 s
+size serial 4096x4096 ranks=1 threads=1 sample=5 runtime=66.7593 s
+[22/114] size base backend=cpu 4096x4096 ranks=1 threads=1 GPUs=0 hiding=true
+Global grid: 4096x4098x1 (nprocs: 1, dims: 1x1x1; device support: none)
+Julia 1.12.7; CPU neoverse-v2; solver=base backend=cpu
+placement: experiment=size solver=base rank=0 node=nid005542 threads=1 Cpus_allowed_list:	0
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(8, 2)
+size base 4096x4096 ranks=1 threads=1 sample=1 runtime=139.4 s
+size base 4096x4096 ranks=1 threads=1 sample=2 runtime=140.246 s
+size base 4096x4096 ranks=1 threads=1 sample=3 runtime=139.429 s
+size base 4096x4096 ranks=1 threads=1 sample=4 runtime=139.714 s
+size base 4096x4096 ranks=1 threads=1 sample=5 runtime=139.232 s
+[23/114] size v1 backend=cpu 4096x4096 ranks=1 threads=1 GPUs=0 hiding=true
+Global grid: 4098x4098x1 (nprocs: 1, dims: 1x1x1; device support: none)
+Julia 1.12.7; CPU neoverse-v2; solver=v1 backend=cpu
+placement: experiment=size solver=v1 rank=0 node=nid005542 threads=1 Cpus_allowed_list:	0
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(2, 2)
+size v1 4096x4096 ranks=1 threads=1 sample=1 runtime=145.592 s
+size v1 4096x4096 ranks=1 threads=1 sample=2 runtime=146.211 s
+size v1 4096x4096 ranks=1 threads=1 sample=3 runtime=145.939 s
+size v1 4096x4096 ranks=1 threads=1 sample=4 runtime=145.478 s
+size v1 4096x4096 ranks=1 threads=1 sample=5 runtime=146.094 s
+[24/114] size cpu_v2 backend=cpu 4096x4096 ranks=1 threads=1 GPUs=0 hiding=true
+Julia 1.12.7; CPU neoverse-v2; solver=cpu_v2 backend=cpu
+placement: experiment=size solver=cpu_v2 rank=0 node=nid005542 threads=1 Cpus_allowed_list:	0
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(2, 2)
+size cpu_v2 4096x4096 ranks=1 threads=1 sample=1 runtime=80.2435 s
+size cpu_v2 4096x4096 ranks=1 threads=1 sample=2 runtime=80.245 s
+size cpu_v2 4096x4096 ranks=1 threads=1 sample=3 runtime=80.2501 s
+size cpu_v2 4096x4096 ranks=1 threads=1 sample=4 runtime=80.2655 s
+size cpu_v2 4096x4096 ranks=1 threads=1 sample=5 runtime=80.1989 s
+[25/114] strong_threads base backend=cpu 4096x4096 ranks=1 threads=1 GPUs=0 hiding=true
+Global grid: 4096x4098x1 (nprocs: 1, dims: 1x1x1; device support: none)
+Julia 1.12.7; CPU neoverse-v2; solver=base backend=cpu
+placement: experiment=strong_threads solver=base rank=0 node=nid005542 threads=1 Cpus_allowed_list:	0
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(8, 2)
+strong_threads base 4096x4096 ranks=1 threads=1 sample=1 runtime=140.369 s
+strong_threads base 4096x4096 ranks=1 threads=1 sample=2 runtime=140.334 s
+strong_threads base 4096x4096 ranks=1 threads=1 sample=3 runtime=140.495 s
+strong_threads base 4096x4096 ranks=1 threads=1 sample=4 runtime=140.458 s
+strong_threads base 4096x4096 ranks=1 threads=1 sample=5 runtime=140.784 s
+[26/114] strong_threads base backend=cpu 4096x4096 ranks=1 threads=2 GPUs=0 hiding=true
+Global grid: 4096x4098x1 (nprocs: 1, dims: 1x1x1; device support: none)
+Julia 1.12.7; CPU neoverse-v2; solver=base backend=cpu
+placement: experiment=strong_threads solver=base rank=0 node=nid005542 threads=2 Cpus_allowed_list:	0-1
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(8, 2)
+strong_threads base 4096x4096 ranks=1 threads=2 sample=1 runtime=75.5874 s
+strong_threads base 4096x4096 ranks=1 threads=2 sample=2 runtime=75.7726 s
+strong_threads base 4096x4096 ranks=1 threads=2 sample=3 runtime=75.6776 s
+strong_threads base 4096x4096 ranks=1 threads=2 sample=4 runtime=75.2578 s
+strong_threads base 4096x4096 ranks=1 threads=2 sample=5 runtime=75.3045 s
+[27/114] strong_threads base backend=cpu 4096x4096 ranks=1 threads=4 GPUs=0 hiding=true
+Global grid: 4096x4098x1 (nprocs: 1, dims: 1x1x1; device support: none)
+Julia 1.12.7; CPU neoverse-v2; solver=base backend=cpu
+placement: experiment=strong_threads solver=base rank=0 node=nid005542 threads=4 Cpus_allowed_list:	0-3
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(8, 2)
+strong_threads base 4096x4096 ranks=1 threads=4 sample=1 runtime=39.7915 s
+strong_threads base 4096x4096 ranks=1 threads=4 sample=2 runtime=39.8356 s
+strong_threads base 4096x4096 ranks=1 threads=4 sample=3 runtime=39.8612 s
+strong_threads base 4096x4096 ranks=1 threads=4 sample=4 runtime=39.8556 s
+strong_threads base 4096x4096 ranks=1 threads=4 sample=5 runtime=39.6773 s
+[28/114] strong_threads base backend=cpu 4096x4096 ranks=1 threads=8 GPUs=0 hiding=true
+Global grid: 4096x4098x1 (nprocs: 1, dims: 1x1x1; device support: none)
+Julia 1.12.7; CPU neoverse-v2; solver=base backend=cpu
+placement: experiment=strong_threads solver=base rank=0 node=nid005542 threads=8 Cpus_allowed_list:	0-7
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(8, 2)
+strong_threads base 4096x4096 ranks=1 threads=8 sample=1 runtime=22.2379 s
+strong_threads base 4096x4096 ranks=1 threads=8 sample=2 runtime=22.2202 s
+strong_threads base 4096x4096 ranks=1 threads=8 sample=3 runtime=22.0165 s
+strong_threads base 4096x4096 ranks=1 threads=8 sample=4 runtime=22.2665 s
+strong_threads base 4096x4096 ranks=1 threads=8 sample=5 runtime=21.9495 s
+[29/114] strong_threads base backend=cpu 4096x4096 ranks=1 threads=16 GPUs=0 hiding=true
+Global grid: 4096x4098x1 (nprocs: 1, dims: 1x1x1; device support: none)
+Julia 1.12.7; CPU neoverse-v2; solver=base backend=cpu
+placement: experiment=strong_threads solver=base rank=0 node=nid005542 threads=16 Cpus_allowed_list:	0-15
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(8, 2)
+strong_threads base 4096x4096 ranks=1 threads=16 sample=1 runtime=14.5735 s
+strong_threads base 4096x4096 ranks=1 threads=16 sample=2 runtime=14.8039 s
+strong_threads base 4096x4096 ranks=1 threads=16 sample=3 runtime=14.5763 s
+strong_threads base 4096x4096 ranks=1 threads=16 sample=4 runtime=14.4432 s
+strong_threads base 4096x4096 ranks=1 threads=16 sample=5 runtime=14.6881 s
+[30/114] strong_threads base backend=cpu 4096x4096 ranks=1 threads=32 GPUs=0 hiding=true
+Global grid: 4096x4098x1 (nprocs: 1, dims: 1x1x1; device support: none)
+Julia 1.12.7; CPU neoverse-v2; solver=base backend=cpu
+placement: experiment=strong_threads solver=base rank=0 node=nid005542 threads=32 Cpus_allowed_list:	0-31
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(8, 2)
+strong_threads base 4096x4096 ranks=1 threads=32 sample=1 runtime=10.0596 s
+strong_threads base 4096x4096 ranks=1 threads=32 sample=2 runtime=10.154 s
+strong_threads base 4096x4096 ranks=1 threads=32 sample=3 runtime=10.1178 s
+strong_threads base 4096x4096 ranks=1 threads=32 sample=4 runtime=10.108 s
+strong_threads base 4096x4096 ranks=1 threads=32 sample=5 runtime=10.2286 s
+[31/114] strong_threads base backend=cpu 4096x4096 ranks=1 threads=64 GPUs=0 hiding=true
+Global grid: 4096x4098x1 (nprocs: 1, dims: 1x1x1; device support: none)
+Julia 1.12.7; CPU neoverse-v2; solver=base backend=cpu
+placement: experiment=strong_threads solver=base rank=0 node=nid005542 threads=64 Cpus_allowed_list:	32-95
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(8, 2)
+strong_threads base 4096x4096 ranks=1 threads=64 sample=1 runtime=12.1605 s
+strong_threads base 4096x4096 ranks=1 threads=64 sample=2 runtime=12.5069 s
+strong_threads base 4096x4096 ranks=1 threads=64 sample=3 runtime=12.509 s
+strong_threads base 4096x4096 ranks=1 threads=64 sample=4 runtime=12.4388 s
+strong_threads base 4096x4096 ranks=1 threads=64 sample=5 runtime=12.3045 s
+[32/114] strong_threads base backend=cpu 4096x4096 ranks=1 threads=72 GPUs=0 hiding=true
+Global grid: 4096x4098x1 (nprocs: 1, dims: 1x1x1; device support: none)
+Julia 1.12.7; CPU neoverse-v2; solver=base backend=cpu
+placement: experiment=strong_threads solver=base rank=0 node=nid005542 threads=72 Cpus_allowed_list:	0-71
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(8, 2)
+strong_threads base 4096x4096 ranks=1 threads=72 sample=1 runtime=8.70892 s
+strong_threads base 4096x4096 ranks=1 threads=72 sample=2 runtime=8.73887 s
+strong_threads base 4096x4096 ranks=1 threads=72 sample=3 runtime=8.74234 s
+strong_threads base 4096x4096 ranks=1 threads=72 sample=4 runtime=8.70446 s
+strong_threads base 4096x4096 ranks=1 threads=72 sample=5 runtime=8.73948 s
+[33/114] strong_threads v1 backend=cpu 4096x4096 ranks=1 threads=1 GPUs=0 hiding=true
+Global grid: 4098x4098x1 (nprocs: 1, dims: 1x1x1; device support: none)
+Julia 1.12.7; CPU neoverse-v2; solver=v1 backend=cpu
+placement: experiment=strong_threads solver=v1 rank=0 node=nid005542 threads=1 Cpus_allowed_list:	0
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(2, 2)

@@ -1,0 +1,19 @@
+Planned 110 configurations -> benchmarks/second_benchmarks/results/5497544/cases.tsv
+Checking NVIDIA Grace ARM / Neoverse-V2 CPUs on all allocated nodes
+nid006435: NVIDIA Grace / Neoverse-V2 / aarch64
+[1/110] size base backend=gpu 128x128 ranks=1 threads=1 GPUs=1 hiding=false
+CUDA placement: local_rank=0 device=CUDACore.CuDevice(0) visible=4
+Global grid: 128x130x1 (nprocs: 1, dims: 1x1x1; device support: CUDA-aware)
+Julia 1.12.7; CPU neoverse-v2; solver=base backend=gpu
+placement: experiment=size solver=base rank=0 node=nid006435 threads=1 Cpus_allowed_list:	0
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=false boundary_width=(8, 2)
+size base 128x128 ranks=1 threads=1 sample=1 runtime=0.0639912 s
+size base 128x128 ranks=1 threads=1 sample=2 runtime=0.064337 s
+size base 128x128 ranks=1 threads=1 sample=3 runtime=0.0641386 s
+size base 128x128 ranks=1 threads=1 sample=4 runtime=0.0643039 s
+size base 128x128 ranks=1 threads=1 sample=5 runtime=0.0643704 s
+[2/110] size base backend=gpu 128x128 ranks=1 threads=1 GPUs=1 hiding=true
+CUDA placement: local_rank=0 device=CUDACore.CuDevice(0) visible=4
