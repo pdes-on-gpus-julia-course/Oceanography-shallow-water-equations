@@ -1,0 +1,317 @@
+Planned 12 configurations -> benchmarks/second_benchmarks/results/5503578/cases.tsv
+Checking NVIDIA Grace ARM / Neoverse-V2 CPUs on all allocated nodes
+nid005902: NVIDIA Grace / Neoverse-V2 / aarch64
+nid006002: NVIDIA Grace / Neoverse-V2 / aarch64
+nid005400: NVIDIA Grace / Neoverse-V2 / aarch64
+nid005926: NVIDIA Grace / Neoverse-V2 / aarch64
+[1/12] strong_mpi base backend=gpu 4096x4096 ranks=4 threads=1 GPUs=4 hiding=false
+placement host=nid005926 local_rank=0 numa=node0 cores=[0]
+placement host=nid005902 local_rank=0 numa=node0 cores=[0]
+placement host=nid006002 local_rank=0 numa=node0 cores=[0]
+placement host=nid005400 local_rank=0 numa=node0 cores=[0]
+CUDA placement: local_rank=0 device=CUDACore.CuDevice(0) visible=4
+CUDA placement: local_rank=0 device=CUDACore.CuDevice(0) visible=4
+CUDA placement: local_rank=0 device=CUDACore.CuDevice(0) visible=4
+CUDA placement: local_rank=0 device=CUDACore.CuDevice(0) visible=4
+Global grid: 4096x4098x1 (nprocs: 4, dims: 1x4x1; device support: CUDA-aware)
+Julia 1.12.7; CPU neoverse-v2; solver=base backend=gpu
+placement: experiment=strong_mpi solver=base rank=0 node=nid005400 threads=1 Cpus_allowed_list:	0
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=false boundary_width=(8, 2)
+placement: experiment=strong_mpi solver=base rank=2 node=nid005926 threads=1 Cpus_allowed_list:	0
+placement: experiment=strong_mpi solver=base rank=1 node=nid005902 threads=1 Cpus_allowed_list:	0
+placement: experiment=strong_mpi solver=base rank=3 node=nid006002 threads=1 Cpus_allowed_list:	0
+strong_mpi base 4096x4096 ranks=4 threads=1 sample=1 runtime=0.228741 s
+strong_mpi base 4096x4096 ranks=4 threads=1 sample=2 runtime=0.224329 s
+strong_mpi base 4096x4096 ranks=4 threads=1 sample=3 runtime=0.221959 s
+strong_mpi base 4096x4096 ranks=4 threads=1 sample=4 runtime=0.230559 s
+strong_mpi base 4096x4096 ranks=4 threads=1 sample=5 runtime=0.222265 s
+strong_mpi base 4096x4096 ranks=4 threads=1 sample=6 runtime=0.231704 s
+strong_mpi base 4096x4096 ranks=4 threads=1 sample=7 runtime=0.222302 s
+[2/12] strong_mpi base backend=gpu 4096x4096 ranks=4 threads=1 GPUs=4 hiding=true
+placement host=nid006002 local_rank=0 numa=node0 cores=[0]
+placement host=nid005400 local_rank=0 numa=node0 cores=[0]
+placement host=nid005926 local_rank=0 numa=node0 cores=[0]
+placement host=nid005902 local_rank=0 numa=node0 cores=[0]
+CUDA placement: local_rank=0 device=CUDACore.CuDevice(0) visible=4
+CUDA placement: local_rank=0 device=CUDACore.CuDevice(0) visible=4
+CUDA placement: local_rank=0 device=CUDACore.CuDevice(0) visible=4
+CUDA placement: local_rank=0 device=CUDACore.CuDevice(0) visible=4
+Global grid: 4096x4098x1 (nprocs: 4, dims: 1x4x1; device support: CUDA-aware)
+Julia 1.12.7; CPU neoverse-v2; solver=base backend=gpu
+placement: experiment=strong_mpi solver=base rank=0 node=nid005400 threads=1 Cpus_allowed_list:	0
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(8, 2)
+placement: experiment=strong_mpi solver=base rank=3 node=nid006002 threads=1 Cpus_allowed_list:	0
+placement: experiment=strong_mpi solver=base rank=1 node=nid005902 threads=1 Cpus_allowed_list:	0
+placement: experiment=strong_mpi solver=base rank=2 node=nid005926 threads=1 Cpus_allowed_list:	0
+strong_mpi base 4096x4096 ranks=4 threads=1 sample=1 runtime=0.23739 s
+strong_mpi base 4096x4096 ranks=4 threads=1 sample=2 runtime=0.270548 s
+strong_mpi base 4096x4096 ranks=4 threads=1 sample=3 runtime=0.231445 s
+strong_mpi base 4096x4096 ranks=4 threads=1 sample=4 runtime=0.240427 s
+strong_mpi base 4096x4096 ranks=4 threads=1 sample=5 runtime=0.230496 s
+strong_mpi base 4096x4096 ranks=4 threads=1 sample=6 runtime=0.236687 s
+strong_mpi base 4096x4096 ranks=4 threads=1 sample=7 runtime=0.231212 s
+[3/12] strong_mpi base backend=gpu 8192x8192 ranks=4 threads=1 GPUs=4 hiding=false
+placement host=nid005926 local_rank=0 numa=node0 cores=[0]
+placement host=nid006002 local_rank=0 numa=node0 cores=[0]
+placement host=nid005400 local_rank=0 numa=node0 cores=[0]
+placement host=nid005902 local_rank=0 numa=node0 cores=[0]
+CUDA placement: local_rank=0 device=CUDACore.CuDevice(0) visible=4
+CUDA placement: local_rank=0 device=CUDACore.CuDevice(0) visible=4
+CUDA placement: local_rank=0 device=CUDACore.CuDevice(0) visible=4
+CUDA placement: local_rank=0 device=CUDACore.CuDevice(0) visible=4
+Global grid: 8192x8194x1 (nprocs: 4, dims: 1x4x1; device support: CUDA-aware)
+placement: experiment=strong_mpi solver=base rank=2 node=nid005926 threads=1 Cpus_allowed_list:	0
+Julia 1.12.7; CPU neoverse-v2; solver=base backend=gpu
+placement: experiment=strong_mpi solver=base rank=0 node=nid005400 threads=1 Cpus_allowed_list:	0
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=false boundary_width=(8, 2)
+placement: experiment=strong_mpi solver=base rank=1 node=nid005902 threads=1 Cpus_allowed_list:	0
+placement: experiment=strong_mpi solver=base rank=3 node=nid006002 threads=1 Cpus_allowed_list:	0
+strong_mpi base 8192x8192 ranks=4 threads=1 sample=1 runtime=0.513175 s
+strong_mpi base 8192x8192 ranks=4 threads=1 sample=2 runtime=0.512551 s
+strong_mpi base 8192x8192 ranks=4 threads=1 sample=3 runtime=0.510769 s
+strong_mpi base 8192x8192 ranks=4 threads=1 sample=4 runtime=0.511639 s
+strong_mpi base 8192x8192 ranks=4 threads=1 sample=5 runtime=0.515196 s
+strong_mpi base 8192x8192 ranks=4 threads=1 sample=6 runtime=0.509855 s
+strong_mpi base 8192x8192 ranks=4 threads=1 sample=7 runtime=0.511061 s
+[4/12] strong_mpi base backend=gpu 8192x8192 ranks=4 threads=1 GPUs=4 hiding=true
+placement host=nid005926 local_rank=0 numa=node0 cores=[0]
+placement host=nid006002 local_rank=0 numa=node0 cores=[0]
+placement host=nid005400 local_rank=0 numa=node0 cores=[0]
+placement host=nid005902 local_rank=0 numa=node0 cores=[0]
+CUDA placement: local_rank=0 device=CUDACore.CuDevice(0) visible=4
+CUDA placement: local_rank=0 device=CUDACore.CuDevice(0) visible=4
+CUDA placement: local_rank=0 device=CUDACore.CuDevice(0) visible=4
+CUDA placement: local_rank=0 device=CUDACore.CuDevice(0) visible=4
+Global grid: 8192x8194x1 (nprocs: 4, dims: 1x4x1; device support: CUDA-aware)
+placement: experiment=strong_mpi solver=base rank=2 node=nid005926 threads=1 Cpus_allowed_list:	0
+Julia 1.12.7; CPU neoverse-v2; solver=base backend=gpu
+placement: experiment=strong_mpi solver=base rank=0 node=nid005400 threads=1 Cpus_allowed_list:	0
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(8, 2)
+placement: experiment=strong_mpi solver=base rank=3 node=nid006002 threads=1 Cpus_allowed_list:	0
+placement: experiment=strong_mpi solver=base rank=1 node=nid005902 threads=1 Cpus_allowed_list:	0
+strong_mpi base 8192x8192 ranks=4 threads=1 sample=1 runtime=0.483149 s
+strong_mpi base 8192x8192 ranks=4 threads=1 sample=2 runtime=0.480382 s
+strong_mpi base 8192x8192 ranks=4 threads=1 sample=3 runtime=0.478841 s
+strong_mpi base 8192x8192 ranks=4 threads=1 sample=4 runtime=0.479555 s
+strong_mpi base 8192x8192 ranks=4 threads=1 sample=5 runtime=0.478473 s
+strong_mpi base 8192x8192 ranks=4 threads=1 sample=6 runtime=0.478901 s
+strong_mpi base 8192x8192 ranks=4 threads=1 sample=7 runtime=0.478973 s
+[5/12] strong_mpi v1 backend=gpu 4096x4096 ranks=4 threads=1 GPUs=4 hiding=false
+placement host=nid005902 local_rank=0 numa=node0 cores=[0]
+placement host=nid005926 local_rank=0 numa=node0 cores=[0]
+placement host=nid005400 local_rank=0 numa=node0 cores=[0]
+placement host=nid006002 local_rank=0 numa=node0 cores=[0]
+CUDA placement: local_rank=0 device=CUDACore.CuDevice(0) visible=4
+CUDA placement: local_rank=0 device=CUDACore.CuDevice(0) visible=4
+CUDA placement: local_rank=0 device=CUDACore.CuDevice(0) visible=4
+CUDA placement: local_rank=0 device=CUDACore.CuDevice(0) visible=4
+Global grid: 4098x4098x1 (nprocs: 4, dims: 2x2x1; device support: CUDA-aware)
+Julia 1.12.7; CPU neoverse-v2; solver=v1 backend=gpu
+placement: experiment=strong_mpi solver=v1 rank=0 node=nid005400 threads=1 Cpus_allowed_list:	0
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=false boundary_width=(2, 2)
+placement: experiment=strong_mpi solver=v1 rank=2 node=nid005926 threads=1 Cpus_allowed_list:	0
+placement: experiment=strong_mpi solver=v1 rank=1 node=nid005902 threads=1 Cpus_allowed_list:	0
+placement: experiment=strong_mpi solver=v1 rank=3 node=nid006002 threads=1 Cpus_allowed_list:	0
+strong_mpi v1 4096x4096 ranks=4 threads=1 sample=1 runtime=0.271247 s
+strong_mpi v1 4096x4096 ranks=4 threads=1 sample=2 runtime=0.269865 s
+strong_mpi v1 4096x4096 ranks=4 threads=1 sample=3 runtime=0.268929 s
+strong_mpi v1 4096x4096 ranks=4 threads=1 sample=4 runtime=0.268673 s
+strong_mpi v1 4096x4096 ranks=4 threads=1 sample=5 runtime=0.270253 s
+strong_mpi v1 4096x4096 ranks=4 threads=1 sample=6 runtime=0.269573 s
+strong_mpi v1 4096x4096 ranks=4 threads=1 sample=7 runtime=0.268391 s
+[6/12] strong_mpi v1 backend=gpu 4096x4096 ranks=4 threads=1 GPUs=4 hiding=true
+placement host=nid005926 local_rank=0 numa=node0 cores=[0]
+placement host=nid005400 local_rank=0 numa=node0 cores=[0]
+placement host=nid006002 local_rank=0 numa=node0 cores=[0]
+placement host=nid005902 local_rank=0 numa=node0 cores=[0]
+CUDA placement: local_rank=0 device=CUDACore.CuDevice(0) visible=4
+CUDA placement: local_rank=0 device=CUDACore.CuDevice(0) visible=4
+CUDA placement: local_rank=0 device=CUDACore.CuDevice(0) visible=4
+CUDA placement: local_rank=0 device=CUDACore.CuDevice(0) visible=4
+Global grid: 4098x4098x1 (nprocs: 4, dims: 2x2x1; device support: CUDA-aware)
+Julia 1.12.7; CPU neoverse-v2; solver=v1 backend=gpu
+placement: experiment=strong_mpi solver=v1 rank=0 node=nid005400 threads=1 Cpus_allowed_list:	0
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(2, 2)
+placement: experiment=strong_mpi solver=v1 rank=3 node=nid006002 threads=1 Cpus_allowed_list:	0
+placement: experiment=strong_mpi solver=v1 rank=1 node=nid005902 threads=1 Cpus_allowed_list:	0
+placement: experiment=strong_mpi solver=v1 rank=2 node=nid005926 threads=1 Cpus_allowed_list:	0
+strong_mpi v1 4096x4096 ranks=4 threads=1 sample=1 runtime=0.268344 s
+strong_mpi v1 4096x4096 ranks=4 threads=1 sample=2 runtime=0.268225 s
+strong_mpi v1 4096x4096 ranks=4 threads=1 sample=3 runtime=0.26733 s
+strong_mpi v1 4096x4096 ranks=4 threads=1 sample=4 runtime=0.266809 s
+strong_mpi v1 4096x4096 ranks=4 threads=1 sample=5 runtime=0.269418 s
+strong_mpi v1 4096x4096 ranks=4 threads=1 sample=6 runtime=0.267855 s
+strong_mpi v1 4096x4096 ranks=4 threads=1 sample=7 runtime=0.266742 s
+[7/12] strong_mpi v1 backend=gpu 8192x8192 ranks=4 threads=1 GPUs=4 hiding=false
+placement host=nid005926 local_rank=0 numa=node0 cores=[0]
+placement host=nid005400 local_rank=0 numa=node0 cores=[0]
+placement host=nid005902 local_rank=0 numa=node0 cores=[0]
+placement host=nid006002 local_rank=0 numa=node0 cores=[0]
+CUDA placement: local_rank=0 device=CUDACore.CuDevice(0) visible=4
+CUDA placement: local_rank=0 device=CUDACore.CuDevice(0) visible=4
+CUDA placement: local_rank=0 device=CUDACore.CuDevice(0) visible=4
+CUDA placement: local_rank=0 device=CUDACore.CuDevice(0) visible=4
+Global grid: 8194x8194x1 (nprocs: 4, dims: 2x2x1; device support: CUDA-aware)
+Julia 1.12.7; CPU neoverse-v2; solver=v1 backend=gpu
+placement: experiment=strong_mpi solver=v1 rank=0 node=nid005400 threads=1 Cpus_allowed_list:	0
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=false boundary_width=(2, 2)
+placement: experiment=strong_mpi solver=v1 rank=2 node=nid005926 threads=1 Cpus_allowed_list:	0
+placement: experiment=strong_mpi solver=v1 rank=1 node=nid005902 threads=1 Cpus_allowed_list:	0
+placement: experiment=strong_mpi solver=v1 rank=3 node=nid006002 threads=1 Cpus_allowed_list:	0
+strong_mpi v1 8192x8192 ranks=4 threads=1 sample=1 runtime=0.576248 s
+strong_mpi v1 8192x8192 ranks=4 threads=1 sample=2 runtime=0.570377 s
+strong_mpi v1 8192x8192 ranks=4 threads=1 sample=3 runtime=0.571217 s
+strong_mpi v1 8192x8192 ranks=4 threads=1 sample=4 runtime=0.570842 s
+strong_mpi v1 8192x8192 ranks=4 threads=1 sample=5 runtime=0.570988 s
+strong_mpi v1 8192x8192 ranks=4 threads=1 sample=6 runtime=0.570921 s
+strong_mpi v1 8192x8192 ranks=4 threads=1 sample=7 runtime=0.567985 s
+[8/12] strong_mpi v1 backend=gpu 8192x8192 ranks=4 threads=1 GPUs=4 hiding=true
+placement host=nid005926 local_rank=0 numa=node0 cores=[0]
+placement host=nid006002 local_rank=0 numa=node0 cores=[0]
+placement host=nid005902 local_rank=0 numa=node0 cores=[0]
+placement host=nid005400 local_rank=0 numa=node0 cores=[0]
+CUDA placement: local_rank=0 device=CUDACore.CuDevice(0) visible=4
+CUDA placement: local_rank=0 device=CUDACore.CuDevice(0) visible=4
+CUDA placement: local_rank=0 device=CUDACore.CuDevice(0) visible=4
+CUDA placement: local_rank=0 device=CUDACore.CuDevice(0) visible=4
+Global grid: 8194x8194x1 (nprocs: 4, dims: 2x2x1; device support: CUDA-aware)
+Julia 1.12.7; CPU neoverse-v2; solver=v1 backend=gpu
+placement: experiment=strong_mpi solver=v1 rank=0 node=nid005400 threads=1 Cpus_allowed_list:	0
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(2, 2)
+placement: experiment=strong_mpi solver=v1 rank=2 node=nid005926 threads=1 Cpus_allowed_list:	0
+placement: experiment=strong_mpi solver=v1 rank=1 node=nid005902 threads=1 Cpus_allowed_list:	0
+placement: experiment=strong_mpi solver=v1 rank=3 node=nid006002 threads=1 Cpus_allowed_list:	0
+strong_mpi v1 8192x8192 ranks=4 threads=1 sample=1 runtime=0.525779 s
+strong_mpi v1 8192x8192 ranks=4 threads=1 sample=2 runtime=0.526349 s
+strong_mpi v1 8192x8192 ranks=4 threads=1 sample=3 runtime=0.526875 s
+strong_mpi v1 8192x8192 ranks=4 threads=1 sample=4 runtime=0.527754 s
+strong_mpi v1 8192x8192 ranks=4 threads=1 sample=5 runtime=0.526754 s
+strong_mpi v1 8192x8192 ranks=4 threads=1 sample=6 runtime=0.526972 s
+strong_mpi v1 8192x8192 ranks=4 threads=1 sample=7 runtime=0.527462 s
+[9/12] strong_mpi gpu_v2 backend=gpu 4096x4096 ranks=4 threads=1 GPUs=4 hiding=false
+placement host=nid005902 local_rank=0 numa=node0 cores=[0]
+placement host=nid005926 local_rank=0 numa=node0 cores=[0]
+placement host=nid006002 local_rank=0 numa=node0 cores=[0]
+placement host=nid005400 local_rank=0 numa=node0 cores=[0]
+CUDA placement: local_rank=0 device=CUDACore.CuDevice(0) visible=4
+CUDA placement: local_rank=0 device=CUDACore.CuDevice(0) visible=4
+CUDA placement: local_rank=0 device=CUDACore.CuDevice(0) visible=4
+CUDA placement: local_rank=0 device=CUDACore.CuDevice(0) visible=4
+Julia 1.12.7; CPU neoverse-v2; solver=gpu_v2 backend=gpu
+placement: experiment=strong_mpi solver=gpu_v2 rank=0 node=nid005400 threads=1 Cpus_allowed_list:	0
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=false boundary_width=(2, 2)
+placement: experiment=strong_mpi solver=gpu_v2 rank=2 node=nid005926 threads=1 Cpus_allowed_list:	0
+placement: experiment=strong_mpi solver=gpu_v2 rank=3 node=nid006002 threads=1 Cpus_allowed_list:	0
+placement: experiment=strong_mpi solver=gpu_v2 rank=1 node=nid005902 threads=1 Cpus_allowed_list:	0
+strong_mpi gpu_v2 4096x4096 ranks=4 threads=1 sample=1 runtime=0.357174 s
+strong_mpi gpu_v2 4096x4096 ranks=4 threads=1 sample=2 runtime=0.361385 s
+strong_mpi gpu_v2 4096x4096 ranks=4 threads=1 sample=3 runtime=0.359492 s
+strong_mpi gpu_v2 4096x4096 ranks=4 threads=1 sample=4 runtime=0.358239 s
+strong_mpi gpu_v2 4096x4096 ranks=4 threads=1 sample=5 runtime=0.359509 s
+strong_mpi gpu_v2 4096x4096 ranks=4 threads=1 sample=6 runtime=0.360267 s
+strong_mpi gpu_v2 4096x4096 ranks=4 threads=1 sample=7 runtime=0.358017 s
+[10/12] strong_mpi gpu_v2 backend=gpu 4096x4096 ranks=4 threads=1 GPUs=4 hiding=true
+placement host=nid005926 local_rank=0 numa=node0 cores=[0]
+placement host=nid005400 local_rank=0 numa=node0 cores=[0]
+placement host=nid005902 local_rank=0 numa=node0 cores=[0]
+placement host=nid006002 local_rank=0 numa=node0 cores=[0]
+CUDA placement: local_rank=0 device=CUDACore.CuDevice(0) visible=4
+CUDA placement: local_rank=0 device=CUDACore.CuDevice(0) visible=4
+CUDA placement: local_rank=0 device=CUDACore.CuDevice(0) visible=4
+CUDA placement: local_rank=0 device=CUDACore.CuDevice(0) visible=4
+Julia 1.12.7; CPU neoverse-v2; solver=gpu_v2 backend=gpu
+placement: experiment=strong_mpi solver=gpu_v2 rank=0 node=nid005400 threads=1 Cpus_allowed_list:	0
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(2, 2)
+placement: experiment=strong_mpi solver=gpu_v2 rank=2 node=nid005926 threads=1 Cpus_allowed_list:	0
+placement: experiment=strong_mpi solver=gpu_v2 rank=1 node=nid005902 threads=1 Cpus_allowed_list:	0
+placement: experiment=strong_mpi solver=gpu_v2 rank=3 node=nid006002 threads=1 Cpus_allowed_list:	0
+strong_mpi gpu_v2 4096x4096 ranks=4 threads=1 sample=1 runtime=4.33338 s
+strong_mpi gpu_v2 4096x4096 ranks=4 threads=1 sample=2 runtime=4.6608 s
+strong_mpi gpu_v2 4096x4096 ranks=4 threads=1 sample=3 runtime=4.0914 s
+strong_mpi gpu_v2 4096x4096 ranks=4 threads=1 sample=4 runtime=4.58372 s
+strong_mpi gpu_v2 4096x4096 ranks=4 threads=1 sample=5 runtime=4.62099 s
+strong_mpi gpu_v2 4096x4096 ranks=4 threads=1 sample=6 runtime=4.33764 s
+strong_mpi gpu_v2 4096x4096 ranks=4 threads=1 sample=7 runtime=4.15489 s
+[11/12] strong_mpi gpu_v2 backend=gpu 8192x8192 ranks=4 threads=1 GPUs=4 hiding=false
+placement host=nid005926 local_rank=0 numa=node0 cores=[0]
+placement host=nid005902 local_rank=0 numa=node0 cores=[0]
+placement host=nid006002 local_rank=0 numa=node0 cores=[0]
+placement host=nid005400 local_rank=0 numa=node0 cores=[0]
+CUDA placement: local_rank=0 device=CUDACore.CuDevice(0) visible=4
+CUDA placement: local_rank=0 device=CUDACore.CuDevice(0) visible=4
+CUDA placement: local_rank=0 device=CUDACore.CuDevice(0) visible=4
+CUDA placement: local_rank=0 device=CUDACore.CuDevice(0) visible=4
+Julia 1.12.7; CPU neoverse-v2; solver=gpu_v2 backend=gpu
+placement: experiment=strong_mpi solver=gpu_v2 rank=0 node=nid005400 threads=1 Cpus_allowed_list:	0
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=false boundary_width=(2, 2)
+placement: experiment=strong_mpi solver=gpu_v2 rank=1 node=nid005902 threads=1 Cpus_allowed_list:	0
+placement: experiment=strong_mpi solver=gpu_v2 rank=2 node=nid005926 threads=1 Cpus_allowed_list:	0
+placement: experiment=strong_mpi solver=gpu_v2 rank=3 node=nid006002 threads=1 Cpus_allowed_list:	0
+strong_mpi gpu_v2 8192x8192 ranks=4 threads=1 sample=1 runtime=0.59933 s
+strong_mpi gpu_v2 8192x8192 ranks=4 threads=1 sample=2 runtime=0.597679 s
+strong_mpi gpu_v2 8192x8192 ranks=4 threads=1 sample=3 runtime=0.598363 s
+strong_mpi gpu_v2 8192x8192 ranks=4 threads=1 sample=4 runtime=0.598859 s
+strong_mpi gpu_v2 8192x8192 ranks=4 threads=1 sample=5 runtime=0.597734 s
+strong_mpi gpu_v2 8192x8192 ranks=4 threads=1 sample=6 runtime=0.599308 s
+strong_mpi gpu_v2 8192x8192 ranks=4 threads=1 sample=7 runtime=0.597807 s
+[12/12] strong_mpi gpu_v2 backend=gpu 8192x8192 ranks=4 threads=1 GPUs=4 hiding=true
+placement host=nid005926 local_rank=0 numa=node0 cores=[0]
+placement host=nid005400 local_rank=0 numa=node0 cores=[0]
+placement host=nid005902 local_rank=0 numa=node0 cores=[0]
+placement host=nid006002 local_rank=0 numa=node0 cores=[0]
+CUDA placement: local_rank=0 device=CUDACore.CuDevice(0) visible=4
+CUDA placement: local_rank=0 device=CUDACore.CuDevice(0) visible=4
+CUDA placement: local_rank=0 device=CUDACore.CuDevice(0) visible=4
+CUDA placement: local_rank=0 device=CUDACore.CuDevice(0) visible=4
+placement: experiment=strong_mpi solver=gpu_v2 rank=2 node=nid005926 threads=1 Cpus_allowed_list:	0
+Julia 1.12.7; CPU neoverse-v2; solver=gpu_v2 backend=gpu
+placement: experiment=strong_mpi solver=gpu_v2 rank=0 node=nid005400 threads=1 Cpus_allowed_list:	0
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(2, 2)
+placement: experiment=strong_mpi solver=gpu_v2 rank=3 node=nid006002 threads=1 Cpus_allowed_list:	0
+placement: experiment=strong_mpi solver=gpu_v2 rank=1 node=nid005902 threads=1 Cpus_allowed_list:	0
+strong_mpi gpu_v2 8192x8192 ranks=4 threads=1 sample=1 runtime=3.44904 s
+strong_mpi gpu_v2 8192x8192 ranks=4 threads=1 sample=2 runtime=3.4897 s
+strong_mpi gpu_v2 8192x8192 ranks=4 threads=1 sample=3 runtime=3.06949 s
+strong_mpi gpu_v2 8192x8192 ranks=4 threads=1 sample=4 runtime=3.44565 s
+strong_mpi gpu_v2 8192x8192 ranks=4 threads=1 sample=5 runtime=3.81066 s
+strong_mpi gpu_v2 8192x8192 ranks=4 threads=1 sample=6 runtime=3.45241 s
+strong_mpi gpu_v2 8192x8192 ranks=4 threads=1 sample=7 runtime=3.7338 s
+Completed 12/12 configurations
+Samples: benchmarks/second_benchmarks/results/5503578/samples.csv
+Plot separately: python3 benchmarks/second_benchmarks/plot.py benchmarks/second_benchmarks/results/5503578/samples.csv
