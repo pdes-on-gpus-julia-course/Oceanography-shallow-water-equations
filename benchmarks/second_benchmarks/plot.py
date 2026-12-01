@@ -33,8 +33,10 @@ def label(row, mpi_threads=False):
     text += " [CUDA, 1 GPU/rank]" if row["backend"] == "gpu" else " [CPU]"
     if row["solver"] != "serial" and not row["use_mpi"]:
         text += " (no MPI)"
-    if row["hide_communication"]:
-        text += " + hiding ({},{})".format(row["bw_x"], row["bw_y"])
+    if row["solver"] != "serial":
+        text += " · hiding ON" if row["hide_communication"] else " · hiding OFF"
+        if row["hide_communication"]:
+            text += " (BW={},{})".format(row["bw_x"], row["bw_y"])
     if mpi_threads:
         text += " · {} threads/rank".format(row["threads"])
     return text
@@ -95,6 +97,12 @@ def scaling_figure(rows, experiment, runtime=False):
                     high = [p["q75_s"] for p in points]
                 else:
                     baseline = next((p["median_s"] for p in points if p[axis] == 1), None)
+                    if baseline is None and points[0]["hide_communication"]:
+                        # At one rank there is no neighbor. Use its measured OFF time.
+                        key = series_key(dict(points[0], hide_communication=False))
+                        baseline = next((p["median_s"] for group in series for p in group
+                                         if p[axis] == 1 and series_key(p) == key
+                                         and (axis != "ranks" or p["threads"] == points[0]["threads"])), None)
                     if baseline is None:
                         raise ValueError("{} requires a measured one-worker baseline; runtime plots remain available".format(experiment))
                     scale = 100 if weak else 1
@@ -134,16 +142,18 @@ def scaling_figure(rows, experiment, runtime=False):
                 ax.set_ylabel("Runtime of {} steps [s]".format(first["steps"]))
             else:
                 if weak:
-                    ax.axhline(100, color="0.6", ls="--", label="Ideal")
+                    ax.axhline(100, color="0.6", ls=":", label="Ideal")
                     ax.set_ylabel("Weak scaling efficiency [%]")
                 else:
                     ticks = sorted(worker_ticks)
-                    ax.plot(ticks, ticks, color="0.6", ls="--", label="Ideal")
+                    ax.plot(ticks, ticks, color="0.6", ls=":", label="Ideal")
                     ax.set_ylabel("Speedup relative to own 1-worker baseline")
                 ax.set_ylim(bottom=0)
             ax.grid(True, alpha=0.25)
-            ax.legend(fontsize=9)
-        fig.text(0.99, -0.015, "Median; shading: 25th–75th percentiles", ha="right", fontsize=8)
+            ax.legend(fontsize=9, handlelength=3)
+        fig.text(0.99, -0.025,
+                 "Solver curves: solid = hiding OFF; dashed = hiding ON.\nMedian; shading: 25th–75th percentiles",
+                 ha="right", va="top", fontsize=8)
         return fig
     except Exception:
         plt.close(fig)
@@ -175,10 +185,11 @@ def serial_speedup_figure(rows, mode, threads_per_rank=None):
             x, y = [p[worker_key] for p in points], [p["speedup"] for p in points]
             color = palette(index % 10)
             ax.plot(x, y, color=color, marker=markers[index % len(markers)], linewidth=2,
+                    linestyle="--" if points[0]["hide_communication"] else "-",
                     markersize=6, label="{} × {}".format(*grid))
             ax.fill_between(x, [p["speedup_low"] for p in points], [p["speedup_high"] for p in points],
                             color=color, alpha=0.15, linewidth=0)
-        ax.axhline(1, color="0.5", ls="--", label="Serial (=1×)")
+        ax.axhline(1, color="0.5", ls=":", label="Serial (=1×)")
         ax.set(title=label(values[0], mode == "mpi"), ylabel="Speedup over serial")
         ax.set_xscale("log", base=2)
         ax.set_ylim(0, max(p["speedup_high"] for p in comparisons) * 1.15)
@@ -186,12 +197,14 @@ def serial_speedup_figure(rows, mode, threads_per_rank=None):
         ax.set_xticklabels([str(t) for t in workers], rotation=45)
         ax.tick_params(axis="x", labelbottom=True)
         ax.grid(True, alpha=0.25)
-        ax.legend(fontsize=9, ncol=3, loc="upper left")
+        ax.legend(fontsize=9, ncol=3, loc="upper left", handlelength=3)
     axes[-1, 0].set_xlabel("Julia threads (1 MPI rank)" if mode == "threads" else
                           "MPI ranks (CUDA: one GPU/rank; fixed host threads/rank in each panel)")
     fig.suptitle("Speedup over serial at the same grid · {} steps".format(comparisons[0]["steps"]), fontsize=14)
-    fig.text(0.99, -0.015, "Markers: measured runs. Lines: visual guides. Shading: parallel IQR; serial median fixed.",
-             ha="right", fontsize=8)
+    fig.text(0.99, -0.025,
+             "Solver curves: solid = hiding OFF; dashed = hiding ON.\n"
+             "Markers: measured runs. Lines: visual guides. Shading: parallel IQR; serial median fixed.",
+             ha="right", va="top", fontsize=8)
     return fig
 
 
@@ -206,6 +219,7 @@ def save_figure(fig, output, name, formats):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("csv", nargs="?", type=Path, default=DEFAULT_CSV)
+    parser.add_argument("--also", type=Path, nargs="+", default=[], help="Additional disjoint CSVs with the same protocol and placement policy")
     parser.add_argument("--plots", nargs="+", choices=PLOT_NAMES + tuple(ALIASES), default=["all"])
     parser.add_argument("--solvers", type=solver_name, nargs="+", choices=SOLVERS)
     parser.add_argument("--backend", choices=("cpu", "gpu", "both"), default="both")
@@ -215,7 +229,7 @@ def main():
     parser.add_argument("--formats", nargs="+", choices=("png", "pdf", "svg"), default=["png", "pdf"])
     parser.add_argument("--replace", action="store_true")
     args = parser.parse_args()
-    rows = load(args.csv)
+    rows = load([args.csv] + args.also)
     if args.solvers:
         rows = [r for r in rows if r["solver"] in args.solvers or r["solver"] == "serial"]
     if args.backend != "both":

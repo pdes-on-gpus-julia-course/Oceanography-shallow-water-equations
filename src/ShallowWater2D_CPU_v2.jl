@@ -14,6 +14,8 @@ using ParallelStencil
 
 using MPI
 
+include("cpu_halo_overlap.jl")
+
 export initialize_state, compute_timestep, step!, synchronize_backend,
        initialize_halos!, gather_state, volume, minimum_depth, finalize_grid
 
@@ -35,6 +37,7 @@ function initialize_state(p; use_mpi=false, hide_communication=false, boundary_w
         
         MPI.Initialized() || MPI.Init()
         nprocs = MPI.Comm_size(MPI.COMM_WORLD)
+        hide_communication && nprocs == 1 && error("Communication hiding needs at least two MPI ranks")
         Px, Py = MPI.Dims_create(nprocs, (0, 0))
 
         if p.nx ÷ Px < 3
@@ -176,7 +179,12 @@ function initialize_state(p; use_mpi=false, hide_communication=false, boundary_w
     cfl_chunks = min(Threads.nthreads(), jhi - jlo + 2)
     cfl_partials = zeros(Float64, 8, cfl_chunks)
     cfl_maxima = zeros(Float64, 3)
-    grid = (; cfl_partials, cfl_maxima, halo_buffers, neighbors,
+    cpu_plans = if hide_communication
+        (cpu_halo_plan(h, comm, (qx, qy, Vx, Vy)), cpu_halo_plan(h, comm, (h,)))
+    else
+        nothing
+    end
+    grid = (; cpu_plans, cfl_partials, cfl_maxima, halo_buffers, neighbors,
               dx, _dx, dy, _dy, xc, yc, use_mpi, me=rank, nprocs, comm,
              offset_x, offset_y, ilo, ihi, jlo, jhi, left, right, bottom, top,
              hide_communication, boundary_width)
@@ -571,16 +579,14 @@ function step!(state, p, grid, Δt)
 
     if grid.hide_communication
         ranges_q = flux_ranges(state)
-        @hide_communication bw begin
-            @parallel ranges_q velocity_flux_hidden!(
+        cpu_overlap!(ranges_q, bw, grid.cpu_plans[1], grid.comm) do region
+            @parallel region velocity_flux_hidden!(
                 Vx, Vy, qx, qy, h, ζ, qxc, qyc, qxv, qyv, dVxx, dVxy, dVyx, dVyy,
                 Δt, p.g, dx, dy, _dx, _dy, ilo, ihi, jlo, jhi, left, right, bottom, top)
-            exchange_halos!(state, grid, (:qx, :qy, :Vx, :Vy))
         end
-        @hide_communication bw begin
-            @parallel (1:nx, 1:ny, 1:1) depth_surface_hidden!(
+        cpu_overlap!((1:nx, 1:ny, 1:1), bw, grid.cpu_plans[2], grid.comm) do region
+            @parallel region depth_surface_hidden!(
                 h, ζ, B, qx, qy, Δt, _dx, _dy, ilo, ihi, jlo, jhi)
-            exchange_halos!(state, grid, (:h,))
         end
     else
         @launch_points (xlo:xhi, jlo:jhi) velocity_flux_x!(

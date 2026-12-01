@@ -13,8 +13,6 @@ const BACKEND = get(ENV, "BENCHMARK_BACKEND", SOLVER_VERSION == "gpu_v2" ? "gpu"
 BACKEND in ("cpu", "gpu") || error("BENCHMARK_BACKEND must be cpu or gpu")
 SOLVER_VERSION in ("serial", "cpu_v2") && BACKEND != "cpu" && error("$SOLVER_VERSION requires CPU")
 SOLVER_VERSION == "gpu_v2" && BACKEND != "gpu" && error("GPU_v2 requires CUDA")
-SOLVER_VERSION == "gpu_v2" && parse(Bool, get(ENV, "HIDE_COMMUNICATION", "false")) &&
-    error("GPU_v2 does not support communication hiding")
 ENV["USE_GPU"] = string(BACKEND == "gpu") # Before loading ParallelStencil.
 const ROOT = normpath(joinpath(@__DIR__, "..", ".."))
 using MPI

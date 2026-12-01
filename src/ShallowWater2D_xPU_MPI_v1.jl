@@ -23,6 +23,8 @@ end
 using MPI
 using ImplicitGlobalGrid
 
+include("cpu_halo_overlap.jl")
+
 export initialize_state, compute_timestep, step!, synchronize_backend,
        initialize_halos!, gather_state, volume, minimum_depth, finalize_grid
 
@@ -44,6 +46,7 @@ function initialize_state(p; use_mpi=false, hide_communication=false, boundary_w
         
         MPI.Initialized() || MPI.Init()
         nprocs = MPI.Comm_size(MPI.COMM_WORLD)
+        hide_communication && nprocs == 1 && error("Communication hiding needs at least two MPI ranks")
         Px, Py = MPI.Dims_create(nprocs, (0, 0))
 
         if p.nx ÷ Px < 3
@@ -181,7 +184,12 @@ function initialize_state(p; use_mpi=false, hide_communication=false, boundary_w
 
     state = (; h, B, ζ, Vx, Vy, qx, qy, hx, hy, qxc, qyc, qxv, qyv,
               dVxx, dVxy, dVyx, dVyy)
-    grid = (; dx, _dx, dy, _dy, xc, yc, use_mpi, me=rank, nprocs, comm,
+    cpu_plans = if !USE_GPU && hide_communication
+        (cpu_halo_plan(h, comm, (qx, qy, Vx, Vy)), cpu_halo_plan(h, comm, (h,)))
+    else
+        nothing
+    end
+    grid = (; cpu_plans, dx, _dx, dy, _dy, xc, yc, use_mpi, me=rank, nprocs, comm,
              offset_x, offset_y, ilo, ihi, jlo, jhi, left, right, bottom, top,
              hide_communication, boundary_width)
 
@@ -379,15 +387,25 @@ end
     if grid.hide_communication
         # Only q is being written here. The velocity kernels have completed.
         ranges_q = flux_ranges(state)
-        @hide_communication bw begin
-            @parallel ranges_q update_q!(qx, qy, Vx, Vy, h,
-                nx, ny, ilo, ihi, jlo, jhi, left, right, bottom, top)
-            update_halo!(qx, qy, Vx, Vy)
-        end
-        # h reads only completed discharges; each thread writes one cell.
-        @hide_communication bw begin
-            @parallel (1:nx, 1:ny, 1:1) update_h!(h, qx, qy, Δt, _dx, _dy, ilo, ihi, jlo, jhi)
-            update_halo!(h)
+        @static if USE_GPU
+            @hide_communication bw begin
+                @parallel ranges_q update_q!(qx, qy, Vx, Vy, h,
+                    nx, ny, ilo, ihi, jlo, jhi, left, right, bottom, top)
+                update_halo!(qx, qy, Vx, Vy)
+            end
+            # h reads only completed discharges; each thread writes one cell.
+            @hide_communication bw begin
+                @parallel (1:nx, 1:ny, 1:1) update_h!(h, qx, qy, Δt, _dx, _dy, ilo, ihi, jlo, jhi)
+                update_halo!(h)
+            end
+        else
+            cpu_overlap!(ranges_q, bw, grid.cpu_plans[1], grid.comm) do region
+                @parallel region update_q!(qx, qy, Vx, Vy, h,
+                    nx, ny, ilo, ihi, jlo, jhi, left, right, bottom, top)
+            end
+            cpu_overlap!((1:nx, 1:ny, 1:1), bw, grid.cpu_plans[2], grid.comm) do region
+                @parallel region update_h!(h, qx, qy, Δt, _dx, _dy, ilo, ihi, jlo, jhi)
+            end
         end
     else
         launch_fluxes!(qx, qy, state, grid, (1:nx, 1:ny, 1:1))

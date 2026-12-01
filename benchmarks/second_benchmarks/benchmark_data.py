@@ -103,8 +103,8 @@ def read_samples(paths):
                     raise ValueError("GPU measurements require one GPU per rank; CPU measurements use zero GPUs")
                 if row["solver"] in ("serial", "cpu_v2") and row["backend"] != "cpu":
                     raise ValueError("Serial/CPU_v2 require the CPU backend")
-                if row["solver"] == "gpu_v2" and (row["backend"] != "gpu" or parse_bool(row["hide_communication"])):
-                    raise ValueError("GPU_v2 requires CUDA without communication hiding")
+                if row["solver"] == "gpu_v2" and row["backend"] != "gpu":
+                    raise ValueError("GPU_v2 requires CUDA")
                 for key in ("ranks", "threads", "nx", "ny", "sample", "base_nx", "base_ny", "steps"):
                     if int(row[key]) <= 0:
                         raise ValueError("Expected positive {}".format(key))
@@ -279,8 +279,8 @@ def case_error(case):
         return "Each global dimension must be at least 3"
     if case["solver"] == "serial":
         return None
-    if case["solver"] == "gpu_v2" and case["hide_communication"]:
-        return "GPU_v2 does not support communication hiding"
+    if ranks == 1 and case["hide_communication"]:
+        return "Communication hiding needs at least two MPI ranks"
     mpi, hide = case["use_mpi"], case["hide_communication"]
     bx, by = case["bw_x"], case["bw_y"]
     if not mpi and ranks != 1:
@@ -332,6 +332,8 @@ def make_plan(args):
     seen = set()
 
     def add(solver, backend, experiment, nx, ny, ranks, threads, base_nx, base_ny, hidden=False):
+        if hidden and ranks == 1 and args.hide_communication == "both":
+            return  # One-rank reference is always OFF.
         widths = args.boundary_width or ((8, 2) if solver == "base" else (2, 2))
         item = dict(solver=solver, experiment=experiment, nx=nx, ny=ny, ranks=ranks, threads=threads,
                     steps=args.steps, warmup_steps=args.warmup_steps, warmup_runs=args.warmup_runs,
@@ -363,10 +365,6 @@ def make_plan(args):
 
     def hiding(solver):
         if solver == "serial":
-            return (False,)
-        # A mixed campaign may measure hiding on xPU and the ordinary GPU_v2 path.
-        if solver == "gpu_v2" and args.hide_communication == "both":
-            skipped.append("gpu_v2: hiding=on unsupported; keeping hiding=off")
             return (False,)
         return hide_modes
 

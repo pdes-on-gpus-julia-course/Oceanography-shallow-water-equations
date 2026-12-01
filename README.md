@@ -14,8 +14,8 @@ Current solver versions:
 | xpu_v2 / v2 | src/ShallowWater2D_xPU_MPI_v2.jl | Retained for explicit selection; excluded from default campaigns |
 
 GPU_v2 synchronizes before returning from each step. Its MPI path requires
-CUDA-aware MPI; communication hiding is disabled. CPU_v2 retains the hiding
-flag for compatibility, but CPU kernels and MPI exchanges run synchronously.
+CUDA-aware MPI. Hiding on CUDA uses separate streams. CPU hiding posts
+nonblocking MPI transfers before computing the interior. Both require multiple ranks.
 The case scripts currently load xpu/base. Tests and the current benchmark suite
 select all versions explicitly without moving the existing directories.
 
@@ -79,7 +79,7 @@ Numerical tests do not write videos.
 --nx, --ny and --steps customize regression cases. --boundary-width BX BY sets
 communication boundary widths. --hide-communication additionally checks that
 boundary fluxes are ready using the actual ParallelStencil splitter.
-GPU_v2 rejects this flag. CPU_v2 and serial reject --gpu; serial also rejects MPI.
+GPU_v2 supports it on CUDA with multiple ranks. CPU_v2 and serial reject --gpu; serial also rejects MPI.
 
 Add --stoker-full to any runner for the original 255-column, t=8 analytical
 validation, including relative L1 limits of 1% for depth and 3% for velocity,
@@ -113,8 +113,8 @@ sbatch --account=pde-on-gpu-2026 benchmarks/second_benchmarks/suite.slurm --solv
 --backend cpu/gpu/both controls the xPU implementations. Serial and CPU_v2
 always use CPU; GPU_v2 always uses CUDA. Default solvers follow the selected
 backend; xPU_v2 is excluded. CUDA scaling uses one GPU per MPI rank; thread
-sweeps are omitted for CUDA. GPU_v2 supports hiding=off only; with hiding=both,
-only its ordinary path is planned while other solvers retain both modes.
+sweeps are omitted for CUDA. Multi-rank sweeps support both hiding modes.
+See the benchmark README for the final Daint submission commands.
 
 Each campaign writes cases.tsv, metadata.txt and samples.csv under
 benchmarks/second_benchmarks/results/JOB_ID/. New CSVs include backend and GPU

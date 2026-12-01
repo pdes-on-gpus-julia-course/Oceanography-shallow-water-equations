@@ -22,8 +22,9 @@ lscpu riporti Neoverse-V2; se il controllo fallisce, non avvia i benchmark.
 Il risultato del controllo è stampato nel log e salvato in metadata.txt.
 
 Il backend si seleziona con --backend cpu/gpu/both per i solver xPU.
-Serial e CPU_v2 usano sempre CPU; GPU_v2 usa sempre CUDA. Su CPU il percorso hiding è misurabile,
-ma ParallelStencil non offre lo stesso overlap asincrono disponibile sulle GPU.
+Serial e CPU_v2 usano sempre CPU; GPU_v2 usa sempre CUDA. Su CPU il solver calcola i bordi, posta ricezioni e invii MPI,
+calcola l’interno chiamando MPI.Testall tra blocchi di righe e completa gli aloni.
+Su CUDA usa stream distinti per interno e bordi.
 Riferimenti: [feature Slurm CSCS](https://docs.cscs.ch/running/slurm/) e
 [partizioni Daint](https://docs.cscs.ch/clusters/daint/).
 
@@ -107,10 +108,9 @@ il rank locale al nodo. Il launcher usa --gpus-per-task=1 e --gpu-bind=single:1,
 abilita MPICH_GPU_SUPPORT_ENABLED e IGG_CUDAAWARE_MPI. Le run MPI su GPU
 richiedono MPI CUDA-aware nell'uenv.
 
-GPU_v2 rifiuta hiding=on perché gli scambi MPI sono sincroni. Con
---hide-communication both il planner mantiene soltanto off per GPU_v2 e lo
-segnala, mentre misura entrambe le modalità per gli altri solver.
-Con on esplicito si ottiene un errore, oppure un'esclusione con --skip-invalid.
+GPU_v2 supporta ON e OFF. ON richiede MPI e almeno due rank per tutti i solver.
+Con both il punto a un rank è misurato una volta, OFF, e fornisce il riferimento
+per entrambe le curve. Nei dati storici la baseline ON misurata mantiene la precedenza.
 
 Per raccogliere CPU_v2 e GPU_v2 nello stesso formato:
 
@@ -272,6 +272,8 @@ serve una run seriale con la stessa identica griglia, caso, CFL, dominio e
 protocollo: --serial-baseline può misurare i riferimenti necessari.
 
 Le curve distinguono solver, backend CPU/CUDA e hiding on/off.
+Le legende indicano esplicitamente hiding ON/OFF: le curve ON sono tratteggiate,
+le curve OFF continue. I riferimenti ideale/seriale sono puntinati.
 Nei grafici MPI, per le curve CUDA il numero di rank coincide con il numero di GPU.
 Lo speedup strong usa la baseline dello stesso solver/backend; i confronti col
 seriale usano il riferimento CPU sulla stessa griglia.
@@ -321,3 +323,57 @@ Per confronti significativi mantenere anche hardware, Julia/MPI e dipendenze
 coerenti: metadata.txt e il log Slurm aiutano a verificarli.
 
 La prima campagna in ../first_benchmarks/ rimane separata e invariata.
+
+
+## Campagna finale su Daint
+
+Dalla root del repository, su un login node:
+
+~~~bash
+bash benchmarks/second_benchmarks/final_campaign.sh cpu --dry-run
+bash benchmarks/second_benchmarks/final_campaign.sh gpu --dry-run
+bash benchmarks/second_benchmarks/final_campaign.sh cpu
+bash benchmarks/second_benchmarks/final_campaign.sh gpu
+~~~
+
+Ogni comando di invio crea prima un job di validazione su due nodi (4 rank, campi e
+aloni confrontati col seriale, ON e OFF). I benchmark dipendono dal successo
+del rispettivo job. Per un account diverso impostare SLURM_ACCOUNT.
+Il launcher stampa ID e nomi dei job. Ogni CSV appartiene a una singola allocazione.
+I job di posizionamento e ibridi si confrontano tramite runtime assoluto.
+
+Il launcher riserva una porzione di socket compatibile con i thread e restringe
+ogni processo prima dell’avvio di Julia a core di un solo dominio NUMA misurato
+da sysfs. La maschera di ogni rank è nel log. Sulle GPU riserva un socket per
+rank e richiede un device per task. Il limite di rank per nodo determina un
+numero esatto di nodi per ogni step. Nei job placement si impongono 1, 2 e 4
+nodi a parità di 4 rank totali. Le griglie ibride 4032 e 8064 sono divisibili
+anche per i 72 rank della decomposizione a slab.
+
+Per i plot con più rank e un solo punto OFF a un rank usare il plotter corrente:
+
+~~~bash
+python3 benchmarks/second_benchmarks/plot.py benchmarks/second_benchmarks/results/JOB_ID/samples.csv
+~~~
+
+
+Per ispezionare l’overlap CUDA/MPI sulla timeline, con Nsight Systems (nsys)
+disponibile nella view del job, inviare una misura breve separata:
+
+~~~bash
+SWE_TRACE_GPU=1 SWE_NUMA=1 SWE_RANKS_PER_NODE=4 \
+sbatch --uenv-passthrough=ignore --account=pde-on-gpu-2026 -N1 --gpus-per-node=4 \
+    benchmarks/second_benchmarks/suite.slurm --backend gpu --solvers gpu_v2 \
+    --experiments strong_mpi --strong-nx 8192 --ranks 4 --hide-communication both \
+    --steps 20 --warmup-steps 5 --warmup-runs 1 --repeats 4
+~~~
+
+Aprire i file trace-CASE-RANK.nsys-rep accanto al CSV. Confrontare nello stesso rank
+l’intervallo dei kernel interni di flusso e profondità con quello di pack, MPI
+e unpack. La durata di una chiamata MPI può includere attese. Usare le campagne
+senza profiler per il confronto dei tempi.
+
+Per confrontare insieme i solver misurati in job separati, passare il primo CSV
+come argomento e gli altri con `--also CSV2 CSV3 --out CARTELLA`. Usare job
+con lo stesso protocollo e la stessa politica di posizionamento. Tenere i tre
+job placement separati, perché misurano gli stessi rank su numeri di nodi diversi.

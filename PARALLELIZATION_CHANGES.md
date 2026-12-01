@@ -81,7 +81,7 @@ so the boundary region contains every send row. A test checks this boundary-firs
 Hidden launches include a third range `1:1` because ParallelStencil's GPU splitter expects
 three range entries. Arrays and kernels remain 2D. The CPU test also calls that splitter directly.
 The whole timestep cannot be wrapped together because its stages depend on each other.
-Actual overlap needs GPUs; on CPUs the blocks run sequentially. `(8, 2)` has not been tuned.
+The current CPU path computes the boundary, posts nonblocking MPI and polls during interior computation. `(8, 2)` has not been tuned.
 Benchmark overrides are `BW_X, BW_Y`; widths must be at least `(1, 2)` and leave a nonempty interior.
 
 For plotting, only rank 0 writes the video. Initial plotting gathers `B, ζ`; frames gather

@@ -85,7 +85,9 @@ function check_fields(state, reference, grid; compare_workspace=true)
     # remove buffers or fill only the entries consumed by their kernels.
     # The physical-field comparison above always runs, including without MPI.
     if !grid.use_mpi && compare_workspace
-        for name in keys(reference)
+        expected = nameof(Solver) == :ShallowWater2D_GPU_MPI ?
+            filter(n -> n ∉ (:hx, :hy), keys(reference)) : keys(reference)
+        for name in expected
             @test isapprox(Array(getproperty(state, name)), getproperty(reference, name);
                            atol=2e-12, rtol=2e-11)
         end

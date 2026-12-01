@@ -34,7 +34,7 @@ import csv, os, sys
 cores = int(os.environ['SLURM_CPUS_ON_NODE'])
 nodes = int(os.environ['SLURM_JOB_NUM_NODES'])
 gpu_total = os.environ.get('SLURM_GPUS')
-gpu_per_node = os.environ.get('SLURM_GPUS_ON_NODE', '0')
+gpu_per_node = os.environ.get('SLURM_GPUS_ON_NODE') or os.environ.get('SLURM_GPUS_PER_NODE', '0')
 # SLURM_GPUS is total when set; otherwise use the per-node count.
 gpus = int(gpu_total) if gpu_total else int(gpu_per_node) * nodes
 with open(sys.argv[1]) as handle:
@@ -73,12 +73,13 @@ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 LC_ALL=C
     printf 'Required node type: Daint GH200; required CPU: NVIDIA Grace ARM Neoverse-V2\n'
     printf '%s\n' "$hardware_report"
     if command -v lscpu >/dev/null; then lscpu; fi
+    echo "Placement cap per node: ${SWE_RANKS_PER_NODE:-auto}; fixed nodes: ${SWE_FIXED_NODES:-auto}; NUMA binding: ${SWE_NUMA:-0}"
     git rev-parse HEAD || true
     git status --short || true
     scontrol show job "$SLURM_JOB_ID"
-    sha256sum src/ShallowWater2D*.jl scripts/parameters.jl scripts/initial_conditions.jl scripts/gpu_device.jl \
+    sha256sum src/cpu_halo_overlap.jl src/ShallowWater2D*.jl scripts/parameters.jl scripts/initial_conditions.jl scripts/gpu_device.jl \
         benchmarks/second_benchmarks/benchmark.jl "$planner" \
-        benchmarks/second_benchmarks/suite.slurm Project.toml
+        benchmarks/second_benchmarks/suite.slurm benchmarks/second_benchmarks/bind_numa.py Project.toml
     if [[ -f Manifest.toml ]]; then sha256sum Manifest.toml; fi
 } > "$out/metadata.txt"
 
@@ -102,10 +103,39 @@ while IFS=$'\t' read -r -u 3 solver experiment nx ny ranks threads \
         export USE_GPU=false
     fi
     echo "[$((completed + 1))/$planned] $experiment $solver backend=$backend ${nx}x${ny} ranks=$ranks threads=$threads GPUs=$gpus hiding=$hidden"
-    srun --input=none --uenv="$uenv" --view="$view" --exact \
-        --nodes="1-${SLURM_JOB_NUM_NODES}" --distribution=block:block \
-        --ntasks="$ranks" --cpus-per-task="$threads" --cpu-bind=cores \
-        "${gpu_options[@]}" \
+    node_options=(--nodes="1-${SLURM_JOB_NUM_NODES}")
+    slot=$threads
+    wrapper=()
+    if [[ ${SWE_NUMA:-0} == 1 ]]; then
+        # Reserve an aligned slice of a Grace socket, then use exactly the
+        # requested number of cores from one verified NUMA domain.
+        if [[ $backend == gpu ]]; then slot=72
+        else
+            for slot in 1 2 3 4 6 8 9 12 18 24 36 72; do
+                (( slot >= threads )) && break
+            done
+        fi
+        (( slot >= threads )) || { echo "Too many threads for one Grace socket"; exit 1; }
+        wrapper=("$benchmark_python" benchmarks/second_benchmarks/bind_numa.py "$threads")
+    fi
+    if [[ -n ${SWE_RANKS_PER_NODE:-} ]]; then
+        nodes=$(( (ranks + SWE_RANKS_PER_NODE - 1) / SWE_RANKS_PER_NODE ))
+        nodes=${SWE_FIXED_NODES:-$nodes}
+        (( nodes >= 1 && nodes <= SLURM_JOB_NUM_NODES && ranks % nodes == 0 )) || exit 1
+        local_ranks=$((ranks / nodes))
+        (( local_ranks <= SWE_RANKS_PER_NODE && local_ranks * slot <= SLURM_CPUS_ON_NODE )) || exit 1
+        node_options=(--nodes="$nodes" --ntasks-per-node="$local_ranks")
+    fi
+    profiler=()
+    if [[ ${SWE_TRACE_GPU:-0} == 1 ]]; then
+        [[ $backend == gpu ]] || { echo "CUDA tracing needs a GPU case"; exit 1; }
+        profiler=(nsys profile --sample=none --cpuctxsw=none --trace=cuda,mpi --mpi-impl=mpich
+                  -o "$out/trace-$((completed+1))-%q{SLURM_PROCID}")
+    fi
+    srun --kill-on-bad-exit=1 --input=none --uenv="$uenv" --view="$view" --exact \
+        "${node_options[@]}" --distribution=block:block \
+        --ntasks="$ranks" --cpus-per-task="$slot" --cpu-bind=cores \
+        "${gpu_options[@]}" "${wrapper[@]}" "${profiler[@]}" \
         julia --project=. --startup-file=no -t "$threads" \
         benchmarks/second_benchmarks/benchmark.jl \
         "$solver" "$experiment" "$nx" "$ny" "$ranks" "$out/samples.csv" < /dev/null

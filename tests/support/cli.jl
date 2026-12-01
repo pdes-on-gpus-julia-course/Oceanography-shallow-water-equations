@@ -38,7 +38,7 @@ Usage: julia --project [-t THREADS] tests/runtests.jl [OPTIONS]
 Julia's -t option sets threads per rank. Existing USE_GPU, USE_MPI and
 HIDE_COMMUNICATION environment settings remain defaults for omitted flags.
 Under an external MPI launcher the runner uses the existing ranks.
-GPU_v2 defaults to CUDA and rejects hiding; --cpu checks its kernels only.
+GPU_v2 defaults to CUDA; --cpu checks its kernels only.
 CPU_v2 and serial reject --gpu. Serial also rejects MPI and hiding.
 Real GPU runs select one visible GPU per local MPI rank before allocation.
 Grid/step options affect regression cases. Stoker defaults to nx=128, t=2;
@@ -119,7 +119,7 @@ function parse_options(args; env=ENV, default_solver="base")
     solver == "gpu_v2" && !backend_explicit && (gpu = true)
     solver in ("serial", "cpu_v2") && gpu && error("$solver supports --cpu only")
     solver == "serial" && (mpi || hide) && error("Serial tests require --no-mpi and no hiding")
-    solver == "gpu_v2" && hide && error("GPU_v2 uses synchronous MPI exchanges; disable hiding")
+    solver == "gpu_v2" && hide && !gpu && error("GPU_v2 hiding tests require CUDA")
     hide && !mpi && error("--hide-communication requires --mpi (or USE_MPI=true)")
     return (; help=false, solver, gpu, mpi, hide, ranks, launch, worker, nx, ny, steps,
             boundary_width, stoker_full, verbose)

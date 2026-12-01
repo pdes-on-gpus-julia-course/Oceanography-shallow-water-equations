@@ -16,7 +16,7 @@ export initialize_state, compute_timestep, step!, synchronize_backend,
        initialize_halos!, gather_state, volume, minimum_depth, finalize_grid
 
 function initialize_state(p; use_mpi=false, hide_communication=false, boundary_width=(2, 2))
-    hide_communication && throw(ArgumentError("GPU_v2 uses synchronous MPI exchanges; use hide_communication=false"))
+    hide_communication && !use_mpi && error("Communication hiding requires MPI")
 
     p.nx >= 3 && p.ny >= 3 || error("At least three cells per direction are required")
     nx, ny = p.nx, p.ny
@@ -128,6 +128,13 @@ function initialize_state(p; use_mpi=false, hide_communication=false, boundary_w
     end
 
 
+    if hide_communication
+        nprocs > 1 || error("Communication hiding needs at least two MPI ranks")
+        bx, by = boundary_width
+        fits = bx >= 2 && by >= 2 && nx-1 > 2bx && ny-1 > 2by
+        MPI.Allreduce(fits, MPI.LAND, comm) || error("Invalid hiding boundary widths for local grid")
+    end
+
     h = @zeros(nx, ny)
     B = @zeros(nx, ny)
     ζ = @zeros(nx, ny)
@@ -135,8 +142,6 @@ function initialize_state(p; use_mpi=false, hide_communication=false, boundary_w
     Vy = @zeros(nx, ny + 1)
     qx = @zeros(nx + 1, ny)
     qy = @zeros(nx, ny + 1)
-    hx = @zeros(nx - 1, ny)
-    hy = @zeros(nx, ny - 1)
     qxc = @zeros(nx, ny)
     qyc = @zeros(nx, ny)
     qxv = @zeros(nx + 1, ny - 1)
@@ -147,7 +152,7 @@ function initialize_state(p; use_mpi=false, hide_communication=false, boundary_w
     dVyy = @zeros(nx, ny)
 
 
-    state = (; h, B, ζ, Vx, Vy, qx, qy, hx, hy, qxc, qyc, qxv, qyv,
+    state = (; h, B, ζ, Vx, Vy, qx, qy, qxc, qyc, qxv, qyv,
               dVxx, dVxy, dVyx, dVyy)
     halo_buffers = use_mpi ? (; (name => allocate_halo_buffers(getproperty(state, name))
                                 for name in (:h, :Vx, :Vy, :qx, :qy))...) : nothing
@@ -174,8 +179,8 @@ end
                maximum(abs, state.Vx[grid.ilo:grid.ihi+1, jr]),  # maximum x-velocity in physical domain
                maximum(abs, state.Vy[ir, grid.jlo:grid.jhi+1]) ] # maximum y-velocity in physical domain
 
-    if grid.use_mpi
-        maxima = MPI.Allreduce(maxima, MPI.MAX, grid.comm)
+    if grid.nprocs > 1
+        MPI.Allreduce!(maxima, MPI.MAX, grid.comm)
     end
 
     c = sqrt(p.g * maxima[1])
@@ -186,17 +191,9 @@ end
 
 # All reads here precede the in-place velocity updates, just as in the serial code.
 @parallel_indices (ix, iy) function compute_averages!(
-    h, qx, qy, Vx, Vy,
-    hx, hy, qxc, qyc, qxv, qyv, dVxx, dVxy, dVyx, dVyy,
+    qx, qy, Vx, Vy,
+    qxc, qyc, qxv, qyv, dVxx, dVxy, dVyx, dVyy,
     nx, ny, ilo, ihi, jlo, jhi, left, right, bottom, top)
-
-    # update hx and hy
-    if ix <= nx - 1 && iy <= ny
-        hx[ix, iy] = 0.5 * (h[ix, iy] + h[ix+1, iy])
-    end
-    if ix <= nx && iy <= ny - 1
-        hy[ix, iy] = 0.5 * (h[ix, iy] + h[ix, iy+1])
-    end
 
     # update fluxes and velocity differences on cell-centered grids.
     if ix <= nx && iy <= ny
@@ -233,38 +230,34 @@ end
     return nothing
 end
 
-@parallel_indices (ix, iy) function update_Vx!(Vx, ζ, hx, qxc, qyv, dVxx, dVxy,
-        Δt, g, dx, dy, _dx, nx, ilo, ihi, jlo, jhi, left, right)
-
+@parallel_indices (ix, iy) function update_velocities!(Vx, Vy, ζ, h, qxc, qyc, qxv, qyv,
+        dVxx, dVxy, dVyx, dVyy, Δt, g, dx, dy, _dx, _dy, nx, ny,
+        ilo, ihi, jlo, jhi, left, right, bottom, top)
     if 2 <= ix <= nx && ilo <= ix <= ihi + 1 && jlo <= iy <= jhi
         if (left && ix == ilo) || (right && ix == ihi + 1)
             Vx[ix, iy] = 0.0
         else
             i = ix - 1
+            face_depth = 0.5 * (h[i, iy] + h[i+1, iy])
             Vx[ix, iy] -= Δt * (
                 (max(qxc[i, iy], 0) * dVxx[i, iy] +
-                 min(qxc[i+1, iy], 0) * dVxx[i+1, iy]) / (hx[i, iy] * dx) +
+                 min(qxc[i+1, iy], 0) * dVxx[i+1, iy]) / (face_depth * dx) +
                 (max(qyv[i, iy], 0) * dVxy[i, iy] +
-                 min(qyv[i, iy+1], 0) * dVxy[i, iy+1]) / (hx[i, iy] * dy) +
+                 min(qyv[i, iy+1], 0) * dVxy[i, iy+1]) / (face_depth * dy) +
                 g * (ζ[i+1, iy] - ζ[i, iy]) * _dx)
         end
     end
-    return nothing
-end
-
-@parallel_indices (ix, iy) function update_Vy!(Vy, ζ, hy, qxv, qyc, dVyx, dVyy,
-        Δt, g, dx, dy, _dy, ny, ilo, ihi, jlo, jhi, bottom, top)
-
     if ilo <= ix <= ihi && 2 <= iy <= ny && jlo <= iy <= jhi + 1
         if (bottom && iy == jlo) || (top && iy == jhi + 1)
             Vy[ix, iy] = 0.0
         else
             j = iy - 1
+            face_depth = 0.5 * (h[ix, j] + h[ix, j+1])
             Vy[ix, iy] -= Δt * (
                 (max(qxv[ix, j], 0) * dVyx[ix, j] +
-                 min(qxv[ix+1, j], 0) * dVyx[ix+1, j]) / (hy[ix, j] * dx) +
+                 min(qxv[ix+1, j], 0) * dVyx[ix+1, j]) / (face_depth * dx) +
                 (max(qyc[ix, j], 0) * dVyy[ix, j] +
-                 min(qyc[ix, j+1], 0) * dVyy[ix, j+1]) / (hy[ix, j] * dy) +
+                 min(qyc[ix, j+1], 0) * dVyy[ix, j+1]) / (face_depth * dy) +
                 g * (ζ[ix, j+1] - ζ[ix, j]) * _dy)
         end
     end
@@ -351,14 +344,18 @@ function exchange_halos!(state, grid, fields)
             overlap = 2 + n - size(state.h, dim)
             ranges = (1:length(send),)
             # @parallel completes packing before MPI accesses the device buffer.
-            @parallel ranges pack_halo!(send, A, dim, overlap)
+            if low != MPI.PROC_NULL
+                @parallel ranges pack_halo!(send, A, dim, overlap)
+            end
             MPI.Sendrecv!(send, recv, grid.comm;
                           dest=low, source=high, sendtag=2dim, recvtag=2dim)
             if high != MPI.PROC_NULL
                 @parallel ranges unpack_halo!(A, recv, dim, n)
             end
 
-            @parallel ranges pack_halo!(send, A, dim, n - overlap + 1)
+            if high != MPI.PROC_NULL
+                @parallel ranges pack_halo!(send, A, dim, n - overlap + 1)
+            end
             MPI.Sendrecv!(send, recv, grid.comm;
                           dest=high, source=low, sendtag=2dim+1, recvtag=2dim+1)
             if low != MPI.PROC_NULL
@@ -378,9 +375,17 @@ function initialize_halos!(state, grid)
     return nothing
 end
 
+flux_ranges(state) = (1:(size(state.h, 1)-1), 1:(size(state.h, 2)-1), 1:1)
+
+function launch_fluxes!(qx, qy, state, grid, ranges)
+    nx, ny = size(state.h)
+    @parallel ranges update_q!(qx, qy, state.Vx, state.Vy, state.h,
+        nx, ny, grid.ilo, grid.ihi, grid.jlo, grid.jhi, grid.left, grid.right, grid.bottom, grid.top)
+end
+
 function step!(state, p, grid, Δt)
     
-    (; h, B, ζ, Vx, Vy, qx, qy, hx, hy, qxc, qyc, qxv, qyv,
+    (; h, B, ζ, Vx, Vy, qx, qy, qxc, qyc, qxv, qyv,
        dVxx, dVxy, dVyx, dVyy) = state
     dx, _dx, dy, _dy = grid.dx, grid._dx, grid.dy, grid._dy
     nx, ny = size(h)
@@ -390,21 +395,33 @@ function step!(state, p, grid, Δt)
     # All launches below use the current task's CUDA stream. Stream ordering
     # preserves dependencies without making the CPU wait after each kernel.
     @parallel_async (1:nx+1, 1:ny+1) compute_averages!(
-        h, qx, qy, Vx, Vy,
-        hx, hy, qxc, qyc, qxv, qyv, dVxx, dVxy, dVyx, dVyy,
+        qx, qy, Vx, Vy,
+        qxc, qyc, qxv, qyv, dVxx, dVxy, dVyx, dVyy,
         nx, ny, ilo, ihi, jlo, jhi, left, right, bottom, top)
-    @parallel_async (1:nx, 1:ny) update_Vx!(Vx, ζ, hx, qxc, qyv, dVxx, dVxy,
-        Δt, p.g, dx, dy, _dx, nx, ilo, ihi, jlo, jhi, left, right)
-    @parallel_async (1:nx, 1:ny) update_Vy!(Vy, ζ, hy, qxv, qyc, dVyx, dVyy,
-        Δt, p.g, dx, dy, _dy, ny, ilo, ihi, jlo, jhi, bottom, top)
+    @parallel_async (1:nx, 1:ny) update_velocities!(Vx, Vy, ζ, h, qxc, qyc, qxv, qyv,
+        dVxx, dVxy, dVyx, dVyy, Δt, p.g, dx, dy, _dx, _dy, nx, ny,
+        ilo, ihi, jlo, jhi, left, right, bottom, top)
 
-    # Compute fluxes from the new velocities, then update depth and surface.
-    @parallel_async (1:nx, 1:ny) update_q!(qx, qy, Vx, Vy, h,
-        nx, ny, ilo, ihi, jlo, jhi, left, right, bottom, top)
-    # The synchronous packing kernels finish prior stream work before MPI reads it.
-    exchange_halos!(state, grid, (:qx, :qy, :Vx, :Vy))
-    @parallel_async (1:nx, 1:ny) update_h!(h, qx, qy, Δt, _dx, _dy, ilo, ihi, jlo, jhi)
-    exchange_halos!(state, grid, (:h,))
+    if grid.hide_communication
+        ranges_q = flux_ranges(state)
+        bw = grid.boundary_width
+        @hide_communication bw begin
+            @parallel ranges_q update_q!(qx, qy, Vx, Vy, h,
+                nx, ny, ilo, ihi, jlo, jhi, left, right, bottom, top)
+            exchange_halos!(state, grid, (:qx, :qy, :Vx, :Vy))
+        end
+        @hide_communication bw begin
+            @parallel (1:nx, 1:ny, 1:1) update_h!(h, qx, qy, Δt, _dx, _dy, ilo, ihi, jlo, jhi)
+            exchange_halos!(state, grid, (:h,))
+        end
+    else
+        @parallel_async (1:nx, 1:ny) update_q!(qx, qy, Vx, Vy, h,
+            nx, ny, ilo, ihi, jlo, jhi, left, right, bottom, top)
+        # The synchronous packing kernels finish prior stream work before MPI reads it.
+        exchange_halos!(state, grid, (:qx, :qy, :Vx, :Vy))
+        @parallel_async (1:nx, 1:ny) update_h!(h, qx, qy, Δt, _dx, _dy, ilo, ihi, jlo, jhi)
+        exchange_halos!(state, grid, (:h,))
+    end
     @parallel_async (1:nx, 1:ny) update_surface!(ζ, h, B)
     # Keep step! complete on return, including without MPI or without neighbors.
     synchronize_backend()
