@@ -1,0 +1,158 @@
+Tue Dec  1 11:42:06 UTC 2026
+arguments: --backend cpu --steps 200 --warmup-steps 20 --warmup-runs 2 --repeats 7 --solvers cpu_v2 --experiments strong_mpi --strong-nx 4096 --ranks 1 2 4 8 16 32 64 128 256 --threads-per-rank 4 --hide-communication both
+nid005451
+Required node type: Daint GH200; required CPU: NVIDIA Grace ARM Neoverse-V2
+nid005451: NVIDIA Grace / Neoverse-V2 / aarch64
+nid005738: NVIDIA Grace / Neoverse-V2 / aarch64
+nid005558: NVIDIA Grace / Neoverse-V2 / aarch64
+nid005748: NVIDIA Grace / Neoverse-V2 / aarch64
+Architecture:                            aarch64
+CPU op-mode(s):                          64-bit
+Byte Order:                              Little Endian
+CPU(s):                                  288
+On-line CPU(s) list:                     0-287
+Vendor ID:                               ARM
+Model name:                              Neoverse-V2
+Model:                                   0
+Thread(s) per core:                      1
+Core(s) per socket:                      72
+Socket(s):                               4
+Stepping:                                r0p0
+Frequency boost:                         disabled
+CPU(s) scaling MHz:                      100%
+CPU max MHz:                             3438.0000
+CPU min MHz:                             81.0000
+BogoMIPS:                                2000.00
+Flags:                                   fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 sm3 sm4 asimddp sha512 sve asimdfhm dit uscat ilrcpc flagm sb paca pacg dcpodp sve2 sveaes svepmull svebitperm svesha3 svesm4 flagm2 frint svei8mm svebf16 i8mm bf16 dgh bti
+L1d cache:                               18 MiB (288 instances)
+L1i cache:                               18 MiB (288 instances)
+L2 cache:                                288 MiB (288 instances)
+L3 cache:                                456 MiB (4 instances)
+NUMA node(s):                            36
+NUMA node0 CPU(s):                       0-71
+NUMA node1 CPU(s):                       72-143
+NUMA node2 CPU(s):                       144-215
+NUMA node3 CPU(s):                       216-287
+NUMA node4 CPU(s):                       
+NUMA node5 CPU(s):                       
+NUMA node6 CPU(s):                       
+NUMA node7 CPU(s):                       
+NUMA node8 CPU(s):                       
+NUMA node9 CPU(s):                       
+NUMA node10 CPU(s):                      
+NUMA node11 CPU(s):                      
+NUMA node12 CPU(s):                      
+NUMA node13 CPU(s):                      
+NUMA node14 CPU(s):                      
+NUMA node15 CPU(s):                      
+NUMA node16 CPU(s):                      
+NUMA node17 CPU(s):                      
+NUMA node18 CPU(s):                      
+NUMA node19 CPU(s):                      
+NUMA node20 CPU(s):                      
+NUMA node21 CPU(s):                      
+NUMA node22 CPU(s):                      
+NUMA node23 CPU(s):                      
+NUMA node24 CPU(s):                      
+NUMA node25 CPU(s):                      
+NUMA node26 CPU(s):                      
+NUMA node27 CPU(s):                      
+NUMA node28 CPU(s):                      
+NUMA node29 CPU(s):                      
+NUMA node30 CPU(s):                      
+NUMA node31 CPU(s):                      
+NUMA node32 CPU(s):                      
+NUMA node33 CPU(s):                      
+NUMA node34 CPU(s):                      
+NUMA node35 CPU(s):                      
+Vulnerability Gather data sampling:      Not affected
+Vulnerability Indirect target selection: Not affected
+Vulnerability Itlb multihit:             Not affected
+Vulnerability L1tf:                      Not affected
+Vulnerability Mds:                       Not affected
+Vulnerability Meltdown:                  Not affected
+Vulnerability Mmio stale data:           Not affected
+Vulnerability Reg file data sampling:    Not affected
+Vulnerability Retbleed:                  Not affected
+Vulnerability Spec rstack overflow:      Not affected
+Vulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl
+Vulnerability Spectre v1:                Mitigation; __user pointer sanitization
+Vulnerability Spectre v2:                Mitigation; CSV2, BHB
+Vulnerability Srbds:                     Not affected
+Vulnerability Tsa:                       Not affected
+Vulnerability Tsx async abort:           Not affected
+Vulnerability Vmscape:                   Not affected
+Placement cap per node: 64; fixed nodes: auto; NUMA binding: 1
+c89acf14ebd17510610829c90619c9e07a6139cb
+?? benchmarks/second_benchmarks/results/5503554/
+?? benchmarks/second_benchmarks/results/5503555/
+?? benchmarks/second_benchmarks/results/5503556/
+?? benchmarks/second_benchmarks/results/5503557/
+?? benchmarks/second_benchmarks/results/5503558/
+?? benchmarks/second_benchmarks/results/5503559/
+?? benchmarks/second_benchmarks/results/5503560/
+?? benchmarks/second_benchmarks/results/5503561/
+?? slurm-5503553.out
+?? slurm-5503570.out
+?? swe_second.5503554.err
+?? swe_second.5503554.out
+?? swe_second.5503555.err
+?? swe_second.5503555.out
+?? swe_second.5503556.err
+?? swe_second.5503556.out
+?? swe_second.5503557.err
+?? swe_second.5503557.out
+?? swe_second.5503558.err
+?? swe_second.5503558.out
+?? swe_second.5503559.err
+?? swe_second.5503559.out
+?? swe_second.5503560.err
+?? swe_second.5503560.out
+?? swe_second.5503561.err
+?? swe_second.5503561.out
+JobId=5503561 JobName=cpu-cpu_v2-4096
+   UserId=course_a5e89c0f(2581) GroupId=pde-on-gpu-2026(1616) MCS_label=N/A
+   Priority=171281 Nice=0 Account=pde-on-gpu-2026 QOS=normal
+   JobState=RUNNING Reason=None Dependency=(null)
+   Requeue=1 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0
+   RunTime=00:00:12 TimeLimit=12:00:00 TimeMin=N/A
+   SubmitTime=12:36:00 EligibleTime=12:40:58
+   AccrueTime=12:40:58
+   StartTime=12:41:56 EndTime=Tomorr 00:41 Deadline=N/A
+   SuspendTime=None SecsPreSuspend=0 LastSchedEval=12:41:56 Scheduler=Main
+   Partition=normal AllocNode:Sid=daint-ln004:39263
+   ReqNodeList=(null) ExcNodeList=(null)
+   NodeList=nid[005451,005558,005738,005748]
+   BatchHost=nid005451
+   NumNodes=4 NumCPUs=1152 NumTasks=4 CPUs/Task=288 ReqB:S:C:T=0:0:*:1
+   ReqTRES=cpu=1152,mem=3480000M,node=4,billing=1152
+   AllocTRES=cpu=1152,mem=3480000M,node=4,billing=1152,gres/gpu=16
+   Socks/Node=* NtasksPerN:B:S:C=1:0:*:* CoreSpec=*
+   MinCPUsNode=288 MinMemoryNode=0 MinTmpDiskNode=0
+   Features=gh&gpu DelayBoot=00:00:00
+   OverSubscribe=NO Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null)
+   Command=/ritom/scratch/cscs/course_a5e89c0f/Oceanography-shallow-water-equations/benchmarks/second_benchmarks/suite.slurm
+   WorkDir=/ritom/scratch/cscs/course_a5e89c0f/Oceanography-shallow-water-equations
+   StdErr=/ritom/scratch/cscs/course_a5e89c0f/Oceanography-shallow-water-equations/swe_second.5503561.err
+   StdIn=/dev/null
+   StdOut=/ritom/scratch/cscs/course_a5e89c0f/Oceanography-shallow-water-equations/swe_second.5503561.out
+   KillOInInvalidDependent=Yes
+   TresPerTask=cpu=288
+   
+
+f6fcb7851d29811bee952b5e1f2bee66ed3159a78553b4e9913ca2ac0c4a4182  src/cpu_halo_overlap.jl
+02f672e130573c06fbce31560c88cba817c93892511b2d9fae88a3ae6dc8aedd  src/ShallowWater2D.jl
+7e000fc3ef9bc47b0f1581294b2cd3113085a69365b2d874594615411e32532a  src/ShallowWater2D_CPU_v2.jl
+34f298372c3097d61412ba4bb99c3ef7bf53e7f5905f6ef8970a656292bb5bfa  src/ShallowWater2D_GPU_v2.jl
+a845d5ac62f3b28f2bb4426d2807ce9ccf37d5813c08e18bc5b4684bbf59775e  src/ShallowWater2D_xPU_MPI.jl
+8912c648263b22c87accf9cd3db7bf0ba418c22542e42337054ef4c610e6844f  src/ShallowWater2D_xPU_MPI_v1.jl
+a27155ad82f46cd4668f9d36b769b5abe5184c0bd6f0e65afbdb06047cff844e  src/ShallowWater2D_xPU_MPI_v2.jl
+794ba0e963fa7306bf49b377382e18235c1966d99ffe8b6f2e5a91f20cf1c504  scripts/parameters.jl
+b7d6dc195ae4c005a0e7acb8eaf5a66104d12135269cd164ec82ed3d3493c699  scripts/initial_conditions.jl
+b799cff57876126bb039d13b99a4a5d53b2ddc1e9c10809728065f03bf5249af  scripts/gpu_device.jl
+453e5ad3a9f2d6511785a6428abf6a92caef0c0d2d19ca50153c4591b77fc24a  benchmarks/second_benchmarks/benchmark.jl
+2a9a34c8f4984594b109ff4454ef6a27663dde7c9cf718d2e77040a481d0ca24  benchmarks/second_benchmarks/benchmark_data.py
+72cd4fb21460fa947f5598f8a31429fd396c7acd49ed0a5a0d994a17c689286c  benchmarks/second_benchmarks/suite.slurm
+c93900b390be3061ca7695b220d2bbe1eee382938b8599dd34d919db7348b0e4  benchmarks/second_benchmarks/bind_numa.py
+58d7e9973907a8d3cf1b2eb87b7097f7d0cd3d0ecdb4de2333ac2293bb17fddd  Project.toml
+92f327bca86949269a4e2d1e53cf48037dc9427009a74bf2e6f9a2f11778e4d7  Manifest.toml
