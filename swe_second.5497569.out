@@ -395,3 +395,1754 @@ MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
 MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
 
 case=circular_dam_break mpi=true hiding=true boundary_width=(2, 2)
+strong_threads v1 4096x4096 ranks=1 threads=1 sample=1 runtime=148.314 s
+strong_threads v1 4096x4096 ranks=1 threads=1 sample=2 runtime=147.757 s
+strong_threads v1 4096x4096 ranks=1 threads=1 sample=3 runtime=147.691 s
+strong_threads v1 4096x4096 ranks=1 threads=1 sample=4 runtime=147.265 s
+strong_threads v1 4096x4096 ranks=1 threads=1 sample=5 runtime=147.651 s
+[34/114] strong_threads v1 backend=cpu 4096x4096 ranks=1 threads=2 GPUs=0 hiding=true
+Global grid: 4098x4098x1 (nprocs: 1, dims: 1x1x1; device support: none)
+Julia 1.12.7; CPU neoverse-v2; solver=v1 backend=cpu
+placement: experiment=strong_threads solver=v1 rank=0 node=nid005542 threads=2 Cpus_allowed_list:	0-1
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(2, 2)
+strong_threads v1 4096x4096 ranks=1 threads=2 sample=1 runtime=80.2925 s
+strong_threads v1 4096x4096 ranks=1 threads=2 sample=2 runtime=80.8139 s
+strong_threads v1 4096x4096 ranks=1 threads=2 sample=3 runtime=80.5106 s
+strong_threads v1 4096x4096 ranks=1 threads=2 sample=4 runtime=81.0266 s
+strong_threads v1 4096x4096 ranks=1 threads=2 sample=5 runtime=81.0298 s
+[35/114] strong_threads v1 backend=cpu 4096x4096 ranks=1 threads=4 GPUs=0 hiding=true
+Global grid: 4098x4098x1 (nprocs: 1, dims: 1x1x1; device support: none)
+Julia 1.12.7; CPU neoverse-v2; solver=v1 backend=cpu
+placement: experiment=strong_threads solver=v1 rank=0 node=nid005542 threads=4 Cpus_allowed_list:	0-3
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(2, 2)
+strong_threads v1 4096x4096 ranks=1 threads=4 sample=1 runtime=44.7513 s
+strong_threads v1 4096x4096 ranks=1 threads=4 sample=2 runtime=44.4452 s
+strong_threads v1 4096x4096 ranks=1 threads=4 sample=3 runtime=44.7617 s
+strong_threads v1 4096x4096 ranks=1 threads=4 sample=4 runtime=44.5532 s
+strong_threads v1 4096x4096 ranks=1 threads=4 sample=5 runtime=44.7637 s
+[36/114] strong_threads v1 backend=cpu 4096x4096 ranks=1 threads=8 GPUs=0 hiding=true
+Global grid: 4098x4098x1 (nprocs: 1, dims: 1x1x1; device support: none)
+Julia 1.12.7; CPU neoverse-v2; solver=v1 backend=cpu
+placement: experiment=strong_threads solver=v1 rank=0 node=nid005542 threads=8 Cpus_allowed_list:	0-7
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(2, 2)
+strong_threads v1 4096x4096 ranks=1 threads=8 sample=1 runtime=27.4804 s
+strong_threads v1 4096x4096 ranks=1 threads=8 sample=2 runtime=27.4837 s
+strong_threads v1 4096x4096 ranks=1 threads=8 sample=3 runtime=27.5391 s
+strong_threads v1 4096x4096 ranks=1 threads=8 sample=4 runtime=27.4215 s
+strong_threads v1 4096x4096 ranks=1 threads=8 sample=5 runtime=27.4548 s
+[37/114] strong_threads v1 backend=cpu 4096x4096 ranks=1 threads=16 GPUs=0 hiding=true
+Global grid: 4098x4098x1 (nprocs: 1, dims: 1x1x1; device support: none)
+Julia 1.12.7; CPU neoverse-v2; solver=v1 backend=cpu
+placement: experiment=strong_threads solver=v1 rank=0 node=nid005542 threads=16 Cpus_allowed_list:	0-15
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(2, 2)
+strong_threads v1 4096x4096 ranks=1 threads=16 sample=1 runtime=19.426 s
+strong_threads v1 4096x4096 ranks=1 threads=16 sample=2 runtime=19.0884 s
+strong_threads v1 4096x4096 ranks=1 threads=16 sample=3 runtime=19.1254 s
+strong_threads v1 4096x4096 ranks=1 threads=16 sample=4 runtime=18.8866 s
+strong_threads v1 4096x4096 ranks=1 threads=16 sample=5 runtime=19.24 s
+[38/114] strong_threads v1 backend=cpu 4096x4096 ranks=1 threads=32 GPUs=0 hiding=true
+Global grid: 4098x4098x1 (nprocs: 1, dims: 1x1x1; device support: none)
+Julia 1.12.7; CPU neoverse-v2; solver=v1 backend=cpu
+placement: experiment=strong_threads solver=v1 rank=0 node=nid005542 threads=32 Cpus_allowed_list:	0-31
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(2, 2)
+strong_threads v1 4096x4096 ranks=1 threads=32 sample=1 runtime=14.8869 s
+strong_threads v1 4096x4096 ranks=1 threads=32 sample=2 runtime=14.8837 s
+strong_threads v1 4096x4096 ranks=1 threads=32 sample=3 runtime=14.854 s
+strong_threads v1 4096x4096 ranks=1 threads=32 sample=4 runtime=14.9691 s
+strong_threads v1 4096x4096 ranks=1 threads=32 sample=5 runtime=14.8131 s
+[39/114] strong_threads v1 backend=cpu 4096x4096 ranks=1 threads=64 GPUs=0 hiding=true
+Global grid: 4098x4098x1 (nprocs: 1, dims: 1x1x1; device support: none)
+Julia 1.12.7; CPU neoverse-v2; solver=v1 backend=cpu
+placement: experiment=strong_threads solver=v1 rank=0 node=nid005542 threads=64 Cpus_allowed_list:	0-63
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(2, 2)
+strong_threads v1 4096x4096 ranks=1 threads=64 sample=1 runtime=13.2931 s
+strong_threads v1 4096x4096 ranks=1 threads=64 sample=2 runtime=13.2095 s
+strong_threads v1 4096x4096 ranks=1 threads=64 sample=3 runtime=13.3021 s
+strong_threads v1 4096x4096 ranks=1 threads=64 sample=4 runtime=13.1982 s
+strong_threads v1 4096x4096 ranks=1 threads=64 sample=5 runtime=13.2456 s
+[40/114] strong_threads v1 backend=cpu 4096x4096 ranks=1 threads=72 GPUs=0 hiding=true
+Global grid: 4098x4098x1 (nprocs: 1, dims: 1x1x1; device support: none)
+Julia 1.12.7; CPU neoverse-v2; solver=v1 backend=cpu
+placement: experiment=strong_threads solver=v1 rank=0 node=nid005542 threads=72 Cpus_allowed_list:	0-71
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(2, 2)
+strong_threads v1 4096x4096 ranks=1 threads=72 sample=1 runtime=13.3372 s
+strong_threads v1 4096x4096 ranks=1 threads=72 sample=2 runtime=13.3039 s
+strong_threads v1 4096x4096 ranks=1 threads=72 sample=3 runtime=13.3485 s
+strong_threads v1 4096x4096 ranks=1 threads=72 sample=4 runtime=13.3384 s
+strong_threads v1 4096x4096 ranks=1 threads=72 sample=5 runtime=13.3768 s
+[41/114] strong_threads cpu_v2 backend=cpu 4096x4096 ranks=1 threads=1 GPUs=0 hiding=true
+Julia 1.12.7; CPU neoverse-v2; solver=cpu_v2 backend=cpu
+placement: experiment=strong_threads solver=cpu_v2 rank=0 node=nid005542 threads=1 Cpus_allowed_list:	0
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(2, 2)
+strong_threads cpu_v2 4096x4096 ranks=1 threads=1 sample=1 runtime=80.0322 s
+strong_threads cpu_v2 4096x4096 ranks=1 threads=1 sample=2 runtime=80.0272 s
+strong_threads cpu_v2 4096x4096 ranks=1 threads=1 sample=3 runtime=80.0363 s
+strong_threads cpu_v2 4096x4096 ranks=1 threads=1 sample=4 runtime=80.1083 s
+strong_threads cpu_v2 4096x4096 ranks=1 threads=1 sample=5 runtime=80.0667 s
+[42/114] strong_threads cpu_v2 backend=cpu 4096x4096 ranks=1 threads=2 GPUs=0 hiding=true
+Julia 1.12.7; CPU neoverse-v2; solver=cpu_v2 backend=cpu
+placement: experiment=strong_threads solver=cpu_v2 rank=0 node=nid005542 threads=2 Cpus_allowed_list:	0-1
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(2, 2)
+strong_threads cpu_v2 4096x4096 ranks=1 threads=2 sample=1 runtime=43.1543 s
+strong_threads cpu_v2 4096x4096 ranks=1 threads=2 sample=2 runtime=43.3433 s
+strong_threads cpu_v2 4096x4096 ranks=1 threads=2 sample=3 runtime=43.5293 s
+strong_threads cpu_v2 4096x4096 ranks=1 threads=2 sample=4 runtime=43.6612 s
+strong_threads cpu_v2 4096x4096 ranks=1 threads=2 sample=5 runtime=43.7385 s
+[43/114] strong_threads cpu_v2 backend=cpu 4096x4096 ranks=1 threads=4 GPUs=0 hiding=true
+Julia 1.12.7; CPU neoverse-v2; solver=cpu_v2 backend=cpu
+placement: experiment=strong_threads solver=cpu_v2 rank=0 node=nid005542 threads=4 Cpus_allowed_list:	0-3
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(2, 2)
+strong_threads cpu_v2 4096x4096 ranks=1 threads=4 sample=1 runtime=23.5482 s
+strong_threads cpu_v2 4096x4096 ranks=1 threads=4 sample=2 runtime=23.5767 s
+strong_threads cpu_v2 4096x4096 ranks=1 threads=4 sample=3 runtime=23.6115 s
+strong_threads cpu_v2 4096x4096 ranks=1 threads=4 sample=4 runtime=23.5743 s
+strong_threads cpu_v2 4096x4096 ranks=1 threads=4 sample=5 runtime=23.5431 s
+[44/114] strong_threads cpu_v2 backend=cpu 4096x4096 ranks=1 threads=8 GPUs=0 hiding=true
+Julia 1.12.7; CPU neoverse-v2; solver=cpu_v2 backend=cpu
+placement: experiment=strong_threads solver=cpu_v2 rank=0 node=nid005542 threads=8 Cpus_allowed_list:	0-7
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(2, 2)
+strong_threads cpu_v2 4096x4096 ranks=1 threads=8 sample=1 runtime=12.7956 s
+strong_threads cpu_v2 4096x4096 ranks=1 threads=8 sample=2 runtime=13.0884 s
+strong_threads cpu_v2 4096x4096 ranks=1 threads=8 sample=3 runtime=13.2084 s
+strong_threads cpu_v2 4096x4096 ranks=1 threads=8 sample=4 runtime=13.0569 s
+strong_threads cpu_v2 4096x4096 ranks=1 threads=8 sample=5 runtime=13.0778 s
+[45/114] strong_threads cpu_v2 backend=cpu 4096x4096 ranks=1 threads=16 GPUs=0 hiding=true
+Julia 1.12.7; CPU neoverse-v2; solver=cpu_v2 backend=cpu
+placement: experiment=strong_threads solver=cpu_v2 rank=0 node=nid005542 threads=16 Cpus_allowed_list:	0-15
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(2, 2)
+strong_threads cpu_v2 4096x4096 ranks=1 threads=16 sample=1 runtime=8.68317 s
+strong_threads cpu_v2 4096x4096 ranks=1 threads=16 sample=2 runtime=8.7906 s
+strong_threads cpu_v2 4096x4096 ranks=1 threads=16 sample=3 runtime=8.56648 s
+strong_threads cpu_v2 4096x4096 ranks=1 threads=16 sample=4 runtime=8.78426 s
+strong_threads cpu_v2 4096x4096 ranks=1 threads=16 sample=5 runtime=8.61925 s
+[46/114] strong_threads cpu_v2 backend=cpu 4096x4096 ranks=1 threads=32 GPUs=0 hiding=true
+Julia 1.12.7; CPU neoverse-v2; solver=cpu_v2 backend=cpu
+placement: experiment=strong_threads solver=cpu_v2 rank=0 node=nid005542 threads=32 Cpus_allowed_list:	0-31
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(2, 2)
+strong_threads cpu_v2 4096x4096 ranks=1 threads=32 sample=1 runtime=5.70877 s
+strong_threads cpu_v2 4096x4096 ranks=1 threads=32 sample=2 runtime=5.71881 s
+strong_threads cpu_v2 4096x4096 ranks=1 threads=32 sample=3 runtime=5.67811 s
+strong_threads cpu_v2 4096x4096 ranks=1 threads=32 sample=4 runtime=5.7619 s
+strong_threads cpu_v2 4096x4096 ranks=1 threads=32 sample=5 runtime=5.70789 s
+[47/114] strong_threads cpu_v2 backend=cpu 4096x4096 ranks=1 threads=64 GPUs=0 hiding=true
+Julia 1.12.7; CPU neoverse-v2; solver=cpu_v2 backend=cpu
+placement: experiment=strong_threads solver=cpu_v2 rank=0 node=nid005542 threads=64 Cpus_allowed_list:	0-63
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(2, 2)
+strong_threads cpu_v2 4096x4096 ranks=1 threads=64 sample=1 runtime=4.04315 s
+strong_threads cpu_v2 4096x4096 ranks=1 threads=64 sample=2 runtime=4.06771 s
+strong_threads cpu_v2 4096x4096 ranks=1 threads=64 sample=3 runtime=4.03716 s
+strong_threads cpu_v2 4096x4096 ranks=1 threads=64 sample=4 runtime=4.05717 s
+strong_threads cpu_v2 4096x4096 ranks=1 threads=64 sample=5 runtime=4.03466 s
+[48/114] strong_threads cpu_v2 backend=cpu 4096x4096 ranks=1 threads=72 GPUs=0 hiding=true
+Julia 1.12.7; CPU neoverse-v2; solver=cpu_v2 backend=cpu
+placement: experiment=strong_threads solver=cpu_v2 rank=0 node=nid005542 threads=72 Cpus_allowed_list:	0-71
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(2, 2)
+strong_threads cpu_v2 4096x4096 ranks=1 threads=72 sample=1 runtime=4.04787 s
+strong_threads cpu_v2 4096x4096 ranks=1 threads=72 sample=2 runtime=4.05024 s
+strong_threads cpu_v2 4096x4096 ranks=1 threads=72 sample=3 runtime=4.04516 s
+strong_threads cpu_v2 4096x4096 ranks=1 threads=72 sample=4 runtime=4.05555 s
+strong_threads cpu_v2 4096x4096 ranks=1 threads=72 sample=5 runtime=4.05959 s
+[49/114] strong_mpi base backend=cpu 4096x4096 ranks=1 threads=4 GPUs=0 hiding=true
+Global grid: 4096x4098x1 (nprocs: 1, dims: 1x1x1; device support: none)
+Julia 1.12.7; CPU neoverse-v2; solver=base backend=cpu
+placement: experiment=strong_mpi solver=base rank=0 node=nid005542 threads=4 Cpus_allowed_list:	0-3
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(8, 2)
+strong_mpi base 4096x4096 ranks=1 threads=4 sample=1 runtime=40.287 s
+strong_mpi base 4096x4096 ranks=1 threads=4 sample=2 runtime=40.1652 s
+strong_mpi base 4096x4096 ranks=1 threads=4 sample=3 runtime=40.3163 s
+strong_mpi base 4096x4096 ranks=1 threads=4 sample=4 runtime=40.1056 s
+strong_mpi base 4096x4096 ranks=1 threads=4 sample=5 runtime=40.0849 s
+[50/114] strong_mpi base backend=cpu 4096x4096 ranks=2 threads=4 GPUs=0 hiding=true
+Global grid: 4096x4098x1 (nprocs: 2, dims: 1x2x1; device support: none)
+Julia 1.12.7; CPU neoverse-v2; solver=base backend=cpu
+placement: experiment=strong_mpi solver=base rank=0 node=nid005542 threads=4 Cpus_allowed_list:	0-3
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(8, 2)
+placement: experiment=strong_mpi solver=base rank=1 node=nid005542 threads=4 Cpus_allowed_list:	4-7
+strong_mpi base 4096x4096 ranks=2 threads=4 sample=1 runtime=22.1294 s
+strong_mpi base 4096x4096 ranks=2 threads=4 sample=2 runtime=21.9234 s
+strong_mpi base 4096x4096 ranks=2 threads=4 sample=3 runtime=21.507 s
+strong_mpi base 4096x4096 ranks=2 threads=4 sample=4 runtime=21.7928 s
+strong_mpi base 4096x4096 ranks=2 threads=4 sample=5 runtime=21.6985 s
+[51/114] strong_mpi base backend=cpu 4096x4096 ranks=4 threads=4 GPUs=0 hiding=true
+Global grid: 4096x4098x1 (nprocs: 4, dims: 1x4x1; device support: none)
+placement: experiment=strong_mpi solver=base rank=1 node=nid005542 threads=4 Cpus_allowed_list:	4-7
+placement: experiment=strong_mpi solver=base rank=2 node=nid005542 threads=4 Cpus_allowed_list:	8-11
+Julia 1.12.7; CPU neoverse-v2; solver=base backend=cpu
+placement: experiment=strong_mpi solver=base rank=0 node=nid005542 threads=4 Cpus_allowed_list:	0-3
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(8, 2)
+placement: experiment=strong_mpi solver=base rank=3 node=nid005542 threads=4 Cpus_allowed_list:	12-15
+strong_mpi base 4096x4096 ranks=4 threads=4 sample=1 runtime=14.4911 s
+strong_mpi base 4096x4096 ranks=4 threads=4 sample=2 runtime=14.5541 s
+strong_mpi base 4096x4096 ranks=4 threads=4 sample=3 runtime=14.2961 s
+strong_mpi base 4096x4096 ranks=4 threads=4 sample=4 runtime=14.6155 s
+strong_mpi base 4096x4096 ranks=4 threads=4 sample=5 runtime=14.4194 s
+[52/114] strong_mpi base backend=cpu 4096x4096 ranks=8 threads=4 GPUs=0 hiding=true
+Global grid: 4096x4098x1 (nprocs: 8, dims: 1x8x1; device support: none)
+placement: experiment=strong_mpi solver=base rank=7 node=nid005542 threads=4 Cpus_allowed_list:	28-31
+placement: experiment=strong_mpi solver=base rank=6 node=nid005542 threads=4 Cpus_allowed_list:	24-27
+placement: experiment=strong_mpi solver=base rank=3 node=nid005542 threads=4 Cpus_allowed_list:	12-15
+placement: experiment=strong_mpi solver=base rank=4 node=nid005542 threads=4 Cpus_allowed_list:	16-19
+placement: experiment=strong_mpi solver=base rank=5 node=nid005542 threads=4 Cpus_allowed_list:	20-23
+placement: experiment=strong_mpi solver=base rank=2 node=nid005542 threads=4 Cpus_allowed_list:	8-11
+Julia 1.12.7; CPU neoverse-v2; solver=base backend=cpu
+placement: experiment=strong_mpi solver=base rank=0 node=nid005542 threads=4 Cpus_allowed_list:	0-3
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(8, 2)
+placement: experiment=strong_mpi solver=base rank=1 node=nid005542 threads=4 Cpus_allowed_list:	4-7
+strong_mpi base 4096x4096 ranks=8 threads=4 sample=1 runtime=9.04506 s
+strong_mpi base 4096x4096 ranks=8 threads=4 sample=2 runtime=9.10409 s
+strong_mpi base 4096x4096 ranks=8 threads=4 sample=3 runtime=8.96883 s
+strong_mpi base 4096x4096 ranks=8 threads=4 sample=4 runtime=9.05883 s
+strong_mpi base 4096x4096 ranks=8 threads=4 sample=5 runtime=8.95004 s
+[53/114] strong_mpi base backend=cpu 4096x4096 ranks=16 threads=4 GPUs=0 hiding=true
+Global grid: 4096x4098x1 (nprocs: 16, dims: 1x16x1; device support: none)
+placement: experiment=strong_mpi solver=base rank=2 node=nid005542 threads=4 Cpus_allowed_list:	8-11
+placement: experiment=strong_mpi solver=base rank=6 node=nid005542 threads=4 Cpus_allowed_list:	24-27
+placement: experiment=strong_mpi solver=base rank=9 node=nid005542 threads=4 Cpus_allowed_list:	36-39
+placement: experiment=strong_mpi solver=base rank=3 node=nid005542 threads=4 Cpus_allowed_list:	12-15
+placement: experiment=strong_mpi solver=base rank=14 node=nid005542 threads=4 Cpus_allowed_list:	56-59
+placement: experiment=strong_mpi solver=base rank=4 node=nid005542 threads=4 Cpus_allowed_list:	16-19
+placement: experiment=strong_mpi solver=base rank=13 node=nid005542 threads=4 Cpus_allowed_list:	52-55
+placement: experiment=strong_mpi solver=base rank=11 node=nid005542 threads=4 Cpus_allowed_list:	44-47
+placement: experiment=strong_mpi solver=base rank=8 node=nid005542 threads=4 Cpus_allowed_list:	32-35
+placement: experiment=strong_mpi solver=base rank=5 node=nid005542 threads=4 Cpus_allowed_list:	20-23
+placement: experiment=strong_mpi solver=base rank=1 node=nid005542 threads=4 Cpus_allowed_list:	4-7
+placement: experiment=strong_mpi solver=base rank=7 node=nid005542 threads=4 Cpus_allowed_list:	28-31
+placement: experiment=strong_mpi solver=base rank=10 node=nid005542 threads=4 Cpus_allowed_list:	40-43
+placement: experiment=strong_mpi solver=base rank=12 node=nid005542 threads=4 Cpus_allowed_list:	48-51
+Julia 1.12.7; CPU neoverse-v2; solver=base backend=cpu
+placement: experiment=strong_mpi solver=base rank=0 node=nid005542 threads=4 Cpus_allowed_list:	0-3
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(8, 2)
+placement: experiment=strong_mpi solver=base rank=15 node=nid005542 threads=4 Cpus_allowed_list:	60-63
+strong_mpi base 4096x4096 ranks=16 threads=4 sample=1 runtime=6.36503 s
+strong_mpi base 4096x4096 ranks=16 threads=4 sample=2 runtime=6.42498 s
+strong_mpi base 4096x4096 ranks=16 threads=4 sample=3 runtime=6.52084 s
+strong_mpi base 4096x4096 ranks=16 threads=4 sample=4 runtime=6.41342 s
+strong_mpi base 4096x4096 ranks=16 threads=4 sample=5 runtime=6.45996 s
+[54/114] strong_mpi base backend=cpu 4096x4096 ranks=32 threads=4 GPUs=0 hiding=true
+Global grid: 4096x4098x1 (nprocs: 32, dims: 1x32x1; device support: none)
+placement: experiment=strong_mpi solver=base rank=26 node=nid005542 threads=4 Cpus_allowed_list:	104-107
+placement: experiment=strong_mpi solver=base rank=27 node=nid005542 threads=4 Cpus_allowed_list:	108-111
+placement: experiment=strong_mpi solver=base rank=28 node=nid005542 threads=4 Cpus_allowed_list:	112-115
+placement: experiment=strong_mpi solver=base rank=19 node=nid005542 threads=4 Cpus_allowed_list:	76-79
+placement: experiment=strong_mpi solver=base rank=30 node=nid005542 threads=4 Cpus_allowed_list:	120-123
+placement: experiment=strong_mpi solver=base rank=22 node=nid005542 threads=4 Cpus_allowed_list:	88-91
+placement: experiment=strong_mpi solver=base rank=24 node=nid005542 threads=4 Cpus_allowed_list:	96-99
+placement: experiment=strong_mpi solver=base rank=20 node=nid005542 threads=4 Cpus_allowed_list:	80-83
+placement: experiment=strong_mpi solver=base rank=29 node=nid005542 threads=4 Cpus_allowed_list:	116-119
+placement: experiment=strong_mpi solver=base rank=21 node=nid005542 threads=4 Cpus_allowed_list:	84-87
+placement: experiment=strong_mpi solver=base rank=23 node=nid005542 threads=4 Cpus_allowed_list:	92-95
+placement: experiment=strong_mpi solver=base rank=25 node=nid005542 threads=4 Cpus_allowed_list:	100-103
+placement: experiment=strong_mpi solver=base rank=31 node=nid005542 threads=4 Cpus_allowed_list:	124-127
+placement: experiment=strong_mpi solver=base rank=10 node=nid005542 threads=4 Cpus_allowed_list:	40-43
+placement: experiment=strong_mpi solver=base rank=14 node=nid005542 threads=4 Cpus_allowed_list:	56-59
+placement: experiment=strong_mpi solver=base rank=2 node=nid005542 threads=4 Cpus_allowed_list:	8-11
+placement: experiment=strong_mpi solver=base rank=7 node=nid005542 threads=4 Cpus_allowed_list:	28-31
+placement: experiment=strong_mpi solver=base rank=15 node=nid005542 threads=4 Cpus_allowed_list:	60-63
+placement: experiment=strong_mpi solver=base rank=11 node=nid005542 threads=4 Cpus_allowed_list:	44-47
+placement: experiment=strong_mpi solver=base rank=3 node=nid005542 threads=4 Cpus_allowed_list:	12-15
+placement: experiment=strong_mpi solver=base rank=13 node=nid005542 threads=4 Cpus_allowed_list:	52-55
+placement: experiment=strong_mpi solver=base rank=16 node=nid005542 threads=4 Cpus_allowed_list:	64-67
+placement: experiment=strong_mpi solver=base rank=17 node=nid005542 threads=4 Cpus_allowed_list:	68-71
+Julia 1.12.7; CPU neoverse-v2; solver=base backend=cpu
+placement: experiment=strong_mpi solver=base rank=0 node=nid005542 threads=4 Cpus_allowed_list:	0-3
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(8, 2)
+placement: experiment=strong_mpi solver=base rank=18 node=nid005542 threads=4 Cpus_allowed_list:	72-75
+placement: experiment=strong_mpi solver=base rank=8 node=nid005542 threads=4 Cpus_allowed_list:	32-35
+placement: experiment=strong_mpi solver=base rank=1 node=nid005542 threads=4 Cpus_allowed_list:	4-7
+placement: experiment=strong_mpi solver=base rank=5 node=nid005542 threads=4 Cpus_allowed_list:	20-23
+placement: experiment=strong_mpi solver=base rank=4 node=nid005542 threads=4 Cpus_allowed_list:	16-19
+placement: experiment=strong_mpi solver=base rank=6 node=nid005542 threads=4 Cpus_allowed_list:	24-27
+placement: experiment=strong_mpi solver=base rank=9 node=nid005542 threads=4 Cpus_allowed_list:	36-39
+placement: experiment=strong_mpi solver=base rank=12 node=nid005542 threads=4 Cpus_allowed_list:	48-51
+strong_mpi base 4096x4096 ranks=32 threads=4 sample=1 runtime=3.4042 s
+strong_mpi base 4096x4096 ranks=32 threads=4 sample=2 runtime=3.33741 s
+strong_mpi base 4096x4096 ranks=32 threads=4 sample=3 runtime=3.40835 s
+strong_mpi base 4096x4096 ranks=32 threads=4 sample=4 runtime=3.46209 s
+strong_mpi base 4096x4096 ranks=32 threads=4 sample=5 runtime=3.47475 s
+[55/114] strong_mpi base backend=cpu 4096x4096 ranks=64 threads=4 GPUs=0 hiding=true
+Global grid: 4096x4098x1 (nprocs: 64, dims: 1x64x1; device support: none)
+placement: experiment=strong_mpi solver=base rank=22 node=nid005542 threads=4 Cpus_allowed_list:	88-91
+placement: experiment=strong_mpi solver=base rank=35 node=nid005542 threads=4 Cpus_allowed_list:	140-143
+placement: experiment=strong_mpi solver=base rank=43 node=nid005542 threads=4 Cpus_allowed_list:	172-175
+placement: experiment=strong_mpi solver=base rank=1 node=nid005542 threads=4 Cpus_allowed_list:	4-7
+placement: experiment=strong_mpi solver=base rank=7 node=nid005542 threads=4 Cpus_allowed_list:	28-31
+placement: experiment=strong_mpi solver=base rank=46 node=nid005542 threads=4 Cpus_allowed_list:	184-187
+placement: experiment=strong_mpi solver=base rank=42 node=nid005542 threads=4 Cpus_allowed_list:	168-171
+placement: experiment=strong_mpi solver=base rank=5 node=nid005542 threads=4 Cpus_allowed_list:	20-23
+placement: experiment=strong_mpi solver=base rank=6 node=nid005542 threads=4 Cpus_allowed_list:	24-27
+placement: experiment=strong_mpi solver=base rank=8 node=nid005542 threads=4 Cpus_allowed_list:	32-35
+placement: experiment=strong_mpi solver=base rank=4 node=nid005542 threads=4 Cpus_allowed_list:	16-19
+placement: experiment=strong_mpi solver=base rank=10 node=nid005542 threads=4 Cpus_allowed_list:	40-43
+placement: experiment=strong_mpi solver=base rank=12 node=nid005542 threads=4 Cpus_allowed_list:	48-51
+placement: experiment=strong_mpi solver=base rank=13 node=nid005542 threads=4 Cpus_allowed_list:	52-55
+placement: experiment=strong_mpi solver=base rank=38 node=nid005542 threads=4 Cpus_allowed_list:	152-155
+placement: experiment=strong_mpi solver=base rank=39 node=nid005542 threads=4 Cpus_allowed_list:	156-159
+placement: experiment=strong_mpi solver=base rank=40 node=nid005542 threads=4 Cpus_allowed_list:	160-163
+placement: experiment=strong_mpi solver=base rank=36 node=nid005542 threads=4 Cpus_allowed_list:	144-147
+placement: experiment=strong_mpi solver=base rank=37 node=nid005542 threads=4 Cpus_allowed_list:	148-151
+placement: experiment=strong_mpi solver=base rank=2 node=nid005542 threads=4 Cpus_allowed_list:	8-11
+placement: experiment=strong_mpi solver=base rank=14 node=nid005542 threads=4 Cpus_allowed_list:	56-59
+placement: experiment=strong_mpi solver=base rank=25 node=nid005542 threads=4 Cpus_allowed_list:	100-103
+placement: experiment=strong_mpi solver=base rank=30 node=nid005542 threads=4 Cpus_allowed_list:	120-123
+placement: experiment=strong_mpi solver=base rank=31 node=nid005542 threads=4 Cpus_allowed_list:	124-127
+placement: experiment=strong_mpi solver=base rank=34 node=nid005542 threads=4 Cpus_allowed_list:	136-139
+placement: experiment=strong_mpi solver=base rank=27 node=nid005542 threads=4 Cpus_allowed_list:	108-111
+placement: experiment=strong_mpi solver=base rank=23 node=nid005542 threads=4 Cpus_allowed_list:	92-95
+placement: experiment=strong_mpi solver=base rank=32 node=nid005542 threads=4 Cpus_allowed_list:	128-131
+placement: experiment=strong_mpi solver=base rank=45 node=nid005542 threads=4 Cpus_allowed_list:	180-183
+placement: experiment=strong_mpi solver=base rank=33 node=nid005542 threads=4 Cpus_allowed_list:	132-135
+placement: experiment=strong_mpi solver=base rank=48 node=nid005542 threads=4 Cpus_allowed_list:	192-195
+placement: experiment=strong_mpi solver=base rank=50 node=nid005542 threads=4 Cpus_allowed_list:	200-203
+placement: experiment=strong_mpi solver=base rank=52 node=nid005542 threads=4 Cpus_allowed_list:	208-211
+placement: experiment=strong_mpi solver=base rank=41 node=nid005542 threads=4 Cpus_allowed_list:	164-167
+placement: experiment=strong_mpi solver=base rank=9 node=nid005542 threads=4 Cpus_allowed_list:	36-39
+placement: experiment=strong_mpi solver=base rank=28 node=nid005542 threads=4 Cpus_allowed_list:	112-115
+placement: experiment=strong_mpi solver=base rank=29 node=nid005542 threads=4 Cpus_allowed_list:	116-119
+placement: experiment=strong_mpi solver=base rank=21 node=nid005542 threads=4 Cpus_allowed_list:	84-87
+placement: experiment=strong_mpi solver=base rank=11 node=nid005542 threads=4 Cpus_allowed_list:	44-47
+placement: experiment=strong_mpi solver=base rank=54 node=nid005542 threads=4 Cpus_allowed_list:	216-219
+placement: experiment=strong_mpi solver=base rank=56 node=nid005542 threads=4 Cpus_allowed_list:	224-227
+placement: experiment=strong_mpi solver=base rank=17 node=nid005542 threads=4 Cpus_allowed_list:	68-71
+placement: experiment=strong_mpi solver=base rank=44 node=nid005542 threads=4 Cpus_allowed_list:	176-179
+placement: experiment=strong_mpi solver=base rank=57 node=nid005542 threads=4 Cpus_allowed_list:	228-231
+placement: experiment=strong_mpi solver=base rank=61 node=nid005542 threads=4 Cpus_allowed_list:	244-247
+placement: experiment=strong_mpi solver=base rank=62 node=nid005542 threads=4 Cpus_allowed_list:	248-251
+placement: experiment=strong_mpi solver=base rank=55 node=nid005542 threads=4 Cpus_allowed_list:	220-223
+placement: experiment=strong_mpi solver=base rank=58 node=nid005542 threads=4 Cpus_allowed_list:	232-235
+placement: experiment=strong_mpi solver=base rank=59 node=nid005542 threads=4 Cpus_allowed_list:	236-239
+placement: experiment=strong_mpi solver=base rank=60 node=nid005542 threads=4 Cpus_allowed_list:	240-243
+placement: experiment=strong_mpi solver=base rank=63 node=nid005542 threads=4 Cpus_allowed_list:	252-255
+placement: experiment=strong_mpi solver=base rank=3 node=nid005542 threads=4 Cpus_allowed_list:	12-15
+placement: experiment=strong_mpi solver=base rank=16 node=nid005542 threads=4 Cpus_allowed_list:	64-67
+placement: experiment=strong_mpi solver=base rank=18 node=nid005542 threads=4 Cpus_allowed_list:	72-75
+placement: experiment=strong_mpi solver=base rank=24 node=nid005542 threads=4 Cpus_allowed_list:	96-99
+placement: experiment=strong_mpi solver=base rank=26 node=nid005542 threads=4 Cpus_allowed_list:	104-107
+placement: experiment=strong_mpi solver=base rank=47 node=nid005542 threads=4 Cpus_allowed_list:	188-191
+placement: experiment=strong_mpi solver=base rank=49 node=nid005542 threads=4 Cpus_allowed_list:	196-199
+placement: experiment=strong_mpi solver=base rank=51 node=nid005542 threads=4 Cpus_allowed_list:	204-207
+placement: experiment=strong_mpi solver=base rank=53 node=nid005542 threads=4 Cpus_allowed_list:	212-215
+placement: experiment=strong_mpi solver=base rank=19 node=nid005542 threads=4 Cpus_allowed_list:	76-79
+placement: experiment=strong_mpi solver=base rank=20 node=nid005542 threads=4 Cpus_allowed_list:	80-83
+placement: experiment=strong_mpi solver=base rank=15 node=nid005542 threads=4 Cpus_allowed_list:	60-63
+Julia 1.12.7; CPU neoverse-v2; solver=base backend=cpu
+placement: experiment=strong_mpi solver=base rank=0 node=nid005542 threads=4 Cpus_allowed_list:	0-3
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(8, 2)
+strong_mpi base 4096x4096 ranks=64 threads=4 sample=1 runtime=1.42187 s
+strong_mpi base 4096x4096 ranks=64 threads=4 sample=2 runtime=1.45355 s
+strong_mpi base 4096x4096 ranks=64 threads=4 sample=3 runtime=1.42118 s
+strong_mpi base 4096x4096 ranks=64 threads=4 sample=4 runtime=1.43072 s
+strong_mpi base 4096x4096 ranks=64 threads=4 sample=5 runtime=1.4372 s
+[56/114] strong_mpi v1 backend=cpu 4096x4096 ranks=1 threads=4 GPUs=0 hiding=true
+Global grid: 4098x4098x1 (nprocs: 1, dims: 1x1x1; device support: none)
+Julia 1.12.7; CPU neoverse-v2; solver=v1 backend=cpu
+placement: experiment=strong_mpi solver=v1 rank=0 node=nid005542 threads=4 Cpus_allowed_list:	0-3
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(2, 2)
+strong_mpi v1 4096x4096 ranks=1 threads=4 sample=1 runtime=44.4689 s
+strong_mpi v1 4096x4096 ranks=1 threads=4 sample=2 runtime=44.5845 s
+strong_mpi v1 4096x4096 ranks=1 threads=4 sample=3 runtime=44.7716 s
+strong_mpi v1 4096x4096 ranks=1 threads=4 sample=4 runtime=44.8345 s
+strong_mpi v1 4096x4096 ranks=1 threads=4 sample=5 runtime=44.8479 s
+[57/114] strong_mpi v1 backend=cpu 4096x4096 ranks=2 threads=4 GPUs=0 hiding=true
+Global grid: 4098x4098x1 (nprocs: 2, dims: 2x1x1; device support: none)
+placement: experiment=strong_mpi solver=v1 rank=1 node=nid005542 threads=4 Cpus_allowed_list:	4-7
+Julia 1.12.7; CPU neoverse-v2; solver=v1 backend=cpu
+placement: experiment=strong_mpi solver=v1 rank=0 node=nid005542 threads=4 Cpus_allowed_list:	0-3
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(2, 2)
+strong_mpi v1 4096x4096 ranks=2 threads=4 sample=1 runtime=25.9169 s
+strong_mpi v1 4096x4096 ranks=2 threads=4 sample=2 runtime=25.6779 s
+strong_mpi v1 4096x4096 ranks=2 threads=4 sample=3 runtime=25.8961 s
+strong_mpi v1 4096x4096 ranks=2 threads=4 sample=4 runtime=25.9156 s
+strong_mpi v1 4096x4096 ranks=2 threads=4 sample=5 runtime=26.1209 s
+[58/114] strong_mpi v1 backend=cpu 4096x4096 ranks=4 threads=4 GPUs=0 hiding=true
+Global grid: 4098x4098x1 (nprocs: 4, dims: 2x2x1; device support: none)
+placement: experiment=strong_mpi solver=v1 rank=3 node=nid005542 threads=4 Cpus_allowed_list:	12-15
+Julia 1.12.7; CPU neoverse-v2; solver=v1 backend=cpu
+placement: experiment=strong_mpi solver=v1 rank=0 node=nid005542 threads=4 Cpus_allowed_list:	0-3
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(2, 2)
+placement: experiment=strong_mpi solver=v1 rank=1 node=nid005542 threads=4 Cpus_allowed_list:	4-7
+placement: experiment=strong_mpi solver=v1 rank=2 node=nid005542 threads=4 Cpus_allowed_list:	8-11
+strong_mpi v1 4096x4096 ranks=4 threads=4 sample=1 runtime=16.1972 s
+strong_mpi v1 4096x4096 ranks=4 threads=4 sample=2 runtime=16.3745 s
+strong_mpi v1 4096x4096 ranks=4 threads=4 sample=3 runtime=16.352 s
+strong_mpi v1 4096x4096 ranks=4 threads=4 sample=4 runtime=16.0122 s
+strong_mpi v1 4096x4096 ranks=4 threads=4 sample=5 runtime=16.2004 s
+[59/114] strong_mpi v1 backend=cpu 4096x4096 ranks=8 threads=4 GPUs=0 hiding=true
+Global grid: 4098x4098x1 (nprocs: 8, dims: 4x2x1; device support: none)
+placement: experiment=strong_mpi solver=v1 rank=7 node=nid005542 threads=4 Cpus_allowed_list:	28-31
+placement: experiment=strong_mpi solver=v1 rank=1 node=nid005542 threads=4 Cpus_allowed_list:	4-7
+Julia 1.12.7; CPU neoverse-v2; solver=v1 backend=cpu
+placement: experiment=strong_mpi solver=v1 rank=0 node=nid005542 threads=4 Cpus_allowed_list:	0-3
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(2, 2)
+placement: experiment=strong_mpi solver=v1 rank=6 node=nid005542 threads=4 Cpus_allowed_list:	24-27
+placement: experiment=strong_mpi solver=v1 rank=3 node=nid005542 threads=4 Cpus_allowed_list:	12-15
+placement: experiment=strong_mpi solver=v1 rank=4 node=nid005542 threads=4 Cpus_allowed_list:	16-19
+placement: experiment=strong_mpi solver=v1 rank=5 node=nid005542 threads=4 Cpus_allowed_list:	20-23
+placement: experiment=strong_mpi solver=v1 rank=2 node=nid005542 threads=4 Cpus_allowed_list:	8-11
+strong_mpi v1 4096x4096 ranks=8 threads=4 sample=1 runtime=9.70638 s
+strong_mpi v1 4096x4096 ranks=8 threads=4 sample=2 runtime=9.78125 s
+strong_mpi v1 4096x4096 ranks=8 threads=4 sample=3 runtime=9.81649 s
+strong_mpi v1 4096x4096 ranks=8 threads=4 sample=4 runtime=9.715 s
+strong_mpi v1 4096x4096 ranks=8 threads=4 sample=5 runtime=9.69696 s
+[60/114] strong_mpi v1 backend=cpu 4096x4096 ranks=16 threads=4 GPUs=0 hiding=true
+Global grid: 4098x4098x1 (nprocs: 16, dims: 4x4x1; device support: none)
+placement: experiment=strong_mpi solver=v1 rank=2 node=nid005542 threads=4 Cpus_allowed_list:	8-11
+placement: experiment=strong_mpi solver=v1 rank=7 node=nid005542 threads=4 Cpus_allowed_list:	28-31
+placement: experiment=strong_mpi solver=v1 rank=13 node=nid005542 threads=4 Cpus_allowed_list:	52-55
+placement: experiment=strong_mpi solver=v1 rank=14 node=nid005542 threads=4 Cpus_allowed_list:	56-59
+placement: experiment=strong_mpi solver=v1 rank=4 node=nid005542 threads=4 Cpus_allowed_list:	16-19
+placement: experiment=strong_mpi solver=v1 rank=12 node=nid005542 threads=4 Cpus_allowed_list:	48-51
+placement: experiment=strong_mpi solver=v1 rank=10 node=nid005542 threads=4 Cpus_allowed_list:	40-43
+placement: experiment=strong_mpi solver=v1 rank=5 node=nid005542 threads=4 Cpus_allowed_list:	20-23
+placement: experiment=strong_mpi solver=v1 rank=15 node=nid005542 threads=4 Cpus_allowed_list:	60-63
+Julia 1.12.7; CPU neoverse-v2; solver=v1 backend=cpu
+placement: experiment=strong_mpi solver=v1 rank=0 node=nid005542 threads=4 Cpus_allowed_list:	0-3
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(2, 2)
+placement: experiment=strong_mpi solver=v1 rank=3 node=nid005542 threads=4 Cpus_allowed_list:	12-15
+placement: experiment=strong_mpi solver=v1 rank=9 node=nid005542 threads=4 Cpus_allowed_list:	36-39
+placement: experiment=strong_mpi solver=v1 rank=6 node=nid005542 threads=4 Cpus_allowed_list:	24-27
+placement: experiment=strong_mpi solver=v1 rank=1 node=nid005542 threads=4 Cpus_allowed_list:	4-7
+placement: experiment=strong_mpi solver=v1 rank=8 node=nid005542 threads=4 Cpus_allowed_list:	32-35
+placement: experiment=strong_mpi solver=v1 rank=11 node=nid005542 threads=4 Cpus_allowed_list:	44-47
+strong_mpi v1 4096x4096 ranks=16 threads=4 sample=1 runtime=6.56275 s
+strong_mpi v1 4096x4096 ranks=16 threads=4 sample=2 runtime=6.59687 s
+strong_mpi v1 4096x4096 ranks=16 threads=4 sample=3 runtime=6.46326 s
+strong_mpi v1 4096x4096 ranks=16 threads=4 sample=4 runtime=6.61273 s
+strong_mpi v1 4096x4096 ranks=16 threads=4 sample=5 runtime=6.47776 s
+[61/114] strong_mpi v1 backend=cpu 4096x4096 ranks=32 threads=4 GPUs=0 hiding=true
+Global grid: 4098x4098x1 (nprocs: 32, dims: 8x4x1; device support: none)
+placement: experiment=strong_mpi solver=v1 rank=28 node=nid005542 threads=4 Cpus_allowed_list:	112-115
+placement: experiment=strong_mpi solver=v1 rank=24 node=nid005542 threads=4 Cpus_allowed_list:	96-99
+placement: experiment=strong_mpi solver=v1 rank=31 node=nid005542 threads=4 Cpus_allowed_list:	124-127
+placement: experiment=strong_mpi solver=v1 rank=26 node=nid005542 threads=4 Cpus_allowed_list:	104-107
+placement: experiment=strong_mpi solver=v1 rank=4 node=nid005542 threads=4 Cpus_allowed_list:	16-19
+placement: experiment=strong_mpi solver=v1 rank=8 node=nid005542 threads=4 Cpus_allowed_list:	32-35
+placement: experiment=strong_mpi solver=v1 rank=27 node=nid005542 threads=4 Cpus_allowed_list:	108-111
+placement: experiment=strong_mpi solver=v1 rank=22 node=nid005542 threads=4 Cpus_allowed_list:	88-91
+placement: experiment=strong_mpi solver=v1 rank=29 node=nid005542 threads=4 Cpus_allowed_list:	116-119
+placement: experiment=strong_mpi solver=v1 rank=15 node=nid005542 threads=4 Cpus_allowed_list:	60-63
+placement: experiment=strong_mpi solver=v1 rank=6 node=nid005542 threads=4 Cpus_allowed_list:	24-27
+placement: experiment=strong_mpi solver=v1 rank=18 node=nid005542 threads=4 Cpus_allowed_list:	72-75
+placement: experiment=strong_mpi solver=v1 rank=11 node=nid005542 threads=4 Cpus_allowed_list:	44-47
+placement: experiment=strong_mpi solver=v1 rank=25 node=nid005542 threads=4 Cpus_allowed_list:	100-103
+placement: experiment=strong_mpi solver=v1 rank=21 node=nid005542 threads=4 Cpus_allowed_list:	84-87
+placement: experiment=strong_mpi solver=v1 rank=20 node=nid005542 threads=4 Cpus_allowed_list:	80-83
+placement: experiment=strong_mpi solver=v1 rank=30 node=nid005542 threads=4 Cpus_allowed_list:	120-123
+placement: experiment=strong_mpi solver=v1 rank=2 node=nid005542 threads=4 Cpus_allowed_list:	8-11
+placement: experiment=strong_mpi solver=v1 rank=7 node=nid005542 threads=4 Cpus_allowed_list:	28-31
+placement: experiment=strong_mpi solver=v1 rank=1 node=nid005542 threads=4 Cpus_allowed_list:	4-7
+placement: experiment=strong_mpi solver=v1 rank=12 node=nid005542 threads=4 Cpus_allowed_list:	48-51
+placement: experiment=strong_mpi solver=v1 rank=13 node=nid005542 threads=4 Cpus_allowed_list:	52-55
+placement: experiment=strong_mpi solver=v1 rank=14 node=nid005542 threads=4 Cpus_allowed_list:	56-59
+placement: experiment=strong_mpi solver=v1 rank=17 node=nid005542 threads=4 Cpus_allowed_list:	68-71
+placement: experiment=strong_mpi solver=v1 rank=16 node=nid005542 threads=4 Cpus_allowed_list:	64-67
+placement: experiment=strong_mpi solver=v1 rank=10 node=nid005542 threads=4 Cpus_allowed_list:	40-43
+Julia 1.12.7; CPU neoverse-v2; solver=v1 backend=cpu
+placement: experiment=strong_mpi solver=v1 rank=0 node=nid005542 threads=4 Cpus_allowed_list:	0-3
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(2, 2)
+placement: experiment=strong_mpi solver=v1 rank=3 node=nid005542 threads=4 Cpus_allowed_list:	12-15
+placement: experiment=strong_mpi solver=v1 rank=19 node=nid005542 threads=4 Cpus_allowed_list:	76-79
+placement: experiment=strong_mpi solver=v1 rank=23 node=nid005542 threads=4 Cpus_allowed_list:	92-95
+placement: experiment=strong_mpi solver=v1 rank=9 node=nid005542 threads=4 Cpus_allowed_list:	36-39
+placement: experiment=strong_mpi solver=v1 rank=5 node=nid005542 threads=4 Cpus_allowed_list:	20-23
+strong_mpi v1 4096x4096 ranks=32 threads=4 sample=1 runtime=3.06145 s
+strong_mpi v1 4096x4096 ranks=32 threads=4 sample=2 runtime=3.04593 s
+strong_mpi v1 4096x4096 ranks=32 threads=4 sample=3 runtime=2.88976 s
+strong_mpi v1 4096x4096 ranks=32 threads=4 sample=4 runtime=2.96495 s
+strong_mpi v1 4096x4096 ranks=32 threads=4 sample=5 runtime=3.24852 s
+[62/114] strong_mpi v1 backend=cpu 4096x4096 ranks=64 threads=4 GPUs=0 hiding=true
+Global grid: 4098x4098x1 (nprocs: 64, dims: 8x8x1; device support: none)
+placement: experiment=strong_mpi solver=v1 rank=55 node=nid005542 threads=4 Cpus_allowed_list:	220-223
+placement: experiment=strong_mpi solver=v1 rank=57 node=nid005542 threads=4 Cpus_allowed_list:	228-231
+placement: experiment=strong_mpi solver=v1 rank=40 node=nid005542 threads=4 Cpus_allowed_list:	160-163
+placement: experiment=strong_mpi solver=v1 rank=41 node=nid005542 threads=4 Cpus_allowed_list:	164-167
+placement: experiment=strong_mpi solver=v1 rank=43 node=nid005542 threads=4 Cpus_allowed_list:	172-175
+placement: experiment=strong_mpi solver=v1 rank=44 node=nid005542 threads=4 Cpus_allowed_list:	176-179
+placement: experiment=strong_mpi solver=v1 rank=48 node=nid005542 threads=4 Cpus_allowed_list:	192-195
+placement: experiment=strong_mpi solver=v1 rank=24 node=nid005542 threads=4 Cpus_allowed_list:	96-99
+placement: experiment=strong_mpi solver=v1 rank=52 node=nid005542 threads=4 Cpus_allowed_list:	208-211
+placement: experiment=strong_mpi solver=v1 rank=13 node=nid005542 threads=4 Cpus_allowed_list:	52-55
+placement: experiment=strong_mpi solver=v1 rank=4 node=nid005542 threads=4 Cpus_allowed_list:	16-19
+placement: experiment=strong_mpi solver=v1 rank=7 node=nid005542 threads=4 Cpus_allowed_list:	28-31
+placement: experiment=strong_mpi solver=v1 rank=59 node=nid005542 threads=4 Cpus_allowed_list:	236-239
+placement: experiment=strong_mpi solver=v1 rank=60 node=nid005542 threads=4 Cpus_allowed_list:	240-243
+placement: experiment=strong_mpi solver=v1 rank=56 node=nid005542 threads=4 Cpus_allowed_list:	224-227
+placement: experiment=strong_mpi solver=v1 rank=28 node=nid005542 threads=4 Cpus_allowed_list:	112-115
+placement: experiment=strong_mpi solver=v1 rank=5 node=nid005542 threads=4 Cpus_allowed_list:	20-23
+placement: experiment=strong_mpi solver=v1 rank=15 node=nid005542 threads=4 Cpus_allowed_list:	60-63
+placement: experiment=strong_mpi solver=v1 rank=42 node=nid005542 threads=4 Cpus_allowed_list:	168-171
+placement: experiment=strong_mpi solver=v1 rank=10 node=nid005542 threads=4 Cpus_allowed_list:	40-43
+placement: experiment=strong_mpi solver=v1 rank=61 node=nid005542 threads=4 Cpus_allowed_list:	244-247
+placement: experiment=strong_mpi solver=v1 rank=45 node=nid005542 threads=4 Cpus_allowed_list:	180-183
+placement: experiment=strong_mpi solver=v1 rank=37 node=nid005542 threads=4 Cpus_allowed_list:	148-151
+placement: experiment=strong_mpi solver=v1 rank=54 node=nid005542 threads=4 Cpus_allowed_list:	216-219
+placement: experiment=strong_mpi solver=v1 rank=20 node=nid005542 threads=4 Cpus_allowed_list:	80-83
+placement: experiment=strong_mpi solver=v1 rank=58 node=nid005542 threads=4 Cpus_allowed_list:	232-235
+placement: experiment=strong_mpi solver=v1 rank=26 node=nid005542 threads=4 Cpus_allowed_list:	104-107
+placement: experiment=strong_mpi solver=v1 rank=29 node=nid005542 threads=4 Cpus_allowed_list:	116-119
+placement: experiment=strong_mpi solver=v1 rank=62 node=nid005542 threads=4 Cpus_allowed_list:	248-251
+placement: experiment=strong_mpi solver=v1 rank=53 node=nid005542 threads=4 Cpus_allowed_list:	212-215
+placement: experiment=strong_mpi solver=v1 rank=39 node=nid005542 threads=4 Cpus_allowed_list:	156-159
+placement: experiment=strong_mpi solver=v1 rank=6 node=nid005542 threads=4 Cpus_allowed_list:	24-27
+placement: experiment=strong_mpi solver=v1 rank=9 node=nid005542 threads=4 Cpus_allowed_list:	36-39
+placement: experiment=strong_mpi solver=v1 rank=25 node=nid005542 threads=4 Cpus_allowed_list:	100-103
+placement: experiment=strong_mpi solver=v1 rank=30 node=nid005542 threads=4 Cpus_allowed_list:	120-123
+placement: experiment=strong_mpi solver=v1 rank=49 node=nid005542 threads=4 Cpus_allowed_list:	196-199
+placement: experiment=strong_mpi solver=v1 rank=47 node=nid005542 threads=4 Cpus_allowed_list:	188-191
+placement: experiment=strong_mpi solver=v1 rank=36 node=nid005542 threads=4 Cpus_allowed_list:	144-147
+placement: experiment=strong_mpi solver=v1 rank=3 node=nid005542 threads=4 Cpus_allowed_list:	12-15
+placement: experiment=strong_mpi solver=v1 rank=63 node=nid005542 threads=4 Cpus_allowed_list:	252-255
+Julia 1.12.7; CPU neoverse-v2; solver=v1 backend=cpu
+placement: experiment=strong_mpi solver=v1 rank=0 node=nid005542 threads=4 Cpus_allowed_list:	0-3
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+placement: experiment=strong_mpi solver=v1 rank=34 node=nid005542 threads=4 Cpus_allowed_list:	136-139
+case=circular_dam_break mpi=true hiding=true boundary_width=(2, 2)
+placement: experiment=strong_mpi solver=v1 rank=35 node=nid005542 threads=4 Cpus_allowed_list:	140-143
+placement: experiment=strong_mpi solver=v1 rank=23 node=nid005542 threads=4 Cpus_allowed_list:	92-95
+placement: experiment=strong_mpi solver=v1 rank=50 node=nid005542 threads=4 Cpus_allowed_list:	200-203
+placement: experiment=strong_mpi solver=v1 rank=38 node=nid005542 threads=4 Cpus_allowed_list:	152-155
+placement: experiment=strong_mpi solver=v1 rank=33 node=nid005542 threads=4 Cpus_allowed_list:	132-135
+placement: experiment=strong_mpi solver=v1 rank=51 node=nid005542 threads=4 Cpus_allowed_list:	204-207
+placement: experiment=strong_mpi solver=v1 rank=16 node=nid005542 threads=4 Cpus_allowed_list:	64-67
+placement: experiment=strong_mpi solver=v1 rank=18 node=nid005542 threads=4 Cpus_allowed_list:	72-75
+placement: experiment=strong_mpi solver=v1 rank=46 node=nid005542 threads=4 Cpus_allowed_list:	184-187
+placement: experiment=strong_mpi solver=v1 rank=14 node=nid005542 threads=4 Cpus_allowed_list:	56-59
+placement: experiment=strong_mpi solver=v1 rank=17 node=nid005542 threads=4 Cpus_allowed_list:	68-71
+placement: experiment=strong_mpi solver=v1 rank=8 node=nid005542 threads=4 Cpus_allowed_list:	32-35
+placement: experiment=strong_mpi solver=v1 rank=19 node=nid005542 threads=4 Cpus_allowed_list:	76-79
+placement: experiment=strong_mpi solver=v1 rank=1 node=nid005542 threads=4 Cpus_allowed_list:	4-7
+placement: experiment=strong_mpi solver=v1 rank=22 node=nid005542 threads=4 Cpus_allowed_list:	88-91
+placement: experiment=strong_mpi solver=v1 rank=27 node=nid005542 threads=4 Cpus_allowed_list:	108-111
+placement: experiment=strong_mpi solver=v1 rank=32 node=nid005542 threads=4 Cpus_allowed_list:	128-131
+placement: experiment=strong_mpi solver=v1 rank=11 node=nid005542 threads=4 Cpus_allowed_list:	44-47
+placement: experiment=strong_mpi solver=v1 rank=12 node=nid005542 threads=4 Cpus_allowed_list:	48-51
+placement: experiment=strong_mpi solver=v1 rank=2 node=nid005542 threads=4 Cpus_allowed_list:	8-11
+placement: experiment=strong_mpi solver=v1 rank=31 node=nid005542 threads=4 Cpus_allowed_list:	124-127
+placement: experiment=strong_mpi solver=v1 rank=21 node=nid005542 threads=4 Cpus_allowed_list:	84-87
+strong_mpi v1 4096x4096 ranks=64 threads=4 sample=1 runtime=1.50664 s
+strong_mpi v1 4096x4096 ranks=64 threads=4 sample=2 runtime=1.52431 s
+strong_mpi v1 4096x4096 ranks=64 threads=4 sample=3 runtime=1.52594 s
+strong_mpi v1 4096x4096 ranks=64 threads=4 sample=4 runtime=1.53214 s
+strong_mpi v1 4096x4096 ranks=64 threads=4 sample=5 runtime=1.51169 s
+[63/114] strong_mpi cpu_v2 backend=cpu 4096x4096 ranks=1 threads=4 GPUs=0 hiding=true
+Julia 1.12.7; CPU neoverse-v2; solver=cpu_v2 backend=cpu
+placement: experiment=strong_mpi solver=cpu_v2 rank=0 node=nid005542 threads=4 Cpus_allowed_list:	0-3
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(2, 2)
+strong_mpi cpu_v2 4096x4096 ranks=1 threads=4 sample=1 runtime=23.4493 s
+strong_mpi cpu_v2 4096x4096 ranks=1 threads=4 sample=2 runtime=23.4942 s
+strong_mpi cpu_v2 4096x4096 ranks=1 threads=4 sample=3 runtime=24.0371 s
+strong_mpi cpu_v2 4096x4096 ranks=1 threads=4 sample=4 runtime=24.2071 s
+strong_mpi cpu_v2 4096x4096 ranks=1 threads=4 sample=5 runtime=24.0633 s
+[64/114] strong_mpi cpu_v2 backend=cpu 4096x4096 ranks=2 threads=4 GPUs=0 hiding=true
+placement: experiment=strong_mpi solver=cpu_v2 rank=1 node=nid005542 threads=4 Cpus_allowed_list:	4-7
+Julia 1.12.7; CPU neoverse-v2; solver=cpu_v2 backend=cpu
+placement: experiment=strong_mpi solver=cpu_v2 rank=0 node=nid005542 threads=4 Cpus_allowed_list:	0-3
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(2, 2)
+strong_mpi cpu_v2 4096x4096 ranks=2 threads=4 sample=1 runtime=14.9989 s
+strong_mpi cpu_v2 4096x4096 ranks=2 threads=4 sample=2 runtime=14.797 s
+strong_mpi cpu_v2 4096x4096 ranks=2 threads=4 sample=3 runtime=14.3172 s
+strong_mpi cpu_v2 4096x4096 ranks=2 threads=4 sample=4 runtime=14.4017 s
+strong_mpi cpu_v2 4096x4096 ranks=2 threads=4 sample=5 runtime=14.1257 s
+[65/114] strong_mpi cpu_v2 backend=cpu 4096x4096 ranks=4 threads=4 GPUs=0 hiding=true
+placement: experiment=strong_mpi solver=cpu_v2 rank=3 node=nid005542 threads=4 Cpus_allowed_list:	12-15
+placement: experiment=strong_mpi solver=cpu_v2 rank=2 node=nid005542 threads=4 Cpus_allowed_list:	8-11
+Julia 1.12.7; CPU neoverse-v2; solver=cpu_v2 backend=cpu
+placement: experiment=strong_mpi solver=cpu_v2 rank=0 node=nid005542 threads=4 Cpus_allowed_list:	0-3
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(2, 2)
+placement: experiment=strong_mpi solver=cpu_v2 rank=1 node=nid005542 threads=4 Cpus_allowed_list:	4-7
+strong_mpi cpu_v2 4096x4096 ranks=4 threads=4 sample=1 runtime=11.7937 s
+strong_mpi cpu_v2 4096x4096 ranks=4 threads=4 sample=2 runtime=11.5802 s
+strong_mpi cpu_v2 4096x4096 ranks=4 threads=4 sample=3 runtime=11.7089 s
+strong_mpi cpu_v2 4096x4096 ranks=4 threads=4 sample=4 runtime=11.7512 s
+strong_mpi cpu_v2 4096x4096 ranks=4 threads=4 sample=5 runtime=11.7852 s
+[66/114] strong_mpi cpu_v2 backend=cpu 4096x4096 ranks=8 threads=4 GPUs=0 hiding=true
+placement: experiment=strong_mpi solver=cpu_v2 rank=4 node=nid005542 threads=4 Cpus_allowed_list:	16-19
+placement: experiment=strong_mpi solver=cpu_v2 rank=3 node=nid005542 threads=4 Cpus_allowed_list:	12-15
+placement: experiment=strong_mpi solver=cpu_v2 rank=2 node=nid005542 threads=4 Cpus_allowed_list:	8-11
+placement: experiment=strong_mpi solver=cpu_v2 rank=5 node=nid005542 threads=4 Cpus_allowed_list:	20-23
+Julia 1.12.7; CPU neoverse-v2; solver=cpu_v2 backend=cpu
+placement: experiment=strong_mpi solver=cpu_v2 rank=0 node=nid005542 threads=4 Cpus_allowed_list:	0-3
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(2, 2)
+placement: experiment=strong_mpi solver=cpu_v2 rank=7 node=nid005542 threads=4 Cpus_allowed_list:	28-31
+placement: experiment=strong_mpi solver=cpu_v2 rank=6 node=nid005542 threads=4 Cpus_allowed_list:	24-27
+placement: experiment=strong_mpi solver=cpu_v2 rank=1 node=nid005542 threads=4 Cpus_allowed_list:	4-7
+strong_mpi cpu_v2 4096x4096 ranks=8 threads=4 sample=1 runtime=6.83001 s
+strong_mpi cpu_v2 4096x4096 ranks=8 threads=4 sample=2 runtime=6.71571 s
+strong_mpi cpu_v2 4096x4096 ranks=8 threads=4 sample=3 runtime=6.73575 s
+strong_mpi cpu_v2 4096x4096 ranks=8 threads=4 sample=4 runtime=6.65725 s
+strong_mpi cpu_v2 4096x4096 ranks=8 threads=4 sample=5 runtime=6.63545 s
+[67/114] strong_mpi cpu_v2 backend=cpu 4096x4096 ranks=16 threads=4 GPUs=0 hiding=true
+placement: experiment=strong_mpi solver=cpu_v2 rank=7 node=nid005542 threads=4 Cpus_allowed_list:	28-31
+placement: experiment=strong_mpi solver=cpu_v2 rank=15 node=nid005542 threads=4 Cpus_allowed_list:	60-63
+placement: experiment=strong_mpi solver=cpu_v2 rank=10 node=nid005542 threads=4 Cpus_allowed_list:	40-43
+placement: experiment=strong_mpi solver=cpu_v2 rank=14 node=nid005542 threads=4 Cpus_allowed_list:	56-59
+placement: experiment=strong_mpi solver=cpu_v2 rank=2 node=nid005542 threads=4 Cpus_allowed_list:	8-11
+placement: experiment=strong_mpi solver=cpu_v2 rank=1 node=nid005542 threads=4 Cpus_allowed_list:	4-7
+placement: experiment=strong_mpi solver=cpu_v2 rank=6 node=nid005542 threads=4 Cpus_allowed_list:	24-27
+placement: experiment=strong_mpi solver=cpu_v2 rank=3 node=nid005542 threads=4 Cpus_allowed_list:	12-15
+placement: experiment=strong_mpi solver=cpu_v2 rank=11 node=nid005542 threads=4 Cpus_allowed_list:	44-47
+placement: experiment=strong_mpi solver=cpu_v2 rank=5 node=nid005542 threads=4 Cpus_allowed_list:	20-23
+placement: experiment=strong_mpi solver=cpu_v2 rank=12 node=nid005542 threads=4 Cpus_allowed_list:	48-51
+placement: experiment=strong_mpi solver=cpu_v2 rank=13 node=nid005542 threads=4 Cpus_allowed_list:	52-55
+placement: experiment=strong_mpi solver=cpu_v2 rank=8 node=nid005542 threads=4 Cpus_allowed_list:	32-35
+placement: experiment=strong_mpi solver=cpu_v2 rank=4 node=nid005542 threads=4 Cpus_allowed_list:	16-19
+Julia 1.12.7; CPU neoverse-v2; solver=cpu_v2 backend=cpu
+placement: experiment=strong_mpi solver=cpu_v2 rank=9 node=nid005542 threads=4 Cpus_allowed_list:	36-39
+placement: experiment=strong_mpi solver=cpu_v2 rank=0 node=nid005542 threads=4 Cpus_allowed_list:	0-3
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(2, 2)
+strong_mpi cpu_v2 4096x4096 ranks=16 threads=4 sample=1 runtime=5.12798 s
+strong_mpi cpu_v2 4096x4096 ranks=16 threads=4 sample=2 runtime=5.00896 s
+strong_mpi cpu_v2 4096x4096 ranks=16 threads=4 sample=3 runtime=5.01658 s
+strong_mpi cpu_v2 4096x4096 ranks=16 threads=4 sample=4 runtime=5.10294 s
+strong_mpi cpu_v2 4096x4096 ranks=16 threads=4 sample=5 runtime=4.95261 s
+[68/114] strong_mpi cpu_v2 backend=cpu 4096x4096 ranks=32 threads=4 GPUs=0 hiding=true
+placement: experiment=strong_mpi solver=cpu_v2 rank=7 node=nid005542 threads=4 Cpus_allowed_list:	28-31
+placement: experiment=strong_mpi solver=cpu_v2 rank=6 node=nid005542 threads=4 Cpus_allowed_list:	24-27
+placement: experiment=strong_mpi solver=cpu_v2 rank=11 node=nid005542 threads=4 Cpus_allowed_list:	44-47
+placement: experiment=strong_mpi solver=cpu_v2 rank=13 node=nid005542 threads=4 Cpus_allowed_list:	52-55
+placement: experiment=strong_mpi solver=cpu_v2 rank=8 node=nid005542 threads=4 Cpus_allowed_list:	32-35
+placement: experiment=strong_mpi solver=cpu_v2 rank=21 node=nid005542 threads=4 Cpus_allowed_list:	84-87
+placement: experiment=strong_mpi solver=cpu_v2 rank=26 node=nid005542 threads=4 Cpus_allowed_list:	104-107
+placement: experiment=strong_mpi solver=cpu_v2 rank=30 node=nid005542 threads=4 Cpus_allowed_list:	120-123
+placement: experiment=strong_mpi solver=cpu_v2 rank=29 node=nid005542 threads=4 Cpus_allowed_list:	116-119
+placement: experiment=strong_mpi solver=cpu_v2 rank=19 node=nid005542 threads=4 Cpus_allowed_list:	76-79
+placement: experiment=strong_mpi solver=cpu_v2 rank=28 node=nid005542 threads=4 Cpus_allowed_list:	112-115
+placement: experiment=strong_mpi solver=cpu_v2 rank=25 node=nid005542 threads=4 Cpus_allowed_list:	100-103
+placement: experiment=strong_mpi solver=cpu_v2 rank=23 node=nid005542 threads=4 Cpus_allowed_list:	92-95
+placement: experiment=strong_mpi solver=cpu_v2 rank=20 node=nid005542 threads=4 Cpus_allowed_list:	80-83
+placement: experiment=strong_mpi solver=cpu_v2 rank=31 node=nid005542 threads=4 Cpus_allowed_list:	124-127
+placement: experiment=strong_mpi solver=cpu_v2 rank=27 node=nid005542 threads=4 Cpus_allowed_list:	108-111
+Julia 1.12.7; CPU neoverse-v2; solver=cpu_v2 backend=cpu
+placement: experiment=strong_mpi solver=cpu_v2 rank=18 node=nid005542 threads=4 Cpus_allowed_list:	72-75
+placement: experiment=strong_mpi solver=cpu_v2 rank=0 node=nid005542 threads=4 Cpus_allowed_list:	0-3
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(2, 2)
+placement: experiment=strong_mpi solver=cpu_v2 rank=14 node=nid005542 threads=4 Cpus_allowed_list:	56-59
+placement: experiment=strong_mpi solver=cpu_v2 rank=1 node=nid005542 threads=4 Cpus_allowed_list:	4-7
+placement: experiment=strong_mpi solver=cpu_v2 rank=22 node=nid005542 threads=4 Cpus_allowed_list:	88-91
+placement: experiment=strong_mpi solver=cpu_v2 rank=17 node=nid005542 threads=4 Cpus_allowed_list:	68-71
+placement: experiment=strong_mpi solver=cpu_v2 rank=24 node=nid005542 threads=4 Cpus_allowed_list:	96-99
+placement: experiment=strong_mpi solver=cpu_v2 rank=5 node=nid005542 threads=4 Cpus_allowed_list:	20-23
+placement: experiment=strong_mpi solver=cpu_v2 rank=12 node=nid005542 threads=4 Cpus_allowed_list:	48-51
+placement: experiment=strong_mpi solver=cpu_v2 rank=2 node=nid005542 threads=4 Cpus_allowed_list:	8-11
+placement: experiment=strong_mpi solver=cpu_v2 rank=4 node=nid005542 threads=4 Cpus_allowed_list:	16-19
+placement: experiment=strong_mpi solver=cpu_v2 rank=9 node=nid005542 threads=4 Cpus_allowed_list:	36-39
+placement: experiment=strong_mpi solver=cpu_v2 rank=3 node=nid005542 threads=4 Cpus_allowed_list:	12-15
+placement: experiment=strong_mpi solver=cpu_v2 rank=10 node=nid005542 threads=4 Cpus_allowed_list:	40-43
+placement: experiment=strong_mpi solver=cpu_v2 rank=15 node=nid005542 threads=4 Cpus_allowed_list:	60-63
+placement: experiment=strong_mpi solver=cpu_v2 rank=16 node=nid005542 threads=4 Cpus_allowed_list:	64-67
+strong_mpi cpu_v2 4096x4096 ranks=32 threads=4 sample=1 runtime=2.32898 s
+strong_mpi cpu_v2 4096x4096 ranks=32 threads=4 sample=2 runtime=2.33858 s
+strong_mpi cpu_v2 4096x4096 ranks=32 threads=4 sample=3 runtime=2.32821 s
+strong_mpi cpu_v2 4096x4096 ranks=32 threads=4 sample=4 runtime=2.30654 s
+strong_mpi cpu_v2 4096x4096 ranks=32 threads=4 sample=5 runtime=2.326 s
+[69/114] strong_mpi cpu_v2 backend=cpu 4096x4096 ranks=64 threads=4 GPUs=0 hiding=true
+placement: experiment=strong_mpi solver=cpu_v2 rank=4 node=nid005542 threads=4 Cpus_allowed_list:	16-19
+placement: experiment=strong_mpi solver=cpu_v2 rank=47 node=nid005542 threads=4 Cpus_allowed_list:	188-191
+placement: experiment=strong_mpi solver=cpu_v2 rank=43 node=nid005542 threads=4 Cpus_allowed_list:	172-175
+placement: experiment=strong_mpi solver=cpu_v2 rank=61 node=nid005542 threads=4 Cpus_allowed_list:	244-247
+placement: experiment=strong_mpi solver=cpu_v2 rank=55 node=nid005542 threads=4 Cpus_allowed_list:	220-223
+placement: experiment=strong_mpi solver=cpu_v2 rank=57 node=nid005542 threads=4 Cpus_allowed_list:	228-231
+placement: experiment=strong_mpi solver=cpu_v2 rank=56 node=nid005542 threads=4 Cpus_allowed_list:	224-227
+placement: experiment=strong_mpi solver=cpu_v2 rank=42 node=nid005542 threads=4 Cpus_allowed_list:	168-171
+placement: experiment=strong_mpi solver=cpu_v2 rank=48 node=nid005542 threads=4 Cpus_allowed_list:	192-195
+placement: experiment=strong_mpi solver=cpu_v2 rank=41 node=nid005542 threads=4 Cpus_allowed_list:	164-167
+placement: experiment=strong_mpi solver=cpu_v2 rank=49 node=nid005542 threads=4 Cpus_allowed_list:	196-199
+placement: experiment=strong_mpi solver=cpu_v2 rank=38 node=nid005542 threads=4 Cpus_allowed_list:	152-155
+placement: experiment=strong_mpi solver=cpu_v2 rank=45 node=nid005542 threads=4 Cpus_allowed_list:	180-183
+placement: experiment=strong_mpi solver=cpu_v2 rank=36 node=nid005542 threads=4 Cpus_allowed_list:	144-147
+placement: experiment=strong_mpi solver=cpu_v2 rank=9 node=nid005542 threads=4 Cpus_allowed_list:	36-39
+placement: experiment=strong_mpi solver=cpu_v2 rank=54 node=nid005542 threads=4 Cpus_allowed_list:	216-219
+placement: experiment=strong_mpi solver=cpu_v2 rank=34 node=nid005542 threads=4 Cpus_allowed_list:	136-139
+placement: experiment=strong_mpi solver=cpu_v2 rank=26 node=nid005542 threads=4 Cpus_allowed_list:	104-107
+placement: experiment=strong_mpi solver=cpu_v2 rank=59 node=nid005542 threads=4 Cpus_allowed_list:	236-239
+placement: experiment=strong_mpi solver=cpu_v2 rank=50 node=nid005542 threads=4 Cpus_allowed_list:	200-203
+placement: experiment=strong_mpi solver=cpu_v2 rank=53 node=nid005542 threads=4 Cpus_allowed_list:	212-215
+placement: experiment=strong_mpi solver=cpu_v2 rank=35 node=nid005542 threads=4 Cpus_allowed_list:	140-143
+placement: experiment=strong_mpi solver=cpu_v2 rank=40 node=nid005542 threads=4 Cpus_allowed_list:	160-163
+placement: experiment=strong_mpi solver=cpu_v2 rank=32 node=nid005542 threads=4 Cpus_allowed_list:	128-131
+placement: experiment=strong_mpi solver=cpu_v2 rank=19 node=nid005542 threads=4 Cpus_allowed_list:	76-79
+placement: experiment=strong_mpi solver=cpu_v2 rank=51 node=nid005542 threads=4 Cpus_allowed_list:	204-207
+placement: experiment=strong_mpi solver=cpu_v2 rank=27 node=nid005542 threads=4 Cpus_allowed_list:	108-111
+placement: experiment=strong_mpi solver=cpu_v2 rank=39 node=nid005542 threads=4 Cpus_allowed_list:	156-159
+placement: experiment=strong_mpi solver=cpu_v2 rank=37 node=nid005542 threads=4 Cpus_allowed_list:	148-151
+placement: experiment=strong_mpi solver=cpu_v2 rank=60 node=nid005542 threads=4 Cpus_allowed_list:	240-243
+placement: experiment=strong_mpi solver=cpu_v2 rank=62 node=nid005542 threads=4 Cpus_allowed_list:	248-251
+placement: experiment=strong_mpi solver=cpu_v2 rank=58 node=nid005542 threads=4 Cpus_allowed_list:	232-235
+placement: experiment=strong_mpi solver=cpu_v2 rank=63 node=nid005542 threads=4 Cpus_allowed_list:	252-255
+placement: experiment=strong_mpi solver=cpu_v2 rank=13 node=nid005542 threads=4 Cpus_allowed_list:	52-55
+placement: experiment=strong_mpi solver=cpu_v2 rank=5 node=nid005542 threads=4 Cpus_allowed_list:	20-23
+placement: experiment=strong_mpi solver=cpu_v2 rank=14 node=nid005542 threads=4 Cpus_allowed_list:	56-59
+placement: experiment=strong_mpi solver=cpu_v2 rank=16 node=nid005542 threads=4 Cpus_allowed_list:	64-67
+placement: experiment=strong_mpi solver=cpu_v2 rank=3 node=nid005542 threads=4 Cpus_allowed_list:	12-15
+placement: experiment=strong_mpi solver=cpu_v2 rank=28 node=nid005542 threads=4 Cpus_allowed_list:	112-115
+placement: experiment=strong_mpi solver=cpu_v2 rank=29 node=nid005542 threads=4 Cpus_allowed_list:	116-119
+placement: experiment=strong_mpi solver=cpu_v2 rank=22 node=nid005542 threads=4 Cpus_allowed_list:	88-91
+placement: experiment=strong_mpi solver=cpu_v2 rank=30 node=nid005542 threads=4 Cpus_allowed_list:	120-123
+placement: experiment=strong_mpi solver=cpu_v2 rank=52 node=nid005542 threads=4 Cpus_allowed_list:	208-211
+placement: experiment=strong_mpi solver=cpu_v2 rank=8 node=nid005542 threads=4 Cpus_allowed_list:	32-35
+placement: experiment=strong_mpi solver=cpu_v2 rank=20 node=nid005542 threads=4 Cpus_allowed_list:	80-83
+placement: experiment=strong_mpi solver=cpu_v2 rank=25 node=nid005542 threads=4 Cpus_allowed_list:	100-103
+placement: experiment=strong_mpi solver=cpu_v2 rank=17 node=nid005542 threads=4 Cpus_allowed_list:	68-71
+placement: experiment=strong_mpi solver=cpu_v2 rank=15 node=nid005542 threads=4 Cpus_allowed_list:	60-63
+placement: experiment=strong_mpi solver=cpu_v2 rank=24 node=nid005542 threads=4 Cpus_allowed_list:	96-99
+placement: experiment=strong_mpi solver=cpu_v2 rank=33 node=nid005542 threads=4 Cpus_allowed_list:	132-135
+placement: experiment=strong_mpi solver=cpu_v2 rank=46 node=nid005542 threads=4 Cpus_allowed_list:	184-187
+placement: experiment=strong_mpi solver=cpu_v2 rank=31 node=nid005542 threads=4 Cpus_allowed_list:	124-127
+placement: experiment=strong_mpi solver=cpu_v2 rank=6 node=nid005542 threads=4 Cpus_allowed_list:	24-27
+placement: experiment=strong_mpi solver=cpu_v2 rank=11 node=nid005542 threads=4 Cpus_allowed_list:	44-47
+placement: experiment=strong_mpi solver=cpu_v2 rank=10 node=nid005542 threads=4 Cpus_allowed_list:	40-43
+Julia 1.12.7; CPU neoverse-v2; solver=cpu_v2 backend=cpu
+placement: experiment=strong_mpi solver=cpu_v2 rank=0 node=nid005542 threads=4 Cpus_allowed_list:	0-3
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+placement: experiment=strong_mpi solver=cpu_v2 rank=12 node=nid005542 threads=4 Cpus_allowed_list:	48-51
+case=circular_dam_break mpi=true hiding=true boundary_width=(2, 2)
+placement: experiment=strong_mpi solver=cpu_v2 rank=1 node=nid005542 threads=4 Cpus_allowed_list:	4-7
+placement: experiment=strong_mpi solver=cpu_v2 rank=18 node=nid005542 threads=4 Cpus_allowed_list:	72-75
+placement: experiment=strong_mpi solver=cpu_v2 rank=2 node=nid005542 threads=4 Cpus_allowed_list:	8-11
+placement: experiment=strong_mpi solver=cpu_v2 rank=7 node=nid005542 threads=4 Cpus_allowed_list:	28-31
+placement: experiment=strong_mpi solver=cpu_v2 rank=44 node=nid005542 threads=4 Cpus_allowed_list:	176-179
+placement: experiment=strong_mpi solver=cpu_v2 rank=21 node=nid005542 threads=4 Cpus_allowed_list:	84-87
+placement: experiment=strong_mpi solver=cpu_v2 rank=23 node=nid005542 threads=4 Cpus_allowed_list:	92-95
+strong_mpi cpu_v2 4096x4096 ranks=64 threads=4 sample=1 runtime=1.14942 s
+strong_mpi cpu_v2 4096x4096 ranks=64 threads=4 sample=2 runtime=1.13787 s
+strong_mpi cpu_v2 4096x4096 ranks=64 threads=4 sample=3 runtime=1.11821 s
+strong_mpi cpu_v2 4096x4096 ranks=64 threads=4 sample=4 runtime=1.1554 s
+strong_mpi cpu_v2 4096x4096 ranks=64 threads=4 sample=5 runtime=1.13463 s
+[70/114] weak_threads base backend=cpu 512x512 ranks=1 threads=1 GPUs=0 hiding=true
+Global grid: 512x514x1 (nprocs: 1, dims: 1x1x1; device support: none)
+Julia 1.12.7; CPU neoverse-v2; solver=base backend=cpu
+placement: experiment=weak_threads solver=base rank=0 node=nid005542 threads=1 Cpus_allowed_list:	0
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(8, 2)
+weak_threads base 512x512 ranks=1 threads=1 sample=1 runtime=1.85524 s
+weak_threads base 512x512 ranks=1 threads=1 sample=2 runtime=1.8563 s
+weak_threads base 512x512 ranks=1 threads=1 sample=3 runtime=1.85698 s
+weak_threads base 512x512 ranks=1 threads=1 sample=4 runtime=1.86445 s
+weak_threads base 512x512 ranks=1 threads=1 sample=5 runtime=1.92447 s
+[71/114] weak_threads base backend=cpu 512x1024 ranks=1 threads=2 GPUs=0 hiding=true
+Global grid: 512x1026x1 (nprocs: 1, dims: 1x1x1; device support: none)
+Julia 1.12.7; CPU neoverse-v2; solver=base backend=cpu
+placement: experiment=weak_threads solver=base rank=0 node=nid005542 threads=2 Cpus_allowed_list:	0-1
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(8, 2)
+weak_threads base 512x1024 ranks=1 threads=2 sample=1 runtime=3.32207 s
+weak_threads base 512x1024 ranks=1 threads=2 sample=2 runtime=3.28079 s
+weak_threads base 512x1024 ranks=1 threads=2 sample=3 runtime=3.14461 s
+weak_threads base 512x1024 ranks=1 threads=2 sample=4 runtime=3.24395 s
+weak_threads base 512x1024 ranks=1 threads=2 sample=5 runtime=3.13825 s
+[72/114] weak_threads base backend=cpu 1024x1024 ranks=1 threads=4 GPUs=0 hiding=true
+Global grid: 1024x1026x1 (nprocs: 1, dims: 1x1x1; device support: none)
+Julia 1.12.7; CPU neoverse-v2; solver=base backend=cpu
+placement: experiment=weak_threads solver=base rank=0 node=nid005542 threads=4 Cpus_allowed_list:	0-3
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(8, 2)
+weak_threads base 1024x1024 ranks=1 threads=4 sample=1 runtime=3.32621 s
+weak_threads base 1024x1024 ranks=1 threads=4 sample=2 runtime=3.45688 s
+weak_threads base 1024x1024 ranks=1 threads=4 sample=3 runtime=3.48225 s
+weak_threads base 1024x1024 ranks=1 threads=4 sample=4 runtime=3.33909 s
+weak_threads base 1024x1024 ranks=1 threads=4 sample=5 runtime=3.43861 s
+[73/114] weak_threads base backend=cpu 1024x2048 ranks=1 threads=8 GPUs=0 hiding=true
+Global grid: 1024x2050x1 (nprocs: 1, dims: 1x1x1; device support: none)
+Julia 1.12.7; CPU neoverse-v2; solver=base backend=cpu
+placement: experiment=weak_threads solver=base rank=0 node=nid005542 threads=8 Cpus_allowed_list:	0-7
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(8, 2)
+weak_threads base 1024x2048 ranks=1 threads=8 sample=1 runtime=3.76108 s
+weak_threads base 1024x2048 ranks=1 threads=8 sample=2 runtime=3.75659 s
+weak_threads base 1024x2048 ranks=1 threads=8 sample=3 runtime=3.73382 s
+weak_threads base 1024x2048 ranks=1 threads=8 sample=4 runtime=3.69991 s
+weak_threads base 1024x2048 ranks=1 threads=8 sample=5 runtime=3.77521 s
+[74/114] weak_threads base backend=cpu 2048x2048 ranks=1 threads=16 GPUs=0 hiding=true
+Global grid: 2048x2050x1 (nprocs: 1, dims: 1x1x1; device support: none)
+Julia 1.12.7; CPU neoverse-v2; solver=base backend=cpu
+placement: experiment=weak_threads solver=base rank=0 node=nid005542 threads=16 Cpus_allowed_list:	0-15
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(8, 2)
+weak_threads base 2048x2048 ranks=1 threads=16 sample=1 runtime=3.7292 s
+weak_threads base 2048x2048 ranks=1 threads=16 sample=2 runtime=3.75462 s
+weak_threads base 2048x2048 ranks=1 threads=16 sample=3 runtime=3.73717 s
+weak_threads base 2048x2048 ranks=1 threads=16 sample=4 runtime=3.74749 s
+weak_threads base 2048x2048 ranks=1 threads=16 sample=5 runtime=3.70689 s
+[75/114] weak_threads base backend=cpu 2048x4096 ranks=1 threads=32 GPUs=0 hiding=true
+Global grid: 2048x4098x1 (nprocs: 1, dims: 1x1x1; device support: none)
+Julia 1.12.7; CPU neoverse-v2; solver=base backend=cpu
+placement: experiment=weak_threads solver=base rank=0 node=nid005542 threads=32 Cpus_allowed_list:	0-31
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(8, 2)
+weak_threads base 2048x4096 ranks=1 threads=32 sample=1 runtime=4.83793 s
+weak_threads base 2048x4096 ranks=1 threads=32 sample=2 runtime=4.84505 s
+weak_threads base 2048x4096 ranks=1 threads=32 sample=3 runtime=4.82656 s
+weak_threads base 2048x4096 ranks=1 threads=32 sample=4 runtime=4.84324 s
+weak_threads base 2048x4096 ranks=1 threads=32 sample=5 runtime=4.84112 s
+[76/114] weak_threads base backend=cpu 4096x4096 ranks=1 threads=64 GPUs=0 hiding=true
+Global grid: 4096x4098x1 (nprocs: 1, dims: 1x1x1; device support: none)
+Julia 1.12.7; CPU neoverse-v2; solver=base backend=cpu
+placement: experiment=weak_threads solver=base rank=0 node=nid005542 threads=64 Cpus_allowed_list:	0-63
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(8, 2)
+weak_threads base 4096x4096 ranks=1 threads=64 sample=1 runtime=8.94733 s
+weak_threads base 4096x4096 ranks=1 threads=64 sample=2 runtime=8.88104 s
+weak_threads base 4096x4096 ranks=1 threads=64 sample=3 runtime=8.86593 s
+weak_threads base 4096x4096 ranks=1 threads=64 sample=4 runtime=8.90295 s
+weak_threads base 4096x4096 ranks=1 threads=64 sample=5 runtime=8.90907 s
+[77/114] weak_threads base backend=cpu 4096x4608 ranks=1 threads=72 GPUs=0 hiding=true
+Global grid: 4096x4610x1 (nprocs: 1, dims: 1x1x1; device support: none)
+Julia 1.12.7; CPU neoverse-v2; solver=base backend=cpu
+placement: experiment=weak_threads solver=base rank=0 node=nid005542 threads=72 Cpus_allowed_list:	0-71
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(8, 2)
+weak_threads base 4096x4608 ranks=1 threads=72 sample=1 runtime=9.42269 s
+weak_threads base 4096x4608 ranks=1 threads=72 sample=2 runtime=9.43834 s
+weak_threads base 4096x4608 ranks=1 threads=72 sample=3 runtime=9.44038 s
+weak_threads base 4096x4608 ranks=1 threads=72 sample=4 runtime=9.44815 s
+weak_threads base 4096x4608 ranks=1 threads=72 sample=5 runtime=9.40483 s
+[78/114] weak_threads v1 backend=cpu 512x512 ranks=1 threads=1 GPUs=0 hiding=true
+Global grid: 514x514x1 (nprocs: 1, dims: 1x1x1; device support: none)
+Julia 1.12.7; CPU neoverse-v2; solver=v1 backend=cpu
+placement: experiment=weak_threads solver=v1 rank=0 node=nid005542 threads=1 Cpus_allowed_list:	0
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(2, 2)
+weak_threads v1 512x512 ranks=1 threads=1 sample=1 runtime=2.07416 s
+weak_threads v1 512x512 ranks=1 threads=1 sample=2 runtime=2.07937 s
+weak_threads v1 512x512 ranks=1 threads=1 sample=3 runtime=2.10879 s
+weak_threads v1 512x512 ranks=1 threads=1 sample=4 runtime=2.07434 s
+weak_threads v1 512x512 ranks=1 threads=1 sample=5 runtime=2.0916 s
+[79/114] weak_threads v1 backend=cpu 512x1024 ranks=1 threads=2 GPUs=0 hiding=true
+Global grid: 514x1026x1 (nprocs: 1, dims: 1x1x1; device support: none)
+Julia 1.12.7; CPU neoverse-v2; solver=v1 backend=cpu
+placement: experiment=weak_threads solver=v1 rank=0 node=nid005542 threads=2 Cpus_allowed_list:	0-1
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(2, 2)
+weak_threads v1 512x1024 ranks=1 threads=2 sample=1 runtime=3.45259 s
+weak_threads v1 512x1024 ranks=1 threads=2 sample=2 runtime=3.40399 s
+weak_threads v1 512x1024 ranks=1 threads=2 sample=3 runtime=3.41777 s
+weak_threads v1 512x1024 ranks=1 threads=2 sample=4 runtime=3.35371 s
+weak_threads v1 512x1024 ranks=1 threads=2 sample=5 runtime=3.55447 s
+[80/114] weak_threads v1 backend=cpu 1024x1024 ranks=1 threads=4 GPUs=0 hiding=true
+Global grid: 1026x1026x1 (nprocs: 1, dims: 1x1x1; device support: none)
+Julia 1.12.7; CPU neoverse-v2; solver=v1 backend=cpu
+placement: experiment=weak_threads solver=v1 rank=0 node=nid005542 threads=4 Cpus_allowed_list:	0-3
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(2, 2)
+weak_threads v1 1024x1024 ranks=1 threads=4 sample=1 runtime=3.68606 s
+weak_threads v1 1024x1024 ranks=1 threads=4 sample=2 runtime=3.67027 s
+weak_threads v1 1024x1024 ranks=1 threads=4 sample=3 runtime=3.70599 s
+weak_threads v1 1024x1024 ranks=1 threads=4 sample=4 runtime=3.68082 s
+weak_threads v1 1024x1024 ranks=1 threads=4 sample=5 runtime=3.65736 s
+[81/114] weak_threads v1 backend=cpu 1024x2048 ranks=1 threads=8 GPUs=0 hiding=true
+Global grid: 1026x2050x1 (nprocs: 1, dims: 1x1x1; device support: none)
+Julia 1.12.7; CPU neoverse-v2; solver=v1 backend=cpu
+placement: experiment=weak_threads solver=v1 rank=0 node=nid005542 threads=8 Cpus_allowed_list:	0-7
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(2, 2)
+weak_threads v1 1024x2048 ranks=1 threads=8 sample=1 runtime=4.0382 s
+weak_threads v1 1024x2048 ranks=1 threads=8 sample=2 runtime=4.06754 s
+weak_threads v1 1024x2048 ranks=1 threads=8 sample=3 runtime=4.10016 s
+weak_threads v1 1024x2048 ranks=1 threads=8 sample=4 runtime=3.9588 s
+weak_threads v1 1024x2048 ranks=1 threads=8 sample=5 runtime=4.06363 s
+[82/114] weak_threads v1 backend=cpu 2048x2048 ranks=1 threads=16 GPUs=0 hiding=true
+Global grid: 2050x2050x1 (nprocs: 1, dims: 1x1x1; device support: none)
+Julia 1.12.7; CPU neoverse-v2; solver=v1 backend=cpu
+placement: experiment=weak_threads solver=v1 rank=0 node=nid005542 threads=16 Cpus_allowed_list:	0-15
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(2, 2)
+weak_threads v1 2048x2048 ranks=1 threads=16 sample=1 runtime=5.12463 s
+weak_threads v1 2048x2048 ranks=1 threads=16 sample=2 runtime=5.12499 s
+weak_threads v1 2048x2048 ranks=1 threads=16 sample=3 runtime=5.17636 s
+weak_threads v1 2048x2048 ranks=1 threads=16 sample=4 runtime=5.14862 s
+weak_threads v1 2048x2048 ranks=1 threads=16 sample=5 runtime=5.1874 s
+[83/114] weak_threads v1 backend=cpu 2048x4096 ranks=1 threads=32 GPUs=0 hiding=true
+Global grid: 2050x4098x1 (nprocs: 1, dims: 1x1x1; device support: none)
+Julia 1.12.7; CPU neoverse-v2; solver=v1 backend=cpu
+placement: experiment=weak_threads solver=v1 rank=0 node=nid005542 threads=32 Cpus_allowed_list:	0-31
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(2, 2)
+weak_threads v1 2048x4096 ranks=1 threads=32 sample=1 runtime=7.48836 s
+weak_threads v1 2048x4096 ranks=1 threads=32 sample=2 runtime=7.53178 s
+weak_threads v1 2048x4096 ranks=1 threads=32 sample=3 runtime=7.5177 s
+weak_threads v1 2048x4096 ranks=1 threads=32 sample=4 runtime=7.52345 s
+weak_threads v1 2048x4096 ranks=1 threads=32 sample=5 runtime=7.57801 s
+[84/114] weak_threads v1 backend=cpu 4096x4096 ranks=1 threads=64 GPUs=0 hiding=true
+Global grid: 4098x4098x1 (nprocs: 1, dims: 1x1x1; device support: none)
+Julia 1.12.7; CPU neoverse-v2; solver=v1 backend=cpu
+placement: experiment=weak_threads solver=v1 rank=0 node=nid005542 threads=64 Cpus_allowed_list:	0-63
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(2, 2)
+weak_threads v1 4096x4096 ranks=1 threads=64 sample=1 runtime=13.2732 s
+weak_threads v1 4096x4096 ranks=1 threads=64 sample=2 runtime=13.2824 s
+weak_threads v1 4096x4096 ranks=1 threads=64 sample=3 runtime=13.2321 s
+weak_threads v1 4096x4096 ranks=1 threads=64 sample=4 runtime=13.3491 s
+weak_threads v1 4096x4096 ranks=1 threads=64 sample=5 runtime=13.288 s
+[85/114] weak_threads v1 backend=cpu 4096x4608 ranks=1 threads=72 GPUs=0 hiding=true
+Global grid: 4098x4610x1 (nprocs: 1, dims: 1x1x1; device support: none)
+Julia 1.12.7; CPU neoverse-v2; solver=v1 backend=cpu
+placement: experiment=weak_threads solver=v1 rank=0 node=nid005542 threads=72 Cpus_allowed_list:	0-71
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(2, 2)
+weak_threads v1 4096x4608 ranks=1 threads=72 sample=1 runtime=14.8878 s
+weak_threads v1 4096x4608 ranks=1 threads=72 sample=2 runtime=14.8379 s
+weak_threads v1 4096x4608 ranks=1 threads=72 sample=3 runtime=14.8898 s
+weak_threads v1 4096x4608 ranks=1 threads=72 sample=4 runtime=14.8573 s
+weak_threads v1 4096x4608 ranks=1 threads=72 sample=5 runtime=14.8422 s
+[86/114] weak_threads cpu_v2 backend=cpu 512x512 ranks=1 threads=1 GPUs=0 hiding=true
+Julia 1.12.7; CPU neoverse-v2; solver=cpu_v2 backend=cpu
+placement: experiment=weak_threads solver=cpu_v2 rank=0 node=nid005542 threads=1 Cpus_allowed_list:	0
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(2, 2)
+weak_threads cpu_v2 512x512 ranks=1 threads=1 sample=1 runtime=0.84992 s
+weak_threads cpu_v2 512x512 ranks=1 threads=1 sample=2 runtime=0.850071 s
+weak_threads cpu_v2 512x512 ranks=1 threads=1 sample=3 runtime=0.848089 s
+weak_threads cpu_v2 512x512 ranks=1 threads=1 sample=4 runtime=0.847506 s
+weak_threads cpu_v2 512x512 ranks=1 threads=1 sample=5 runtime=0.858162 s
+[87/114] weak_threads cpu_v2 backend=cpu 512x1024 ranks=1 threads=2 GPUs=0 hiding=true
+Julia 1.12.7; CPU neoverse-v2; solver=cpu_v2 backend=cpu
+placement: experiment=weak_threads solver=cpu_v2 rank=0 node=nid005542 threads=2 Cpus_allowed_list:	0-1
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(2, 2)
+weak_threads cpu_v2 512x1024 ranks=1 threads=2 sample=1 runtime=1.64616 s
+weak_threads cpu_v2 512x1024 ranks=1 threads=2 sample=2 runtime=1.58337 s
+weak_threads cpu_v2 512x1024 ranks=1 threads=2 sample=3 runtime=1.5806 s
+weak_threads cpu_v2 512x1024 ranks=1 threads=2 sample=4 runtime=1.63098 s
+weak_threads cpu_v2 512x1024 ranks=1 threads=2 sample=5 runtime=1.59822 s
+[88/114] weak_threads cpu_v2 backend=cpu 1024x1024 ranks=1 threads=4 GPUs=0 hiding=true
+Julia 1.12.7; CPU neoverse-v2; solver=cpu_v2 backend=cpu
+placement: experiment=weak_threads solver=cpu_v2 rank=0 node=nid005542 threads=4 Cpus_allowed_list:	0-3
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(2, 2)
+weak_threads cpu_v2 1024x1024 ranks=1 threads=4 sample=1 runtime=1.78891 s
+weak_threads cpu_v2 1024x1024 ranks=1 threads=4 sample=2 runtime=1.77504 s
+weak_threads cpu_v2 1024x1024 ranks=1 threads=4 sample=3 runtime=1.71953 s
+weak_threads cpu_v2 1024x1024 ranks=1 threads=4 sample=4 runtime=1.80357 s
+weak_threads cpu_v2 1024x1024 ranks=1 threads=4 sample=5 runtime=1.79034 s
+[89/114] weak_threads cpu_v2 backend=cpu 1024x2048 ranks=1 threads=8 GPUs=0 hiding=true
+Julia 1.12.7; CPU neoverse-v2; solver=cpu_v2 backend=cpu
+placement: experiment=weak_threads solver=cpu_v2 rank=0 node=nid005542 threads=8 Cpus_allowed_list:	0-7
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(2, 2)
+weak_threads cpu_v2 1024x2048 ranks=1 threads=8 sample=1 runtime=2.04092 s
+weak_threads cpu_v2 1024x2048 ranks=1 threads=8 sample=2 runtime=2.13045 s
+weak_threads cpu_v2 1024x2048 ranks=1 threads=8 sample=3 runtime=2.1247 s
+weak_threads cpu_v2 1024x2048 ranks=1 threads=8 sample=4 runtime=2.05873 s
+weak_threads cpu_v2 1024x2048 ranks=1 threads=8 sample=5 runtime=2.05764 s
+[90/114] weak_threads cpu_v2 backend=cpu 2048x2048 ranks=1 threads=16 GPUs=0 hiding=true
+Julia 1.12.7; CPU neoverse-v2; solver=cpu_v2 backend=cpu
+placement: experiment=weak_threads solver=cpu_v2 rank=0 node=nid005542 threads=16 Cpus_allowed_list:	0-15
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(2, 2)
+weak_threads cpu_v2 2048x2048 ranks=1 threads=16 sample=1 runtime=3.02611 s
+weak_threads cpu_v2 2048x2048 ranks=1 threads=16 sample=2 runtime=3.07977 s
+weak_threads cpu_v2 2048x2048 ranks=1 threads=16 sample=3 runtime=3.03832 s
+weak_threads cpu_v2 2048x2048 ranks=1 threads=16 sample=4 runtime=3.00347 s
+weak_threads cpu_v2 2048x2048 ranks=1 threads=16 sample=5 runtime=2.98798 s
+[91/114] weak_threads cpu_v2 backend=cpu 2048x4096 ranks=1 threads=32 GPUs=0 hiding=true
+Julia 1.12.7; CPU neoverse-v2; solver=cpu_v2 backend=cpu
+placement: experiment=weak_threads solver=cpu_v2 rank=0 node=nid005542 threads=32 Cpus_allowed_list:	0-31
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(2, 2)
+weak_threads cpu_v2 2048x4096 ranks=1 threads=32 sample=1 runtime=2.73703 s
+weak_threads cpu_v2 2048x4096 ranks=1 threads=32 sample=2 runtime=2.74936 s
+weak_threads cpu_v2 2048x4096 ranks=1 threads=32 sample=3 runtime=2.81777 s
+weak_threads cpu_v2 2048x4096 ranks=1 threads=32 sample=4 runtime=2.76901 s
+weak_threads cpu_v2 2048x4096 ranks=1 threads=32 sample=5 runtime=2.78063 s
+[92/114] weak_threads cpu_v2 backend=cpu 4096x4096 ranks=1 threads=64 GPUs=0 hiding=true
+Julia 1.12.7; CPU neoverse-v2; solver=cpu_v2 backend=cpu
+placement: experiment=weak_threads solver=cpu_v2 rank=0 node=nid005542 threads=64 Cpus_allowed_list:	0-63
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(2, 2)
+weak_threads cpu_v2 4096x4096 ranks=1 threads=64 sample=1 runtime=3.90725 s
+weak_threads cpu_v2 4096x4096 ranks=1 threads=64 sample=2 runtime=3.90198 s
+weak_threads cpu_v2 4096x4096 ranks=1 threads=64 sample=3 runtime=3.88602 s
+weak_threads cpu_v2 4096x4096 ranks=1 threads=64 sample=4 runtime=3.89161 s
+weak_threads cpu_v2 4096x4096 ranks=1 threads=64 sample=5 runtime=3.9 s
+[93/114] weak_threads cpu_v2 backend=cpu 4096x4608 ranks=1 threads=72 GPUs=0 hiding=true
+Julia 1.12.7; CPU neoverse-v2; solver=cpu_v2 backend=cpu
+placement: experiment=weak_threads solver=cpu_v2 rank=0 node=nid005542 threads=72 Cpus_allowed_list:	0-71
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(2, 2)
+weak_threads cpu_v2 4096x4608 ranks=1 threads=72 sample=1 runtime=4.44463 s
+weak_threads cpu_v2 4096x4608 ranks=1 threads=72 sample=2 runtime=4.44195 s
+weak_threads cpu_v2 4096x4608 ranks=1 threads=72 sample=3 runtime=4.45813 s
+weak_threads cpu_v2 4096x4608 ranks=1 threads=72 sample=4 runtime=4.45344 s
+weak_threads cpu_v2 4096x4608 ranks=1 threads=72 sample=5 runtime=4.46845 s
+[94/114] weak_mpi base backend=cpu 512x512 ranks=1 threads=4 GPUs=0 hiding=true
+Global grid: 512x514x1 (nprocs: 1, dims: 1x1x1; device support: none)
+Julia 1.12.7; CPU neoverse-v2; solver=base backend=cpu
+placement: experiment=weak_mpi solver=base rank=0 node=nid005542 threads=4 Cpus_allowed_list:	0-3
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(8, 2)
+weak_mpi base 512x512 ranks=1 threads=4 sample=1 runtime=0.820103 s
+weak_mpi base 512x512 ranks=1 threads=4 sample=2 runtime=0.850347 s
+weak_mpi base 512x512 ranks=1 threads=4 sample=3 runtime=0.813192 s
+weak_mpi base 512x512 ranks=1 threads=4 sample=4 runtime=0.819107 s
+weak_mpi base 512x512 ranks=1 threads=4 sample=5 runtime=0.806785 s
+[95/114] weak_mpi base backend=cpu 512x1024 ranks=2 threads=4 GPUs=0 hiding=true
+Global grid: 512x1026x1 (nprocs: 2, dims: 1x2x1; device support: none)
+placement: experiment=weak_mpi solver=base rank=1 node=nid005542 threads=4 Cpus_allowed_list:	4-7
+Julia 1.12.7; CPU neoverse-v2; solver=base backend=cpu
+placement: experiment=weak_mpi solver=base rank=0 node=nid005542 threads=4 Cpus_allowed_list:	0-3
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(8, 2)
+weak_mpi base 512x1024 ranks=2 threads=4 sample=1 runtime=0.838598 s
+weak_mpi base 512x1024 ranks=2 threads=4 sample=2 runtime=0.850959 s
+weak_mpi base 512x1024 ranks=2 threads=4 sample=3 runtime=0.845986 s
+weak_mpi base 512x1024 ranks=2 threads=4 sample=4 runtime=0.871409 s
+weak_mpi base 512x1024 ranks=2 threads=4 sample=5 runtime=0.846999 s
+[96/114] weak_mpi base backend=cpu 1024x1024 ranks=4 threads=4 GPUs=0 hiding=true
+Global grid: 1024x1026x1 (nprocs: 4, dims: 1x4x1; device support: none)
+placement: experiment=weak_mpi solver=base rank=3 node=nid005542 threads=4 Cpus_allowed_list:	12-15
+Julia 1.12.7; CPU neoverse-v2; solver=base backend=cpu
+placement: experiment=weak_mpi solver=base rank=0 node=nid005542 threads=4 Cpus_allowed_list:	0-3
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(8, 2)
+placement: experiment=weak_mpi solver=base rank=1 node=nid005542 threads=4 Cpus_allowed_list:	4-7
+placement: experiment=weak_mpi solver=base rank=2 node=nid005542 threads=4 Cpus_allowed_list:	8-11
+weak_mpi base 1024x1024 ranks=4 threads=4 sample=1 runtime=0.908817 s
+weak_mpi base 1024x1024 ranks=4 threads=4 sample=2 runtime=0.91629 s
+weak_mpi base 1024x1024 ranks=4 threads=4 sample=3 runtime=0.925778 s
+weak_mpi base 1024x1024 ranks=4 threads=4 sample=4 runtime=0.917517 s
+weak_mpi base 1024x1024 ranks=4 threads=4 sample=5 runtime=0.920143 s
+[97/114] weak_mpi base backend=cpu 1024x2048 ranks=8 threads=4 GPUs=0 hiding=true
+Global grid: 1024x2050x1 (nprocs: 8, dims: 1x8x1; device support: none)
+placement: experiment=weak_mpi solver=base rank=3 node=nid005542 threads=4 Cpus_allowed_list:	12-15
+placement: experiment=weak_mpi solver=base rank=6 node=nid005542 threads=4 Cpus_allowed_list:	24-27
+placement: experiment=weak_mpi solver=base rank=7 node=nid005542 threads=4 Cpus_allowed_list:	28-31
+placement: experiment=weak_mpi solver=base rank=1 node=nid005542 threads=4 Cpus_allowed_list:	4-7
+placement: experiment=weak_mpi solver=base rank=4 node=nid005542 threads=4 Cpus_allowed_list:	16-19
+placement: experiment=weak_mpi solver=base rank=2 node=nid005542 threads=4 Cpus_allowed_list:	8-11
+Julia 1.12.7; CPU neoverse-v2; solver=base backend=cpu
+placement: experiment=weak_mpi solver=base rank=0 node=nid005542 threads=4 Cpus_allowed_list:	0-3
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(8, 2)
+placement: experiment=weak_mpi solver=base rank=5 node=nid005542 threads=4 Cpus_allowed_list:	20-23
+weak_mpi base 1024x2048 ranks=8 threads=4 sample=1 runtime=1.00871 s
+weak_mpi base 1024x2048 ranks=8 threads=4 sample=2 runtime=0.989776 s
+weak_mpi base 1024x2048 ranks=8 threads=4 sample=3 runtime=1.01514 s
+weak_mpi base 1024x2048 ranks=8 threads=4 sample=4 runtime=1.0036 s
+weak_mpi base 1024x2048 ranks=8 threads=4 sample=5 runtime=0.99968 s
+[98/114] weak_mpi base backend=cpu 2048x2048 ranks=16 threads=4 GPUs=0 hiding=true
+Global grid: 2048x2050x1 (nprocs: 16, dims: 1x16x1; device support: none)
+placement: experiment=weak_mpi solver=base rank=4 node=nid005542 threads=4 Cpus_allowed_list:	16-19
+placement: experiment=weak_mpi solver=base rank=5 node=nid005542 threads=4 Cpus_allowed_list:	20-23
+placement: experiment=weak_mpi solver=base rank=3 node=nid005542 threads=4 Cpus_allowed_list:	12-15
+placement: experiment=weak_mpi solver=base rank=9 node=nid005542 threads=4 Cpus_allowed_list:	36-39
+placement: experiment=weak_mpi solver=base rank=13 node=nid005542 threads=4 Cpus_allowed_list:	52-55
+placement: experiment=weak_mpi solver=base rank=11 node=nid005542 threads=4 Cpus_allowed_list:	44-47
+placement: experiment=weak_mpi solver=base rank=14 node=nid005542 threads=4 Cpus_allowed_list:	56-59
+placement: experiment=weak_mpi solver=base rank=6 node=nid005542 threads=4 Cpus_allowed_list:	24-27
+placement: experiment=weak_mpi solver=base rank=7 node=nid005542 threads=4 Cpus_allowed_list:	28-31
+placement: experiment=weak_mpi solver=base rank=15 node=nid005542 threads=4 Cpus_allowed_list:	60-63
+Julia 1.12.7; CPU neoverse-v2; solver=base backend=cpu
+placement: experiment=weak_mpi solver=base rank=0 node=nid005542 threads=4 Cpus_allowed_list:	0-3
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(8, 2)
+placement: experiment=weak_mpi solver=base rank=1 node=nid005542 threads=4 Cpus_allowed_list:	4-7
+placement: experiment=weak_mpi solver=base rank=10 node=nid005542 threads=4 Cpus_allowed_list:	40-43
+placement: experiment=weak_mpi solver=base rank=2 node=nid005542 threads=4 Cpus_allowed_list:	8-11
+placement: experiment=weak_mpi solver=base rank=8 node=nid005542 threads=4 Cpus_allowed_list:	32-35
+placement: experiment=weak_mpi solver=base rank=12 node=nid005542 threads=4 Cpus_allowed_list:	48-51
+weak_mpi base 2048x2048 ranks=16 threads=4 sample=1 runtime=1.25288 s
+weak_mpi base 2048x2048 ranks=16 threads=4 sample=2 runtime=1.24028 s
+weak_mpi base 2048x2048 ranks=16 threads=4 sample=3 runtime=1.24075 s
+weak_mpi base 2048x2048 ranks=16 threads=4 sample=4 runtime=1.2405 s
+weak_mpi base 2048x2048 ranks=16 threads=4 sample=5 runtime=1.2388 s
+[99/114] weak_mpi base backend=cpu 2048x4096 ranks=32 threads=4 GPUs=0 hiding=true
+Global grid: 2048x4098x1 (nprocs: 32, dims: 1x32x1; device support: none)
+placement: experiment=weak_mpi solver=base rank=24 node=nid005542 threads=4 Cpus_allowed_list:	96-99
+placement: experiment=weak_mpi solver=base rank=22 node=nid005542 threads=4 Cpus_allowed_list:	88-91
+placement: experiment=weak_mpi solver=base rank=20 node=nid005542 threads=4 Cpus_allowed_list:	80-83
+placement: experiment=weak_mpi solver=base rank=25 node=nid005542 threads=4 Cpus_allowed_list:	100-103
+placement: experiment=weak_mpi solver=base rank=21 node=nid005542 threads=4 Cpus_allowed_list:	84-87
+placement: experiment=weak_mpi solver=base rank=28 node=nid005542 threads=4 Cpus_allowed_list:	112-115
+placement: experiment=weak_mpi solver=base rank=18 node=nid005542 threads=4 Cpus_allowed_list:	72-75
+placement: experiment=weak_mpi solver=base rank=27 node=nid005542 threads=4 Cpus_allowed_list:	108-111
+placement: experiment=weak_mpi solver=base rank=30 node=nid005542 threads=4 Cpus_allowed_list:	120-123
+placement: experiment=weak_mpi solver=base rank=5 node=nid005542 threads=4 Cpus_allowed_list:	20-23
+placement: experiment=weak_mpi solver=base rank=7 node=nid005542 threads=4 Cpus_allowed_list:	28-31
+placement: experiment=weak_mpi solver=base rank=13 node=nid005542 threads=4 Cpus_allowed_list:	52-55
+placement: experiment=weak_mpi solver=base rank=17 node=nid005542 threads=4 Cpus_allowed_list:	68-71
+placement: experiment=weak_mpi solver=base rank=10 node=nid005542 threads=4 Cpus_allowed_list:	40-43
+placement: experiment=weak_mpi solver=base rank=26 node=nid005542 threads=4 Cpus_allowed_list:	104-107
+placement: experiment=weak_mpi solver=base rank=29 node=nid005542 threads=4 Cpus_allowed_list:	116-119
+placement: experiment=weak_mpi solver=base rank=6 node=nid005542 threads=4 Cpus_allowed_list:	24-27
+placement: experiment=weak_mpi solver=base rank=15 node=nid005542 threads=4 Cpus_allowed_list:	60-63
+placement: experiment=weak_mpi solver=base rank=11 node=nid005542 threads=4 Cpus_allowed_list:	44-47
+placement: experiment=weak_mpi solver=base rank=12 node=nid005542 threads=4 Cpus_allowed_list:	48-51
+placement: experiment=weak_mpi solver=base rank=2 node=nid005542 threads=4 Cpus_allowed_list:	8-11
+placement: experiment=weak_mpi solver=base rank=4 node=nid005542 threads=4 Cpus_allowed_list:	16-19
+placement: experiment=weak_mpi solver=base rank=1 node=nid005542 threads=4 Cpus_allowed_list:	4-7
+placement: experiment=weak_mpi solver=base rank=31 node=nid005542 threads=4 Cpus_allowed_list:	124-127
+Julia 1.12.7; CPU neoverse-v2; solver=base backend=cpu
+placement: experiment=weak_mpi solver=base rank=0 node=nid005542 threads=4 Cpus_allowed_list:	0-3
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(8, 2)
+placement: experiment=weak_mpi solver=base rank=16 node=nid005542 threads=4 Cpus_allowed_list:	64-67
+placement: experiment=weak_mpi solver=base rank=3 node=nid005542 threads=4 Cpus_allowed_list:	12-15
+placement: experiment=weak_mpi solver=base rank=19 node=nid005542 threads=4 Cpus_allowed_list:	76-79
+placement: experiment=weak_mpi solver=base rank=23 node=nid005542 threads=4 Cpus_allowed_list:	92-95
+placement: experiment=weak_mpi solver=base rank=8 node=nid005542 threads=4 Cpus_allowed_list:	32-35
+placement: experiment=weak_mpi solver=base rank=9 node=nid005542 threads=4 Cpus_allowed_list:	36-39
+placement: experiment=weak_mpi solver=base rank=14 node=nid005542 threads=4 Cpus_allowed_list:	56-59
+weak_mpi base 2048x4096 ranks=32 threads=4 sample=1 runtime=1.29253 s
+weak_mpi base 2048x4096 ranks=32 threads=4 sample=2 runtime=1.29963 s
+weak_mpi base 2048x4096 ranks=32 threads=4 sample=3 runtime=1.29783 s
+weak_mpi base 2048x4096 ranks=32 threads=4 sample=4 runtime=1.29352 s
+weak_mpi base 2048x4096 ranks=32 threads=4 sample=5 runtime=1.29712 s
+[100/114] weak_mpi base backend=cpu 4096x4096 ranks=64 threads=4 GPUs=0 hiding=true
+Global grid: 4096x4098x1 (nprocs: 64, dims: 1x64x1; device support: none)
+placement: experiment=weak_mpi solver=base rank=58 node=nid005542 threads=4 Cpus_allowed_list:	232-235
+placement: experiment=weak_mpi solver=base rank=60 node=nid005542 threads=4 Cpus_allowed_list:	240-243
+placement: experiment=weak_mpi solver=base rank=48 node=nid005542 threads=4 Cpus_allowed_list:	192-195
+placement: experiment=weak_mpi solver=base rank=45 node=nid005542 threads=4 Cpus_allowed_list:	180-183
+placement: experiment=weak_mpi solver=base rank=57 node=nid005542 threads=4 Cpus_allowed_list:	228-231
+placement: experiment=weak_mpi solver=base rank=56 node=nid005542 threads=4 Cpus_allowed_list:	224-227
+placement: experiment=weak_mpi solver=base rank=20 node=nid005542 threads=4 Cpus_allowed_list:	80-83
+placement: experiment=weak_mpi solver=base rank=22 node=nid005542 threads=4 Cpus_allowed_list:	88-91
+placement: experiment=weak_mpi solver=base rank=59 node=nid005542 threads=4 Cpus_allowed_list:	236-239
+placement: experiment=weak_mpi solver=base rank=18 node=nid005542 threads=4 Cpus_allowed_list:	72-75
+placement: experiment=weak_mpi solver=base rank=39 node=nid005542 threads=4 Cpus_allowed_list:	156-159
+placement: experiment=weak_mpi solver=base rank=40 node=nid005542 threads=4 Cpus_allowed_list:	160-163
+placement: experiment=weak_mpi solver=base rank=47 node=nid005542 threads=4 Cpus_allowed_list:	188-191
+placement: experiment=weak_mpi solver=base rank=43 node=nid005542 threads=4 Cpus_allowed_list:	172-175
+placement: experiment=weak_mpi solver=base rank=44 node=nid005542 threads=4 Cpus_allowed_list:	176-179
+placement: experiment=weak_mpi solver=base rank=51 node=nid005542 threads=4 Cpus_allowed_list:	204-207
+placement: experiment=weak_mpi solver=base rank=38 node=nid005542 threads=4 Cpus_allowed_list:	152-155
+placement: experiment=weak_mpi solver=base rank=49 node=nid005542 threads=4 Cpus_allowed_list:	196-199
+placement: experiment=weak_mpi solver=base rank=52 node=nid005542 threads=4 Cpus_allowed_list:	208-211
+placement: experiment=weak_mpi solver=base rank=53 node=nid005542 threads=4 Cpus_allowed_list:	212-215
+placement: experiment=weak_mpi solver=base rank=42 node=nid005542 threads=4 Cpus_allowed_list:	168-171
+placement: experiment=weak_mpi solver=base rank=19 node=nid005542 threads=4 Cpus_allowed_list:	76-79
+placement: experiment=weak_mpi solver=base rank=21 node=nid005542 threads=4 Cpus_allowed_list:	84-87
+placement: experiment=weak_mpi solver=base rank=29 node=nid005542 threads=4 Cpus_allowed_list:	116-119
+placement: experiment=weak_mpi solver=base rank=30 node=nid005542 threads=4 Cpus_allowed_list:	120-123
+placement: experiment=weak_mpi solver=base rank=32 node=nid005542 threads=4 Cpus_allowed_list:	128-131
+placement: experiment=weak_mpi solver=base rank=31 node=nid005542 threads=4 Cpus_allowed_list:	124-127
+placement: experiment=weak_mpi solver=base rank=34 node=nid005542 threads=4 Cpus_allowed_list:	136-139
+placement: experiment=weak_mpi solver=base rank=5 node=nid005542 threads=4 Cpus_allowed_list:	20-23
+placement: experiment=weak_mpi solver=base rank=7 node=nid005542 threads=4 Cpus_allowed_list:	28-31
+placement: experiment=weak_mpi solver=base rank=10 node=nid005542 threads=4 Cpus_allowed_list:	40-43
+placement: experiment=weak_mpi solver=base rank=13 node=nid005542 threads=4 Cpus_allowed_list:	52-55
+placement: experiment=weak_mpi solver=base rank=14 node=nid005542 threads=4 Cpus_allowed_list:	56-59
+placement: experiment=weak_mpi solver=base rank=35 node=nid005542 threads=4 Cpus_allowed_list:	140-143
+placement: experiment=weak_mpi solver=base rank=41 node=nid005542 threads=4 Cpus_allowed_list:	164-167
+placement: experiment=weak_mpi solver=base rank=25 node=nid005542 threads=4 Cpus_allowed_list:	100-103
+placement: experiment=weak_mpi solver=base rank=23 node=nid005542 threads=4 Cpus_allowed_list:	92-95
+placement: experiment=weak_mpi solver=base rank=16 node=nid005542 threads=4 Cpus_allowed_list:	64-67
+placement: experiment=weak_mpi solver=base rank=1 node=nid005542 threads=4 Cpus_allowed_list:	4-7
+placement: experiment=weak_mpi solver=base rank=15 node=nid005542 threads=4 Cpus_allowed_list:	60-63
+placement: experiment=weak_mpi solver=base rank=17 node=nid005542 threads=4 Cpus_allowed_list:	68-71
+Julia 1.12.7; CPU neoverse-v2; solver=base backend=cpu
+placement: experiment=weak_mpi solver=base rank=0 node=nid005542 threads=4 Cpus_allowed_list:	0-3
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(8, 2)
+placement: experiment=weak_mpi solver=base rank=2 node=nid005542 threads=4 Cpus_allowed_list:	8-11
+placement: experiment=weak_mpi solver=base rank=55 node=nid005542 threads=4 Cpus_allowed_list:	220-223
+placement: experiment=weak_mpi solver=base rank=61 node=nid005542 threads=4 Cpus_allowed_list:	244-247
+placement: experiment=weak_mpi solver=base rank=62 node=nid005542 threads=4 Cpus_allowed_list:	248-251
+placement: experiment=weak_mpi solver=base rank=54 node=nid005542 threads=4 Cpus_allowed_list:	216-219
+placement: experiment=weak_mpi solver=base rank=63 node=nid005542 threads=4 Cpus_allowed_list:	252-255
+placement: experiment=weak_mpi solver=base rank=24 node=nid005542 threads=4 Cpus_allowed_list:	96-99
+placement: experiment=weak_mpi solver=base rank=26 node=nid005542 threads=4 Cpus_allowed_list:	104-107
+placement: experiment=weak_mpi solver=base rank=27 node=nid005542 threads=4 Cpus_allowed_list:	108-111
+placement: experiment=weak_mpi solver=base rank=28 node=nid005542 threads=4 Cpus_allowed_list:	112-115
+placement: experiment=weak_mpi solver=base rank=46 node=nid005542 threads=4 Cpus_allowed_list:	184-187
+placement: experiment=weak_mpi solver=base rank=37 node=nid005542 threads=4 Cpus_allowed_list:	148-151
+placement: experiment=weak_mpi solver=base rank=50 node=nid005542 threads=4 Cpus_allowed_list:	200-203
+placement: experiment=weak_mpi solver=base rank=36 node=nid005542 threads=4 Cpus_allowed_list:	144-147
+placement: experiment=weak_mpi solver=base rank=33 node=nid005542 threads=4 Cpus_allowed_list:	132-135
+placement: experiment=weak_mpi solver=base rank=4 node=nid005542 threads=4 Cpus_allowed_list:	16-19
+placement: experiment=weak_mpi solver=base rank=6 node=nid005542 threads=4 Cpus_allowed_list:	24-27
+placement: experiment=weak_mpi solver=base rank=8 node=nid005542 threads=4 Cpus_allowed_list:	32-35
+placement: experiment=weak_mpi solver=base rank=12 node=nid005542 threads=4 Cpus_allowed_list:	48-51
+placement: experiment=weak_mpi solver=base rank=3 node=nid005542 threads=4 Cpus_allowed_list:	12-15
+placement: experiment=weak_mpi solver=base rank=9 node=nid005542 threads=4 Cpus_allowed_list:	36-39
+placement: experiment=weak_mpi solver=base rank=11 node=nid005542 threads=4 Cpus_allowed_list:	44-47
+weak_mpi base 4096x4096 ranks=64 threads=4 sample=1 runtime=1.45506 s
+weak_mpi base 4096x4096 ranks=64 threads=4 sample=2 runtime=1.45607 s
+weak_mpi base 4096x4096 ranks=64 threads=4 sample=3 runtime=1.44629 s
+weak_mpi base 4096x4096 ranks=64 threads=4 sample=4 runtime=1.43876 s
+weak_mpi base 4096x4096 ranks=64 threads=4 sample=5 runtime=1.45357 s
+[101/114] weak_mpi v1 backend=cpu 512x512 ranks=1 threads=4 GPUs=0 hiding=true
+Global grid: 514x514x1 (nprocs: 1, dims: 1x1x1; device support: none)
+Julia 1.12.7; CPU neoverse-v2; solver=v1 backend=cpu
+placement: experiment=weak_mpi solver=v1 rank=0 node=nid005542 threads=4 Cpus_allowed_list:	0-3
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(2, 2)
+weak_mpi v1 512x512 ranks=1 threads=4 sample=1 runtime=0.893132 s
+weak_mpi v1 512x512 ranks=1 threads=4 sample=2 runtime=0.886809 s
+weak_mpi v1 512x512 ranks=1 threads=4 sample=3 runtime=0.890372 s
+weak_mpi v1 512x512 ranks=1 threads=4 sample=4 runtime=0.88184 s
+weak_mpi v1 512x512 ranks=1 threads=4 sample=5 runtime=0.893964 s
+[102/114] weak_mpi v1 backend=cpu 512x1024 ranks=2 threads=4 GPUs=0 hiding=true
+Global grid: 514x1026x1 (nprocs: 2, dims: 2x1x1; device support: none)
+Julia 1.12.7; CPU neoverse-v2; solver=v1 backend=cpu
+placement: experiment=weak_mpi solver=v1 rank=0 node=nid005542 threads=4 Cpus_allowed_list:	0-3
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(2, 2)
+placement: experiment=weak_mpi solver=v1 rank=1 node=nid005542 threads=4 Cpus_allowed_list:	4-7
+weak_mpi v1 512x1024 ranks=2 threads=4 sample=1 runtime=0.963982 s
+weak_mpi v1 512x1024 ranks=2 threads=4 sample=2 runtime=0.955709 s
+weak_mpi v1 512x1024 ranks=2 threads=4 sample=3 runtime=0.964929 s
+weak_mpi v1 512x1024 ranks=2 threads=4 sample=4 runtime=0.960407 s
+weak_mpi v1 512x1024 ranks=2 threads=4 sample=5 runtime=0.969519 s
+[103/114] weak_mpi v1 backend=cpu 1024x1024 ranks=4 threads=4 GPUs=0 hiding=true
+Global grid: 1026x1026x1 (nprocs: 4, dims: 2x2x1; device support: none)
+placement: experiment=weak_mpi solver=v1 rank=1 node=nid005542 threads=4 Cpus_allowed_list:	4-7
+placement: experiment=weak_mpi solver=v1 rank=2 node=nid005542 threads=4 Cpus_allowed_list:	8-11
+placement: experiment=weak_mpi solver=v1 rank=3 node=nid005542 threads=4 Cpus_allowed_list:	12-15
+Julia 1.12.7; CPU neoverse-v2; solver=v1 backend=cpu
+placement: experiment=weak_mpi solver=v1 rank=0 node=nid005542 threads=4 Cpus_allowed_list:	0-3
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(2, 2)
+weak_mpi v1 1024x1024 ranks=4 threads=4 sample=1 runtime=1.03658 s
+weak_mpi v1 1024x1024 ranks=4 threads=4 sample=2 runtime=1.04686 s
+weak_mpi v1 1024x1024 ranks=4 threads=4 sample=3 runtime=1.03878 s
+weak_mpi v1 1024x1024 ranks=4 threads=4 sample=4 runtime=1.03614 s
+weak_mpi v1 1024x1024 ranks=4 threads=4 sample=5 runtime=1.03723 s
+[104/114] weak_mpi v1 backend=cpu 1024x2048 ranks=8 threads=4 GPUs=0 hiding=true
+Global grid: 1026x2050x1 (nprocs: 8, dims: 4x2x1; device support: none)
+Julia 1.12.7; CPU neoverse-v2; solver=v1 backend=cpu
+placement: experiment=weak_mpi solver=v1 rank=0 node=nid005542 threads=4 Cpus_allowed_list:	0-3
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+placement: experiment=weak_mpi solver=v1 rank=6 node=nid005542 threads=4 Cpus_allowed_list:	24-27
+case=circular_dam_break mpi=true hiding=true boundary_width=(2, 2)
+placement: experiment=weak_mpi solver=v1 rank=4 node=nid005542 threads=4 Cpus_allowed_list:	16-19
+placement: experiment=weak_mpi solver=v1 rank=1 node=nid005542 threads=4 Cpus_allowed_list:	4-7
+placement: experiment=weak_mpi solver=v1 rank=3 node=nid005542 threads=4 Cpus_allowed_list:	12-15
+placement: experiment=weak_mpi solver=v1 rank=7 node=nid005542 threads=4 Cpus_allowed_list:	28-31
+placement: experiment=weak_mpi solver=v1 rank=5 node=nid005542 threads=4 Cpus_allowed_list:	20-23
+placement: experiment=weak_mpi solver=v1 rank=2 node=nid005542 threads=4 Cpus_allowed_list:	8-11
+weak_mpi v1 1024x2048 ranks=8 threads=4 sample=1 runtime=1.15804 s
+weak_mpi v1 1024x2048 ranks=8 threads=4 sample=2 runtime=1.16059 s
+weak_mpi v1 1024x2048 ranks=8 threads=4 sample=3 runtime=1.1571 s
+weak_mpi v1 1024x2048 ranks=8 threads=4 sample=4 runtime=1.15833 s
+weak_mpi v1 1024x2048 ranks=8 threads=4 sample=5 runtime=1.15259 s
+[105/114] weak_mpi v1 backend=cpu 2048x2048 ranks=16 threads=4 GPUs=0 hiding=true
+Global grid: 2050x2050x1 (nprocs: 16, dims: 4x4x1; device support: none)
+placement: experiment=weak_mpi solver=v1 rank=2 node=nid005542 threads=4 Cpus_allowed_list:	8-11
+placement: experiment=weak_mpi solver=v1 rank=4 node=nid005542 threads=4 Cpus_allowed_list:	16-19
+placement: experiment=weak_mpi solver=v1 rank=5 node=nid005542 threads=4 Cpus_allowed_list:	20-23
+placement: experiment=weak_mpi solver=v1 rank=15 node=nid005542 threads=4 Cpus_allowed_list:	60-63
+Julia 1.12.7; CPU neoverse-v2; solver=v1 backend=cpu
+placement: experiment=weak_mpi solver=v1 rank=0 node=nid005542 threads=4 Cpus_allowed_list:	0-3
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+placement: experiment=weak_mpi solver=v1 rank=8 node=nid005542 threads=4 Cpus_allowed_list:	32-35
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(2, 2)
+placement: experiment=weak_mpi solver=v1 rank=11 node=nid005542 threads=4 Cpus_allowed_list:	44-47
+placement: experiment=weak_mpi solver=v1 rank=1 node=nid005542 threads=4 Cpus_allowed_list:	4-7
+placement: experiment=weak_mpi solver=v1 rank=7 node=nid005542 threads=4 Cpus_allowed_list:	28-31
+placement: experiment=weak_mpi solver=v1 rank=12 node=nid005542 threads=4 Cpus_allowed_list:	48-51
+placement: experiment=weak_mpi solver=v1 rank=3 node=nid005542 threads=4 Cpus_allowed_list:	12-15
+placement: experiment=weak_mpi solver=v1 rank=9 node=nid005542 threads=4 Cpus_allowed_list:	36-39
+placement: experiment=weak_mpi solver=v1 rank=13 node=nid005542 threads=4 Cpus_allowed_list:	52-55
+placement: experiment=weak_mpi solver=v1 rank=6 node=nid005542 threads=4 Cpus_allowed_list:	24-27
+placement: experiment=weak_mpi solver=v1 rank=10 node=nid005542 threads=4 Cpus_allowed_list:	40-43
+placement: experiment=weak_mpi solver=v1 rank=14 node=nid005542 threads=4 Cpus_allowed_list:	56-59
+weak_mpi v1 2048x2048 ranks=16 threads=4 sample=1 runtime=1.37524 s
+weak_mpi v1 2048x2048 ranks=16 threads=4 sample=2 runtime=1.36255 s
+weak_mpi v1 2048x2048 ranks=16 threads=4 sample=3 runtime=1.36872 s
+weak_mpi v1 2048x2048 ranks=16 threads=4 sample=4 runtime=1.36183 s
+weak_mpi v1 2048x2048 ranks=16 threads=4 sample=5 runtime=1.3629 s
+[106/114] weak_mpi v1 backend=cpu 2048x4096 ranks=32 threads=4 GPUs=0 hiding=true
+Global grid: 2050x4098x1 (nprocs: 32, dims: 8x4x1; device support: none)
+placement: experiment=weak_mpi solver=v1 rank=28 node=nid005542 threads=4 Cpus_allowed_list:	112-115
+placement: experiment=weak_mpi solver=v1 rank=31 node=nid005542 threads=4 Cpus_allowed_list:	124-127
+placement: experiment=weak_mpi solver=v1 rank=3 node=nid005542 threads=4 Cpus_allowed_list:	12-15
+placement: experiment=weak_mpi solver=v1 rank=12 node=nid005542 threads=4 Cpus_allowed_list:	48-51
+placement: experiment=weak_mpi solver=v1 rank=17 node=nid005542 threads=4 Cpus_allowed_list:	68-71
+placement: experiment=weak_mpi solver=v1 rank=19 node=nid005542 threads=4 Cpus_allowed_list:	76-79
+placement: experiment=weak_mpi solver=v1 rank=2 node=nid005542 threads=4 Cpus_allowed_list:	8-11
+placement: experiment=weak_mpi solver=v1 rank=5 node=nid005542 threads=4 Cpus_allowed_list:	20-23
+placement: experiment=weak_mpi solver=v1 rank=13 node=nid005542 threads=4 Cpus_allowed_list:	52-55
+placement: experiment=weak_mpi solver=v1 rank=7 node=nid005542 threads=4 Cpus_allowed_list:	28-31
+placement: experiment=weak_mpi solver=v1 rank=1 node=nid005542 threads=4 Cpus_allowed_list:	4-7
+placement: experiment=weak_mpi solver=v1 rank=6 node=nid005542 threads=4 Cpus_allowed_list:	24-27
+placement: experiment=weak_mpi solver=v1 rank=16 node=nid005542 threads=4 Cpus_allowed_list:	64-67
+placement: experiment=weak_mpi solver=v1 rank=24 node=nid005542 threads=4 Cpus_allowed_list:	96-99
+placement: experiment=weak_mpi solver=v1 rank=27 node=nid005542 threads=4 Cpus_allowed_list:	108-111
+Julia 1.12.7; CPU neoverse-v2; solver=v1 backend=cpu
+placement: experiment=weak_mpi solver=v1 rank=30 node=nid005542 threads=4 Cpus_allowed_list:	120-123
+placement: experiment=weak_mpi solver=v1 rank=0 node=nid005542 threads=4 Cpus_allowed_list:	0-3
+placement: experiment=weak_mpi solver=v1 rank=22 node=nid005542 threads=4 Cpus_allowed_list:	88-91
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(2, 2)
+placement: experiment=weak_mpi solver=v1 rank=4 node=nid005542 threads=4 Cpus_allowed_list:	16-19
+placement: experiment=weak_mpi solver=v1 rank=18 node=nid005542 threads=4 Cpus_allowed_list:	72-75
+placement: experiment=weak_mpi solver=v1 rank=26 node=nid005542 threads=4 Cpus_allowed_list:	104-107
+placement: experiment=weak_mpi solver=v1 rank=29 node=nid005542 threads=4 Cpus_allowed_list:	116-119
+placement: experiment=weak_mpi solver=v1 rank=25 node=nid005542 threads=4 Cpus_allowed_list:	100-103
+placement: experiment=weak_mpi solver=v1 rank=15 node=nid005542 threads=4 Cpus_allowed_list:	60-63
+placement: experiment=weak_mpi solver=v1 rank=20 node=nid005542 threads=4 Cpus_allowed_list:	80-83
+placement: experiment=weak_mpi solver=v1 rank=9 node=nid005542 threads=4 Cpus_allowed_list:	36-39
+placement: experiment=weak_mpi solver=v1 rank=10 node=nid005542 threads=4 Cpus_allowed_list:	40-43
+placement: experiment=weak_mpi solver=v1 rank=11 node=nid005542 threads=4 Cpus_allowed_list:	44-47
+placement: experiment=weak_mpi solver=v1 rank=21 node=nid005542 threads=4 Cpus_allowed_list:	84-87
+placement: experiment=weak_mpi solver=v1 rank=23 node=nid005542 threads=4 Cpus_allowed_list:	92-95
+placement: experiment=weak_mpi solver=v1 rank=14 node=nid005542 threads=4 Cpus_allowed_list:	56-59
+placement: experiment=weak_mpi solver=v1 rank=8 node=nid005542 threads=4 Cpus_allowed_list:	32-35
+weak_mpi v1 2048x4096 ranks=32 threads=4 sample=1 runtime=1.47499 s
+weak_mpi v1 2048x4096 ranks=32 threads=4 sample=2 runtime=1.46316 s
+weak_mpi v1 2048x4096 ranks=32 threads=4 sample=3 runtime=1.45957 s
+weak_mpi v1 2048x4096 ranks=32 threads=4 sample=4 runtime=1.46178 s
+weak_mpi v1 2048x4096 ranks=32 threads=4 sample=5 runtime=1.45955 s
+[107/114] weak_mpi v1 backend=cpu 4096x4096 ranks=64 threads=4 GPUs=0 hiding=true
+Global grid: 4098x4098x1 (nprocs: 64, dims: 8x8x1; device support: none)
+placement: experiment=weak_mpi solver=v1 rank=54 node=nid005542 threads=4 Cpus_allowed_list:	216-219
+placement: experiment=weak_mpi solver=v1 rank=55 node=nid005542 threads=4 Cpus_allowed_list:	220-223
+placement: experiment=weak_mpi solver=v1 rank=58 node=nid005542 threads=4 Cpus_allowed_list:	232-235
+placement: experiment=weak_mpi solver=v1 rank=61 node=nid005542 threads=4 Cpus_allowed_list:	244-247
+placement: experiment=weak_mpi solver=v1 rank=62 node=nid005542 threads=4 Cpus_allowed_list:	248-251
+placement: experiment=weak_mpi solver=v1 rank=21 node=nid005542 threads=4 Cpus_allowed_list:	84-87
+placement: experiment=weak_mpi solver=v1 rank=26 node=nid005542 threads=4 Cpus_allowed_list:	104-107
+placement: experiment=weak_mpi solver=v1 rank=7 node=nid005542 threads=4 Cpus_allowed_list:	28-31
+placement: experiment=weak_mpi solver=v1 rank=40 node=nid005542 threads=4 Cpus_allowed_list:	160-163
+Julia 1.12.7; CPU neoverse-v2; solver=v1 backend=cpu
+placement: experiment=weak_mpi solver=v1 rank=0 node=nid005542 threads=4 Cpus_allowed_list:	0-3
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(2, 2)
+placement: experiment=weak_mpi solver=v1 rank=57 node=nid005542 threads=4 Cpus_allowed_list:	228-231
+placement: experiment=weak_mpi solver=v1 rank=6 node=nid005542 threads=4 Cpus_allowed_list:	24-27
+placement: experiment=weak_mpi solver=v1 rank=60 node=nid005542 threads=4 Cpus_allowed_list:	240-243
+placement: experiment=weak_mpi solver=v1 rank=56 node=nid005542 threads=4 Cpus_allowed_list:	224-227
+placement: experiment=weak_mpi solver=v1 rank=16 node=nid005542 threads=4 Cpus_allowed_list:	64-67
+placement: experiment=weak_mpi solver=v1 rank=29 node=nid005542 threads=4 Cpus_allowed_list:	116-119
+placement: experiment=weak_mpi solver=v1 rank=35 node=nid005542 threads=4 Cpus_allowed_list:	140-143
+placement: experiment=weak_mpi solver=v1 rank=11 node=nid005542 threads=4 Cpus_allowed_list:	44-47
+placement: experiment=weak_mpi solver=v1 rank=4 node=nid005542 threads=4 Cpus_allowed_list:	16-19
+placement: experiment=weak_mpi solver=v1 rank=23 node=nid005542 threads=4 Cpus_allowed_list:	92-95
+placement: experiment=weak_mpi solver=v1 rank=41 node=nid005542 threads=4 Cpus_allowed_list:	164-167
+placement: experiment=weak_mpi solver=v1 rank=45 node=nid005542 threads=4 Cpus_allowed_list:	180-183
+placement: experiment=weak_mpi solver=v1 rank=48 node=nid005542 threads=4 Cpus_allowed_list:	192-195
+placement: experiment=weak_mpi solver=v1 rank=20 node=nid005542 threads=4 Cpus_allowed_list:	80-83
+placement: experiment=weak_mpi solver=v1 rank=49 node=nid005542 threads=4 Cpus_allowed_list:	196-199
+placement: experiment=weak_mpi solver=v1 rank=24 node=nid005542 threads=4 Cpus_allowed_list:	96-99
+placement: experiment=weak_mpi solver=v1 rank=38 node=nid005542 threads=4 Cpus_allowed_list:	152-155
+placement: experiment=weak_mpi solver=v1 rank=10 node=nid005542 threads=4 Cpus_allowed_list:	40-43
+placement: experiment=weak_mpi solver=v1 rank=13 node=nid005542 threads=4 Cpus_allowed_list:	52-55
+placement: experiment=weak_mpi solver=v1 rank=42 node=nid005542 threads=4 Cpus_allowed_list:	168-171
+placement: experiment=weak_mpi solver=v1 rank=32 node=nid005542 threads=4 Cpus_allowed_list:	128-131
+placement: experiment=weak_mpi solver=v1 rank=2 node=nid005542 threads=4 Cpus_allowed_list:	8-11
+placement: experiment=weak_mpi solver=v1 rank=5 node=nid005542 threads=4 Cpus_allowed_list:	20-23
+placement: experiment=weak_mpi solver=v1 rank=63 node=nid005542 threads=4 Cpus_allowed_list:	252-255
+placement: experiment=weak_mpi solver=v1 rank=59 node=nid005542 threads=4 Cpus_allowed_list:	236-239
+placement: experiment=weak_mpi solver=v1 rank=1 node=nid005542 threads=4 Cpus_allowed_list:	4-7
+placement: experiment=weak_mpi solver=v1 rank=3 node=nid005542 threads=4 Cpus_allowed_list:	12-15
+placement: experiment=weak_mpi solver=v1 rank=28 node=nid005542 threads=4 Cpus_allowed_list:	112-115
+placement: experiment=weak_mpi solver=v1 rank=34 node=nid005542 threads=4 Cpus_allowed_list:	136-139
+placement: experiment=weak_mpi solver=v1 rank=18 node=nid005542 threads=4 Cpus_allowed_list:	72-75
+placement: experiment=weak_mpi solver=v1 rank=33 node=nid005542 threads=4 Cpus_allowed_list:	132-135
+placement: experiment=weak_mpi solver=v1 rank=37 node=nid005542 threads=4 Cpus_allowed_list:	148-151
+placement: experiment=weak_mpi solver=v1 rank=25 node=nid005542 threads=4 Cpus_allowed_list:	100-103
+placement: experiment=weak_mpi solver=v1 rank=27 node=nid005542 threads=4 Cpus_allowed_list:	108-111
+placement: experiment=weak_mpi solver=v1 rank=8 node=nid005542 threads=4 Cpus_allowed_list:	32-35
+placement: experiment=weak_mpi solver=v1 rank=30 node=nid005542 threads=4 Cpus_allowed_list:	120-123
+placement: experiment=weak_mpi solver=v1 rank=36 node=nid005542 threads=4 Cpus_allowed_list:	144-147
+placement: experiment=weak_mpi solver=v1 rank=14 node=nid005542 threads=4 Cpus_allowed_list:	56-59
+placement: experiment=weak_mpi solver=v1 rank=19 node=nid005542 threads=4 Cpus_allowed_list:	76-79
+placement: experiment=weak_mpi solver=v1 rank=46 node=nid005542 threads=4 Cpus_allowed_list:	184-187
+placement: experiment=weak_mpi solver=v1 rank=51 node=nid005542 threads=4 Cpus_allowed_list:	204-207
+placement: experiment=weak_mpi solver=v1 rank=53 node=nid005542 threads=4 Cpus_allowed_list:	212-215
+placement: experiment=weak_mpi solver=v1 rank=43 node=nid005542 threads=4 Cpus_allowed_list:	172-175
+placement: experiment=weak_mpi solver=v1 rank=12 node=nid005542 threads=4 Cpus_allowed_list:	48-51
+placement: experiment=weak_mpi solver=v1 rank=15 node=nid005542 threads=4 Cpus_allowed_list:	60-63
+placement: experiment=weak_mpi solver=v1 rank=17 node=nid005542 threads=4 Cpus_allowed_list:	68-71
+placement: experiment=weak_mpi solver=v1 rank=47 node=nid005542 threads=4 Cpus_allowed_list:	188-191
+placement: experiment=weak_mpi solver=v1 rank=39 node=nid005542 threads=4 Cpus_allowed_list:	156-159
+placement: experiment=weak_mpi solver=v1 rank=52 node=nid005542 threads=4 Cpus_allowed_list:	208-211
+placement: experiment=weak_mpi solver=v1 rank=9 node=nid005542 threads=4 Cpus_allowed_list:	36-39
+placement: experiment=weak_mpi solver=v1 rank=22 node=nid005542 threads=4 Cpus_allowed_list:	88-91
+placement: experiment=weak_mpi solver=v1 rank=31 node=nid005542 threads=4 Cpus_allowed_list:	124-127
+placement: experiment=weak_mpi solver=v1 rank=44 node=nid005542 threads=4 Cpus_allowed_list:	176-179
+placement: experiment=weak_mpi solver=v1 rank=50 node=nid005542 threads=4 Cpus_allowed_list:	200-203
+weak_mpi v1 4096x4096 ranks=64 threads=4 sample=1 runtime=1.52492 s
+weak_mpi v1 4096x4096 ranks=64 threads=4 sample=2 runtime=1.52698 s
+weak_mpi v1 4096x4096 ranks=64 threads=4 sample=3 runtime=1.54463 s
+weak_mpi v1 4096x4096 ranks=64 threads=4 sample=4 runtime=1.52297 s
+weak_mpi v1 4096x4096 ranks=64 threads=4 sample=5 runtime=1.5215 s
+[108/114] weak_mpi cpu_v2 backend=cpu 512x512 ranks=1 threads=4 GPUs=0 hiding=true
+Julia 1.12.7; CPU neoverse-v2; solver=cpu_v2 backend=cpu
+placement: experiment=weak_mpi solver=cpu_v2 rank=0 node=nid005542 threads=4 Cpus_allowed_list:	0-3
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(2, 2)
+weak_mpi cpu_v2 512x512 ranks=1 threads=4 sample=1 runtime=0.39509 s
+weak_mpi cpu_v2 512x512 ranks=1 threads=4 sample=2 runtime=0.382234 s
+weak_mpi cpu_v2 512x512 ranks=1 threads=4 sample=3 runtime=0.396559 s
+weak_mpi cpu_v2 512x512 ranks=1 threads=4 sample=4 runtime=0.407673 s
+weak_mpi cpu_v2 512x512 ranks=1 threads=4 sample=5 runtime=0.397612 s
+[109/114] weak_mpi cpu_v2 backend=cpu 512x1024 ranks=2 threads=4 GPUs=0 hiding=true
+placement: experiment=weak_mpi solver=cpu_v2 rank=1 node=nid005542 threads=4 Cpus_allowed_list:	4-7
+Julia 1.12.7; CPU neoverse-v2; solver=cpu_v2 backend=cpu
+placement: experiment=weak_mpi solver=cpu_v2 rank=0 node=nid005542 threads=4 Cpus_allowed_list:	0-3
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(2, 2)
+weak_mpi cpu_v2 512x1024 ranks=2 threads=4 sample=1 runtime=0.460019 s
+weak_mpi cpu_v2 512x1024 ranks=2 threads=4 sample=2 runtime=0.467221 s
+weak_mpi cpu_v2 512x1024 ranks=2 threads=4 sample=3 runtime=0.485829 s
+weak_mpi cpu_v2 512x1024 ranks=2 threads=4 sample=4 runtime=0.479786 s
+weak_mpi cpu_v2 512x1024 ranks=2 threads=4 sample=5 runtime=0.466315 s
+[110/114] weak_mpi cpu_v2 backend=cpu 1024x1024 ranks=4 threads=4 GPUs=0 hiding=true
+placement: experiment=weak_mpi solver=cpu_v2 rank=1 node=nid005542 threads=4 Cpus_allowed_list:	4-7
+placement: experiment=weak_mpi solver=cpu_v2 rank=2 node=nid005542 threads=4 Cpus_allowed_list:	8-11
+Julia 1.12.7; CPU neoverse-v2; solver=cpu_v2 backend=cpu
+placement: experiment=weak_mpi solver=cpu_v2 rank=0 node=nid005542 threads=4 Cpus_allowed_list:	0-3
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(2, 2)
+placement: experiment=weak_mpi solver=cpu_v2 rank=3 node=nid005542 threads=4 Cpus_allowed_list:	12-15
+weak_mpi cpu_v2 1024x1024 ranks=4 threads=4 sample=1 runtime=0.527584 s
+weak_mpi cpu_v2 1024x1024 ranks=4 threads=4 sample=2 runtime=0.531325 s
+weak_mpi cpu_v2 1024x1024 ranks=4 threads=4 sample=3 runtime=0.526002 s
+weak_mpi cpu_v2 1024x1024 ranks=4 threads=4 sample=4 runtime=0.521497 s
+weak_mpi cpu_v2 1024x1024 ranks=4 threads=4 sample=5 runtime=0.521499 s
+[111/114] weak_mpi cpu_v2 backend=cpu 1024x2048 ranks=8 threads=4 GPUs=0 hiding=true
+Julia 1.12.7; CPU neoverse-v2; solver=cpu_v2 backend=cpu
+placement: experiment=weak_mpi solver=cpu_v2 rank=1 node=nid005542 threads=4 Cpus_allowed_list:	4-7
+placement: experiment=weak_mpi solver=cpu_v2 rank=0 node=nid005542 threads=4 Cpus_allowed_list:	0-3
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(2, 2)
+placement: experiment=weak_mpi solver=cpu_v2 rank=3 node=nid005542 threads=4 Cpus_allowed_list:	12-15
+placement: experiment=weak_mpi solver=cpu_v2 rank=7 node=nid005542 threads=4 Cpus_allowed_list:	28-31
+placement: experiment=weak_mpi solver=cpu_v2 rank=4 node=nid005542 threads=4 Cpus_allowed_list:	16-19
+placement: experiment=weak_mpi solver=cpu_v2 rank=6 node=nid005542 threads=4 Cpus_allowed_list:	24-27
+placement: experiment=weak_mpi solver=cpu_v2 rank=2 node=nid005542 threads=4 Cpus_allowed_list:	8-11
+placement: experiment=weak_mpi solver=cpu_v2 rank=5 node=nid005542 threads=4 Cpus_allowed_list:	20-23
+weak_mpi cpu_v2 1024x2048 ranks=8 threads=4 sample=1 runtime=0.669318 s
+weak_mpi cpu_v2 1024x2048 ranks=8 threads=4 sample=2 runtime=0.672283 s
+weak_mpi cpu_v2 1024x2048 ranks=8 threads=4 sample=3 runtime=0.674747 s
+weak_mpi cpu_v2 1024x2048 ranks=8 threads=4 sample=4 runtime=0.675907 s
+weak_mpi cpu_v2 1024x2048 ranks=8 threads=4 sample=5 runtime=0.662953 s
+[112/114] weak_mpi cpu_v2 backend=cpu 2048x2048 ranks=16 threads=4 GPUs=0 hiding=true
+placement: experiment=weak_mpi solver=cpu_v2 rank=4 node=nid005542 threads=4 Cpus_allowed_list:	16-19
+placement: experiment=weak_mpi solver=cpu_v2 rank=10 node=nid005542 threads=4 Cpus_allowed_list:	40-43
+placement: experiment=weak_mpi solver=cpu_v2 rank=13 node=nid005542 threads=4 Cpus_allowed_list:	52-55
+placement: experiment=weak_mpi solver=cpu_v2 rank=3 node=nid005542 threads=4 Cpus_allowed_list:	12-15
+placement: experiment=weak_mpi solver=cpu_v2 rank=12 node=nid005542 threads=4 Cpus_allowed_list:	48-51
+placement: experiment=weak_mpi solver=cpu_v2 rank=1 node=nid005542 threads=4 Cpus_allowed_list:	4-7
+placement: experiment=weak_mpi solver=cpu_v2 rank=11 node=nid005542 threads=4 Cpus_allowed_list:	44-47
+placement: experiment=weak_mpi solver=cpu_v2 rank=8 node=nid005542 threads=4 Cpus_allowed_list:	32-35
+placement: experiment=weak_mpi solver=cpu_v2 rank=15 node=nid005542 threads=4 Cpus_allowed_list:	60-63
+placement: experiment=weak_mpi solver=cpu_v2 rank=9 node=nid005542 threads=4 Cpus_allowed_list:	36-39
+placement: experiment=weak_mpi solver=cpu_v2 rank=5 node=nid005542 threads=4 Cpus_allowed_list:	20-23
+placement: experiment=weak_mpi solver=cpu_v2 rank=6 node=nid005542 threads=4 Cpus_allowed_list:	24-27
+Julia 1.12.7; CPU neoverse-v2; solver=cpu_v2 backend=cpu
+placement: experiment=weak_mpi solver=cpu_v2 rank=14 node=nid005542 threads=4 Cpus_allowed_list:	56-59
+placement: experiment=weak_mpi solver=cpu_v2 rank=0 node=nid005542 threads=4 Cpus_allowed_list:	0-3
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(2, 2)
+placement: experiment=weak_mpi solver=cpu_v2 rank=2 node=nid005542 threads=4 Cpus_allowed_list:	8-11
+placement: experiment=weak_mpi solver=cpu_v2 rank=7 node=nid005542 threads=4 Cpus_allowed_list:	28-31
+weak_mpi cpu_v2 2048x2048 ranks=16 threads=4 sample=1 runtime=0.988933 s
+weak_mpi cpu_v2 2048x2048 ranks=16 threads=4 sample=2 runtime=0.99093 s
+weak_mpi cpu_v2 2048x2048 ranks=16 threads=4 sample=3 runtime=0.988895 s
+weak_mpi cpu_v2 2048x2048 ranks=16 threads=4 sample=4 runtime=0.989671 s
+weak_mpi cpu_v2 2048x2048 ranks=16 threads=4 sample=5 runtime=1.01816 s
+[113/114] weak_mpi cpu_v2 backend=cpu 2048x4096 ranks=32 threads=4 GPUs=0 hiding=true
+placement: experiment=weak_mpi solver=cpu_v2 rank=30 node=nid005542 threads=4 Cpus_allowed_list:	120-123
+placement: experiment=weak_mpi solver=cpu_v2 rank=9 node=nid005542 threads=4 Cpus_allowed_list:	36-39
+placement: experiment=weak_mpi solver=cpu_v2 rank=3 node=nid005542 threads=4 Cpus_allowed_list:	12-15
+placement: experiment=weak_mpi solver=cpu_v2 rank=4 node=nid005542 threads=4 Cpus_allowed_list:	16-19
+Julia 1.12.7; CPU neoverse-v2; solver=cpu_v2 backend=cpu
+placement: experiment=weak_mpi solver=cpu_v2 rank=0 node=nid005542 threads=4 Cpus_allowed_list:	0-3
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+placement: experiment=weak_mpi solver=cpu_v2 rank=10 node=nid005542 threads=4 Cpus_allowed_list:	40-43
+case=circular_dam_break mpi=true hiding=true boundary_width=(2, 2)
+placement: experiment=weak_mpi solver=cpu_v2 rank=11 node=nid005542 threads=4 Cpus_allowed_list:	44-47
+placement: experiment=weak_mpi solver=cpu_v2 rank=8 node=nid005542 threads=4 Cpus_allowed_list:	32-35
+placement: experiment=weak_mpi solver=cpu_v2 rank=13 node=nid005542 threads=4 Cpus_allowed_list:	52-55
+placement: experiment=weak_mpi solver=cpu_v2 rank=19 node=nid005542 threads=4 Cpus_allowed_list:	76-79
+placement: experiment=weak_mpi solver=cpu_v2 rank=28 node=nid005542 threads=4 Cpus_allowed_list:	112-115
+placement: experiment=weak_mpi solver=cpu_v2 rank=14 node=nid005542 threads=4 Cpus_allowed_list:	56-59
+placement: experiment=weak_mpi solver=cpu_v2 rank=18 node=nid005542 threads=4 Cpus_allowed_list:	72-75
+placement: experiment=weak_mpi solver=cpu_v2 rank=16 node=nid005542 threads=4 Cpus_allowed_list:	64-67
+placement: experiment=weak_mpi solver=cpu_v2 rank=29 node=nid005542 threads=4 Cpus_allowed_list:	116-119
+placement: experiment=weak_mpi solver=cpu_v2 rank=22 node=nid005542 threads=4 Cpus_allowed_list:	88-91
+placement: experiment=weak_mpi solver=cpu_v2 rank=27 node=nid005542 threads=4 Cpus_allowed_list:	108-111
+placement: experiment=weak_mpi solver=cpu_v2 rank=20 node=nid005542 threads=4 Cpus_allowed_list:	80-83
+placement: experiment=weak_mpi solver=cpu_v2 rank=21 node=nid005542 threads=4 Cpus_allowed_list:	84-87
+placement: experiment=weak_mpi solver=cpu_v2 rank=5 node=nid005542 threads=4 Cpus_allowed_list:	20-23
+placement: experiment=weak_mpi solver=cpu_v2 rank=26 node=nid005542 threads=4 Cpus_allowed_list:	104-107
+placement: experiment=weak_mpi solver=cpu_v2 rank=31 node=nid005542 threads=4 Cpus_allowed_list:	124-127
+placement: experiment=weak_mpi solver=cpu_v2 rank=25 node=nid005542 threads=4 Cpus_allowed_list:	100-103
+placement: experiment=weak_mpi solver=cpu_v2 rank=24 node=nid005542 threads=4 Cpus_allowed_list:	96-99
+placement: experiment=weak_mpi solver=cpu_v2 rank=2 node=nid005542 threads=4 Cpus_allowed_list:	8-11
+placement: experiment=weak_mpi solver=cpu_v2 rank=6 node=nid005542 threads=4 Cpus_allowed_list:	24-27
+placement: experiment=weak_mpi solver=cpu_v2 rank=12 node=nid005542 threads=4 Cpus_allowed_list:	48-51
+placement: experiment=weak_mpi solver=cpu_v2 rank=7 node=nid005542 threads=4 Cpus_allowed_list:	28-31
+placement: experiment=weak_mpi solver=cpu_v2 rank=1 node=nid005542 threads=4 Cpus_allowed_list:	4-7
+placement: experiment=weak_mpi solver=cpu_v2 rank=17 node=nid005542 threads=4 Cpus_allowed_list:	68-71
+placement: experiment=weak_mpi solver=cpu_v2 rank=23 node=nid005542 threads=4 Cpus_allowed_list:	92-95
+placement: experiment=weak_mpi solver=cpu_v2 rank=15 node=nid005542 threads=4 Cpus_allowed_list:	60-63
+weak_mpi cpu_v2 2048x4096 ranks=32 threads=4 sample=1 runtime=1.07644 s
+weak_mpi cpu_v2 2048x4096 ranks=32 threads=4 sample=2 runtime=1.08198 s
+weak_mpi cpu_v2 2048x4096 ranks=32 threads=4 sample=3 runtime=1.07961 s
+weak_mpi cpu_v2 2048x4096 ranks=32 threads=4 sample=4 runtime=1.08082 s
+weak_mpi cpu_v2 2048x4096 ranks=32 threads=4 sample=5 runtime=1.08528 s
+[114/114] weak_mpi cpu_v2 backend=cpu 4096x4096 ranks=64 threads=4 GPUs=0 hiding=true
+placement: experiment=weak_mpi solver=cpu_v2 rank=15 node=nid005542 threads=4 Cpus_allowed_list:	60-63
+placement: experiment=weak_mpi solver=cpu_v2 rank=30 node=nid005542 threads=4 Cpus_allowed_list:	120-123
+placement: experiment=weak_mpi solver=cpu_v2 rank=42 node=nid005542 threads=4 Cpus_allowed_list:	168-171
+placement: experiment=weak_mpi solver=cpu_v2 rank=46 node=nid005542 threads=4 Cpus_allowed_list:	184-187
+placement: experiment=weak_mpi solver=cpu_v2 rank=52 node=nid005542 threads=4 Cpus_allowed_list:	208-211
+placement: experiment=weak_mpi solver=cpu_v2 rank=54 node=nid005542 threads=4 Cpus_allowed_list:	216-219
+placement: experiment=weak_mpi solver=cpu_v2 rank=55 node=nid005542 threads=4 Cpus_allowed_list:	220-223
+placement: experiment=weak_mpi solver=cpu_v2 rank=57 node=nid005542 threads=4 Cpus_allowed_list:	228-231
+placement: experiment=weak_mpi solver=cpu_v2 rank=60 node=nid005542 threads=4 Cpus_allowed_list:	240-243
+placement: experiment=weak_mpi solver=cpu_v2 rank=61 node=nid005542 threads=4 Cpus_allowed_list:	244-247
+placement: experiment=weak_mpi solver=cpu_v2 rank=59 node=nid005542 threads=4 Cpus_allowed_list:	236-239
+placement: experiment=weak_mpi solver=cpu_v2 rank=63 node=nid005542 threads=4 Cpus_allowed_list:	252-255
+placement: experiment=weak_mpi solver=cpu_v2 rank=56 node=nid005542 threads=4 Cpus_allowed_list:	224-227
+placement: experiment=weak_mpi solver=cpu_v2 rank=22 node=nid005542 threads=4 Cpus_allowed_list:	88-91
+placement: experiment=weak_mpi solver=cpu_v2 rank=32 node=nid005542 threads=4 Cpus_allowed_list:	128-131
+placement: experiment=weak_mpi solver=cpu_v2 rank=43 node=nid005542 threads=4 Cpus_allowed_list:	172-175
+placement: experiment=weak_mpi solver=cpu_v2 rank=47 node=nid005542 threads=4 Cpus_allowed_list:	188-191
+placement: experiment=weak_mpi solver=cpu_v2 rank=50 node=nid005542 threads=4 Cpus_allowed_list:	200-203
+placement: experiment=weak_mpi solver=cpu_v2 rank=28 node=nid005542 threads=4 Cpus_allowed_list:	112-115
+placement: experiment=weak_mpi solver=cpu_v2 rank=33 node=nid005542 threads=4 Cpus_allowed_list:	132-135
+placement: experiment=weak_mpi solver=cpu_v2 rank=31 node=nid005542 threads=4 Cpus_allowed_list:	124-127
+placement: experiment=weak_mpi solver=cpu_v2 rank=14 node=nid005542 threads=4 Cpus_allowed_list:	56-59
+placement: experiment=weak_mpi solver=cpu_v2 rank=34 node=nid005542 threads=4 Cpus_allowed_list:	136-139
+placement: experiment=weak_mpi solver=cpu_v2 rank=36 node=nid005542 threads=4 Cpus_allowed_list:	144-147
+Julia 1.12.7; CPU neoverse-v2; solver=cpu_v2 backend=cpu
+placement: experiment=weak_mpi solver=cpu_v2 rank=38 node=nid005542 threads=4 Cpus_allowed_list:	152-155
+placement: experiment=weak_mpi solver=cpu_v2 rank=21 node=nid005542 threads=4 Cpus_allowed_list:	84-87
+placement: experiment=weak_mpi solver=cpu_v2 rank=0 node=nid005542 threads=4 Cpus_allowed_list:	0-3
+MPI library: MPI VERSION    : CRAY MPICH version 8.1.32.110 (ANL base 3.4a2)
+MPI BUILD INFO : Thu Feb 06 23:09 2025 (git hash f9c5634-dirty)
+
+case=circular_dam_break mpi=true hiding=true boundary_width=(2, 2)
+placement: experiment=weak_mpi solver=cpu_v2 rank=29 node=nid005542 threads=4 Cpus_allowed_list:	116-119
+placement: experiment=weak_mpi solver=cpu_v2 rank=44 node=nid005542 threads=4 Cpus_allowed_list:	176-179
+placement: experiment=weak_mpi solver=cpu_v2 rank=6 node=nid005542 threads=4 Cpus_allowed_list:	24-27
+placement: experiment=weak_mpi solver=cpu_v2 rank=18 node=nid005542 threads=4 Cpus_allowed_list:	72-75
+placement: experiment=weak_mpi solver=cpu_v2 rank=58 node=nid005542 threads=4 Cpus_allowed_list:	232-235
+placement: experiment=weak_mpi solver=cpu_v2 rank=62 node=nid005542 threads=4 Cpus_allowed_list:	248-251
+placement: experiment=weak_mpi solver=cpu_v2 rank=53 node=nid005542 threads=4 Cpus_allowed_list:	212-215
+placement: experiment=weak_mpi solver=cpu_v2 rank=25 node=nid005542 threads=4 Cpus_allowed_list:	100-103
+placement: experiment=weak_mpi solver=cpu_v2 rank=27 node=nid005542 threads=4 Cpus_allowed_list:	108-111
+placement: experiment=weak_mpi solver=cpu_v2 rank=23 node=nid005542 threads=4 Cpus_allowed_list:	92-95
+placement: experiment=weak_mpi solver=cpu_v2 rank=51 node=nid005542 threads=4 Cpus_allowed_list:	204-207
+placement: experiment=weak_mpi solver=cpu_v2 rank=20 node=nid005542 threads=4 Cpus_allowed_list:	80-83
+placement: experiment=weak_mpi solver=cpu_v2 rank=35 node=nid005542 threads=4 Cpus_allowed_list:	140-143
+placement: experiment=weak_mpi solver=cpu_v2 rank=2 node=nid005542 threads=4 Cpus_allowed_list:	8-11
+placement: experiment=weak_mpi solver=cpu_v2 rank=4 node=nid005542 threads=4 Cpus_allowed_list:	16-19
+placement: experiment=weak_mpi solver=cpu_v2 rank=13 node=nid005542 threads=4 Cpus_allowed_list:	52-55
+placement: experiment=weak_mpi solver=cpu_v2 rank=17 node=nid005542 threads=4 Cpus_allowed_list:	68-71
+placement: experiment=weak_mpi solver=cpu_v2 rank=1 node=nid005542 threads=4 Cpus_allowed_list:	4-7
+placement: experiment=weak_mpi solver=cpu_v2 rank=10 node=nid005542 threads=4 Cpus_allowed_list:	40-43
+placement: experiment=weak_mpi solver=cpu_v2 rank=12 node=nid005542 threads=4 Cpus_allowed_list:	48-51
+placement: experiment=weak_mpi solver=cpu_v2 rank=39 node=nid005542 threads=4 Cpus_allowed_list:	156-159
+placement: experiment=weak_mpi solver=cpu_v2 rank=19 node=nid005542 threads=4 Cpus_allowed_list:	76-79
+placement: experiment=weak_mpi solver=cpu_v2 rank=24 node=nid005542 threads=4 Cpus_allowed_list:	96-99
+placement: experiment=weak_mpi solver=cpu_v2 rank=40 node=nid005542 threads=4 Cpus_allowed_list:	160-163
+placement: experiment=weak_mpi solver=cpu_v2 rank=41 node=nid005542 threads=4 Cpus_allowed_list:	164-167
+placement: experiment=weak_mpi solver=cpu_v2 rank=45 node=nid005542 threads=4 Cpus_allowed_list:	180-183
+placement: experiment=weak_mpi solver=cpu_v2 rank=26 node=nid005542 threads=4 Cpus_allowed_list:	104-107
+placement: experiment=weak_mpi solver=cpu_v2 rank=7 node=nid005542 threads=4 Cpus_allowed_list:	28-31
+placement: experiment=weak_mpi solver=cpu_v2 rank=48 node=nid005542 threads=4 Cpus_allowed_list:	192-195
+placement: experiment=weak_mpi solver=cpu_v2 rank=8 node=nid005542 threads=4 Cpus_allowed_list:	32-35
+placement: experiment=weak_mpi solver=cpu_v2 rank=3 node=nid005542 threads=4 Cpus_allowed_list:	12-15
+placement: experiment=weak_mpi solver=cpu_v2 rank=9 node=nid005542 threads=4 Cpus_allowed_list:	36-39
+placement: experiment=weak_mpi solver=cpu_v2 rank=49 node=nid005542 threads=4 Cpus_allowed_list:	196-199
+placement: experiment=weak_mpi solver=cpu_v2 rank=11 node=nid005542 threads=4 Cpus_allowed_list:	44-47
+placement: experiment=weak_mpi solver=cpu_v2 rank=16 node=nid005542 threads=4 Cpus_allowed_list:	64-67
+placement: experiment=weak_mpi solver=cpu_v2 rank=5 node=nid005542 threads=4 Cpus_allowed_list:	20-23
+placement: experiment=weak_mpi solver=cpu_v2 rank=37 node=nid005542 threads=4 Cpus_allowed_list:	148-151
+weak_mpi cpu_v2 4096x4096 ranks=64 threads=4 sample=1 runtime=1.12396 s
+weak_mpi cpu_v2 4096x4096 ranks=64 threads=4 sample=2 runtime=1.1319 s
+weak_mpi cpu_v2 4096x4096 ranks=64 threads=4 sample=3 runtime=1.12849 s
+weak_mpi cpu_v2 4096x4096 ranks=64 threads=4 sample=4 runtime=1.15245 s
+weak_mpi cpu_v2 4096x4096 ranks=64 threads=4 sample=5 runtime=1.12429 s
+Completed 114/114 configurations
+Samples: benchmarks/second_benchmarks/results/5497569/samples.csv
+Plot separately: python3 benchmarks/second_benchmarks/plot.py benchmarks/second_benchmarks/results/5497569/samples.csv
