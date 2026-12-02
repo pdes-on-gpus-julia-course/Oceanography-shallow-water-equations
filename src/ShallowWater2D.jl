@@ -1,3 +1,7 @@
+# First Basic solver for the 2D Shallow Water Equations.
+# No optimization in this solver. Just most straightforward implementation of the numerical scheme.
+# No parallelization, no GPU acceleration, no fancy data structures. Just plain Julia code.
+
 module ShallowWater2D
 
 export initialize_state, compute_timestep, step!

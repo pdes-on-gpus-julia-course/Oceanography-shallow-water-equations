@@ -1,8 +1,39 @@
+# Analytical Stoker solution for a planar dam break on a flat bed.
+
+# When run directly, simulates the naive src/ShallowWater2D.jl solver on a
+# 255 x 255 grid to t=8 and prints numerical errors and volume diagnostics:
+#   julia --project tests/stoker_validation.jl
+# Versioned runners reuse this analytical solution for their quick test and
+# --stoker-full (nx=255, t=8), with relative L1 limits of 1% for h and 3% for Vx.
+
+
+module StokerValidation
+
 using Printf
 
 include(joinpath(@__DIR__, "..", "src", "ShallowWater2D.jl"))
 include(joinpath(@__DIR__, "..", "scripts", "initial_conditions.jl"))
 using .ShallowWater2D
+
+# Relative L1 and physical-invariant limits for the nx=255, t=8 preset.
+const FULL_STOKER_TOLERANCES = (
+    relative_l1_h = 1e-2,
+    relative_l1_u = 3e-2,
+    relative_volume = 1e-10,
+    transverse_velocity = 1e-12,
+)
+
+# Both arguments contain global CPU arrays, gathered by the selected solver.
+# Integrate along x and average over y; relative L1 uses the exact profile norm.
+function stoker_errors(numerical, reference, dx)
+    dh = abs.(numerical.h .- reference.h)
+    du = abs.(numerical.Vx .- reference.Vx)
+    ny = size(numerical.h, 2)
+    return (; linf_h=maximum(dh), linf_u=maximum(du),
+            l1_h=sum(dh) * dx / ny, l1_u=sum(du) * dx / ny,
+            relative_l1_h=sum(dh) / sum(abs, reference.h),
+            relative_l1_u=sum(du) / sum(abs, reference.Vx))
+end
 
 function stoker_residual(hm, p)
     u_rarefaction = 2 * (sqrt(p.g * p.ζi) - sqrt(p.g * hm))
@@ -156,4 +187,8 @@ function run_stoker_validation()
     return nothing
 end
 
-run_stoker_validation()
+end # module StokerValidation
+
+if abspath(PROGRAM_FILE) == @__FILE__
+    StokerValidation.run_stoker_validation()
+end
