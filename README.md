@@ -10,7 +10,7 @@ Current solver versions:
 | xpu / base | src/ShallowWater2D_xPU_MPI.jl | Threads or CUDA; MPI y-slabs |
 | xpu_v1 / v1 | src/ShallowWater2D_xPU_MPI_v1.jl | Threads or CUDA; Cartesian MPI |
 | cpu_v2 / cpu | src/ShallowWater2D_CPU_v2.jl | CPU only; direct MPI, fused/SIMD kernels |
-| gpu_v2 / gpu | src/ShallowWater2D_GPU_v2.jl | CUDA only; asynchronous kernel launches, direct synchronous MPI |
+| gpu_v2 / gpu | src/ShallowWater2D_GPU_v2.jl | Experimental CUDA solver; explicit selection only |
 | xpu_v2 / v2 | src/ShallowWater2D_xPU_MPI_v2.jl | Retained for explicit selection; excluded from default campaigns |
 
 GPU_v2 synchronizes before returning from each step. Its MPI path requires
@@ -104,7 +104,7 @@ measurements and separate plotting. Solver selection is case-insensitive:
 sbatch --account=pde-on-gpu-2026 benchmarks/second_benchmarks/suite.slurm --backend cpu --solvers serial xpu xpu_v1 cpu_v2
 
 # GPU comparison, with serial CPU baselines.
-sbatch --account=pde-on-gpu-2026 --gpus-per-node=4 benchmarks/second_benchmarks/suite.slurm --backend gpu --solvers serial xpu xpu_v1 gpu_v2 --experiments size strong_mpi weak_mpi --ranks 1 2 4 --serial-baseline
+sbatch --account=pde-on-gpu-2026 --gpus-per-node=4 benchmarks/second_benchmarks/suite.slurm --backend gpu --solvers serial xpu xpu_v1 --experiments size strong_mpi weak_mpi --ranks 1 2 4 --serial-baseline
 
 # Optional old xPU_v2, only when requested.
 sbatch --account=pde-on-gpu-2026 benchmarks/second_benchmarks/suite.slurm --solvers xpu_v2
@@ -112,24 +112,34 @@ sbatch --account=pde-on-gpu-2026 benchmarks/second_benchmarks/suite.slurm --solv
 
 --backend cpu/gpu/both controls the xPU implementations. Serial and CPU_v2
 always use CPU; GPU_v2 always uses CUDA. Default solvers follow the selected
-backend; xPU_v2 is excluded. CUDA scaling uses one GPU per MPI rank; thread
+backend; xPU_v2 and GPU_v2 require explicit selection. CUDA scaling uses one GPU per MPI rank; thread
 sweeps are omitted for CUDA. Multi-rank sweeps support both hiding modes.
-See the benchmark README for the final Daint submission commands.
+See the benchmark README for all selection flags, output paths and NUMA options.
 
-Each campaign writes cases.tsv, metadata.txt and samples.csv under
-benchmarks/second_benchmarks/results/JOB_ID/. New CSVs include backend and GPU
+Use `--output-dir PATH` to choose where a new run writes cases.tsv,
+metadata.txt and samples.csv. The automatic destination is
+benchmarks/second_benchmarks/results/runs/JOB_NAME-JOB_ID/. New CSVs include backend and GPU
 count, keeping CPU/CUDA series separate. The plotter also reads historical CPU
 CSVs and accepts --solvers and --backend filters. Plot separately on any PC:
 
 ```bash
-python benchmarks/second_benchmarks/plot.py benchmarks/second_benchmarks/results/JOB_ID/samples.csv
+python benchmarks/second_benchmarks/plot.py PATH_TO_RUN/samples.csv
 ```
 
-CPU_v2 and GPU_v2 can be selected together to collect runtime/scaling data in
-the same format. A dedicated CPU_v2/GPU_v2 ratio analysis is deferred.
-slurm/benchmark.slurm forwards flags to the current suite. first_benchmarks/
-and the preserved result campaigns remain historical: their v2 measurements
-refer to ShallowWater2D_xPU_MPI_v2.jl, not the new CPU_v2/GPU_v2 files.
+The planner and launcher require no saved results. Plotting and CSV validation
+require explicit input paths. `final_campaign.sh` preserves the exact historical
+submission script; new benchmarks use `suite.slurm` with the desired flags.
+
+The saved final campaign is organized by experiment under
+[results/cpu](benchmarks/second_benchmarks/results/cpu/) and
+[results/gpu](benchmarks/second_benchmarks/results/gpu/).
+[Results and figure commands](benchmarks/second_benchmarks/results/README.md)
+cover local thread scaling, strong/weak MPI scaling, hybrid layouts and node placement.
+Measurement metadata, worker placement and diagnostics are consolidated in
+[provenance.md](benchmarks/second_benchmarks/results/provenance.md).
+GPU_v2 measurements remain available as experimental evidence; the main GPU
+figures compare base and v1. The original first benchmark campaign is preserved
+in [first_benchmarks](benchmarks/first_benchmarks/).
 
 The simulation scripts remain independent: run_case.jl drives the loop,
 parameters.jl supplies defaults, initial_conditions.jl initializes fields and

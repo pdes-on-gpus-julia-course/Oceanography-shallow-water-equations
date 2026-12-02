@@ -7,8 +7,6 @@ from collections import defaultdict
 from pathlib import Path
 from statistics import median
 
-ROOT = Path(__file__).resolve().parent
-DEFAULT_CSV = ROOT / "results" / "5469044" / "samples.csv"
 EXPERIMENTS = ("size", "strong_threads", "strong_mpi", "weak_threads", "weak_mpi")
 SOLVERS = ("serial", "base", "v1", "cpu_v2", "gpu_v2", "v2")
 DEFAULT_SOLVERS = ("serial", "base", "v1", "cpu_v2")
@@ -309,8 +307,8 @@ def make_plan(args):
     experiments = expand_experiments(args.experiments)
     if args.solvers is None:
         args.solvers = list(DEFAULT_SOLVERS if args.backend == "cpu" else
-                            (("serial", "base", "v1", "gpu_v2") if args.backend == "gpu" else
-                             ("serial", "base", "v1", "cpu_v2", "gpu_v2")))
+                            (("serial", "base", "v1") if args.backend == "gpu" else
+                             ("serial", "base", "v1", "cpu_v2")))
     for values in (args.threads, args.ranks or (), args.solvers):
         if len(set(values)) != len(values):
             raise ValueError("Solver/worker lists must not contain duplicates")
@@ -449,7 +447,7 @@ def main():
     commands = parser.add_subparsers(dest="command")
     planning = plan_parser(commands)
     validating = commands.add_parser("validate", help="Validate any complete CSV; no JSON required")
-    validating.add_argument("csv", type=Path, nargs="?", default=DEFAULT_CSV)
+    validating.add_argument("csv", type=Path, help="CSV samples to validate")
     args = parser.parse_args()
     if args.command == "plan":
         try:

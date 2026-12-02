@@ -8,7 +8,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-from benchmark_data import DEFAULT_CSV, EXPERIMENTS, SOLVERS, solver_name, load, serial_comparisons, series_key, physics_key
+from benchmark_data import EXPERIMENTS, SOLVERS, solver_name, load, serial_comparisons, series_key, physics_key
 
 LABELS = {"serial": "Serial", "base": "xPU MPI (slabs)", "v1": "xPU MPI v1 (2D)",
           "cpu_v2": "CPU v2", "gpu_v2": "GPU v2", "v2": "xPU MPI v2 (optional)"}
@@ -72,7 +72,7 @@ def scaling_figure(rows, experiment, runtime=False):
         panel = (0, 0, physics_key(row)) if size else grid + (physics_key(row),)
         series = series_key(row) + (() if axis == "threads" or size else (row["threads"],))
         panels[panel][series].append(row)
-    fig, axes = plt.subplots(len(panels), 1, figsize=(8, 4.5 * len(panels)),
+    fig, axes = plt.subplots(len(panels), 1, figsize=(12, 4.5 * len(panels)),
                              constrained_layout=True, squeeze=False)
     try:
         for (panel, groups), ax in zip(sorted(panels.items()), axes[:, 0]):
@@ -150,7 +150,7 @@ def scaling_figure(rows, experiment, runtime=False):
                     ax.set_ylabel("Speedup relative to own 1-worker baseline")
                 ax.set_ylim(bottom=0)
             ax.grid(True, alpha=0.25)
-            ax.legend(fontsize=9, handlelength=3)
+            ax.legend(fontsize=8, handlelength=3, loc="upper left", bbox_to_anchor=(1.02, 1))
         fig.text(0.99, -0.025,
                  "Solver curves: solid = hiding OFF; dashed = hiding ON.\nMedian; shading: 25th–75th percentiles",
                  ha="right", va="top", fontsize=8)
@@ -218,7 +218,7 @@ def save_figure(fig, output, name, formats):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("csv", nargs="?", type=Path, default=DEFAULT_CSV)
+    parser.add_argument("csv", type=Path, help="CSV samples to plot; no archived dataset is selected automatically")
     parser.add_argument("--also", type=Path, nargs="+", default=[], help="Additional disjoint CSVs with the same protocol and placement policy")
     parser.add_argument("--plots", nargs="+", choices=PLOT_NAMES + tuple(ALIASES), default=["all"])
     parser.add_argument("--solvers", type=solver_name, nargs="+", choices=SOLVERS)

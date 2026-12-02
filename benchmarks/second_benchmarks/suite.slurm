@@ -16,14 +16,39 @@ set -euo pipefail
 cd "${SLURM_SUBMIT_DIR:-$PWD}"
 benchmark_python="${BENCHMARK_PYTHON:-python3}"
 planner=benchmarks/second_benchmarks/benchmark_data.py
+submission_args=("$@")
+benchmark_args=()
+output_dir=""
+while (( $# )); do
+    case "$1" in
+        --output-dir)
+            [[ $# -ge 2 && -n "${2:-}" && "${2:-}" != --* ]] || { echo "--output-dir requires a directory" >&2; exit 2; }
+            output_dir=$2
+            shift 2
+            ;;
+        --output-dir=*)
+            output_dir=${1#*=}
+            [[ -n "$output_dir" ]] || { echo "--output-dir requires a directory" >&2; exit 2; }
+            shift
+            ;;
+        *) benchmark_args+=("$1"); shift ;;
+    esac
+done
+set -- "${benchmark_args[@]}"
 # Both commands work before sbatch, without Slurm, Julia or previous results.
 for argument in "$@"; do
-    if [[ "$argument" == --help || "$argument" == -h || "$argument" == --dry-run ]]; then
+    if [[ "$argument" == --help || "$argument" == -h ]]; then
+        "$benchmark_python" "$planner" plan "$@"
+        printf '\nLauncher option: --output-dir PATH (new directory for this run)\n'
+        exit 0
+    elif [[ "$argument" == --dry-run ]]; then
         exec "$benchmark_python" "$planner" plan "$@"
     fi
 done
 : "${SLURM_JOB_ID:?Use sbatch, or --dry-run to inspect the plan locally}"
-out="benchmarks/second_benchmarks/results/${SLURM_JOB_ID}"
+campaign_name=${SLURM_JOB_NAME:-benchmark}
+campaign_name=${campaign_name//[^[:alnum:]_.-]/_}
+out=${output_dir:-benchmarks/second_benchmarks/results/runs/${campaign_name}-${SLURM_JOB_ID}}
 mkdir -p "$(dirname "$out")"
 mkdir "$out" # Refuse to overwrite an existing job, including after requeue.
 "$benchmark_python" "$planner" plan "$@" --out "$out/cases.tsv"
@@ -68,7 +93,7 @@ printf '%s\n' "$hardware_report"
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 LC_ALL=C
 {
     date -u
-    printf 'arguments:'; printf ' %q' "$@"; printf '\n'
+    printf 'arguments:'; printf ' %q' "${submission_args[@]}"; printf '\n'
     hostname
     printf 'Required node type: Daint GH200; required CPU: NVIDIA Grace ARM Neoverse-V2\n'
     printf '%s\n' "$hardware_report"

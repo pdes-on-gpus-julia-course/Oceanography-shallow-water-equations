@@ -1,6 +1,0 @@
-experiment,solver,ranks,threads,nx,ny,steps,warmup_steps,warmup_runs,repeats,sample,runtime_s,physical_time,hmin,volume_error,use_mpi,hide_communication,bw_x,bw_y,case,base_nx,base_ny,cfl,lx,ly,backend,gpus
-size,base,1,1,128,128,200,20,2,5,1,0.063991155,6.868872235303331,0.061320630304776406,2.220446049250313e-16,true,false,8,2,circular_dam_break,128,128,0.5,20.0,20.0,gpu,1
-size,base,1,1,128,128,200,20,2,5,2,0.064336968,6.868872235303331,0.061320630304776406,2.220446049250313e-16,true,false,8,2,circular_dam_break,128,128,0.5,20.0,20.0,gpu,1
-size,base,1,1,128,128,200,20,2,5,3,0.064138605,6.868872235303331,0.061320630304776406,2.220446049250313e-16,true,false,8,2,circular_dam_break,128,128,0.5,20.0,20.0,gpu,1
-size,base,1,1,128,128,200,20,2,5,4,0.064303913,6.868872235303331,0.061320630304776406,2.220446049250313e-16,true,false,8,2,circular_dam_break,128,128,0.5,20.0,20.0,gpu,1
-size,base,1,1,128,128,200,20,2,5,5,0.064370439,6.868872235303331,0.061320630304776406,2.220446049250313e-16,true,false,8,2,circular_dam_break,128,128,0.5,20.0,20.0,gpu,1
