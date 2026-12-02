@@ -1,0 +1,9 @@
+solver	experiment	nx	ny	ranks	threads	steps	warmup_steps	warmup_runs	repeats	use_mpi	hide_communication	bw_x	bw_y	case	base_nx	base_ny	cfl	lx	ly	backend	gpus	uenv	view
+cpu_v2	strong_threads	4096	4096	1	1	200	20	2	7	true	false	2	2	circular_dam_break	4096	4096	0.5	20.0	20.0	cpu	0	julia/26.3:v1	juliaup
+cpu_v2	strong_threads	4096	4096	1	2	200	20	2	7	true	false	2	2	circular_dam_break	4096	4096	0.5	20.0	20.0	cpu	0	julia/26.3:v1	juliaup
+cpu_v2	strong_threads	4096	4096	1	4	200	20	2	7	true	false	2	2	circular_dam_break	4096	4096	0.5	20.0	20.0	cpu	0	julia/26.3:v1	juliaup
+cpu_v2	strong_threads	4096	4096	1	8	200	20	2	7	true	false	2	2	circular_dam_break	4096	4096	0.5	20.0	20.0	cpu	0	julia/26.3:v1	juliaup
+cpu_v2	strong_threads	4096	4096	1	16	200	20	2	7	true	false	2	2	circular_dam_break	4096	4096	0.5	20.0	20.0	cpu	0	julia/26.3:v1	juliaup
+cpu_v2	strong_threads	4096	4096	1	32	200	20	2	7	true	false	2	2	circular_dam_break	4096	4096	0.5	20.0	20.0	cpu	0	julia/26.3:v1	juliaup
+cpu_v2	strong_threads	4096	4096	1	64	200	20	2	7	true	false	2	2	circular_dam_break	4096	4096	0.5	20.0	20.0	cpu	0	julia/26.3:v1	juliaup
+cpu_v2	strong_threads	4096	4096	1	72	200	20	2	7	true	false	2	2	circular_dam_break	4096	4096	0.5	20.0	20.0	cpu	0	julia/26.3:v1	juliaup
