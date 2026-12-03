@@ -1,2 +1,0 @@
-backend,ranks,threads,hidden,nx,ny,nt,total_s,timed_s,t_it_s,effective_accesses,A_eff_GB,T_eff_GBs,physical_time,volume_error
-Threads,2,1,false,512,512,100,6.504541338,1.458296497,0.01620329441111111,3411968,0.027295744,1.6845798951404873,0.7360595504548848,0.0

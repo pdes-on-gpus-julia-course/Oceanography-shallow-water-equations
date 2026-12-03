@@ -1,6 +1,6 @@
 # Shallow-water simulation
 
-Project for ETH Zürich's [PDE-on-GPU course](https://pde-on-gpu.vaw.ethz.ch/).
+Project for ETH ZÃ¼rich's [PDE-on-GPU course](https://pde-on-gpu.vaw.ethz.ch/).
 The model is 2D, with a staggered C-grid, upwind advection and explicit time stepping.
 Current solver versions:
 
@@ -84,7 +84,7 @@ GPU_v2 supports it on CUDA with multiple ranks. CPU_v2 and serial reject --gpu; 
 Add --stoker-full to any runner for the original 255-column, t=8 analytical
 validation, including relative L1 limits of 1% for depth and 3% for velocity,
 volume drift below 1e-10 and transverse velocity below 1e-12. The serial/no-MPI
-preset is 255×255; MPI rows are rounded as needed. The quick preset uses 128
+preset is 255Ã—255; MPI rows are rounded as needed. The quick preset uses 128
 columns and t=2. Regression grid flags do not change these analytical presets.
 --verbose prints Stoker progress. The analytical implementation remains shared
 with tests/stoker_validation.jl, which can also run standalone for diagnostics.
@@ -95,68 +95,28 @@ validate CUDA execution, asynchronous stream ordering or CUDA-aware MPI.
 
 ## Performance measurements
 
-Use [the current benchmark suite](benchmarks/second_benchmarks/README.md).
-It preserves size sweeps, strong/weak scaling, serial-relative speedups, repeated
-measurements and separate plotting. Solver selection is case-insensitive:
+Start with [the benchmark overview](benchmarks/second_benchmarks/README.md).
+The [scientific figure index](benchmarks/second_benchmarks/results/figures/README.md)
+contains six main figures and seven complementary analyses, as individual vector
+PDFs with embedded fonts and reproducible source statistics:
 
 ```bash
-# CPU comparison; these solvers are also the default with --backend cpu.
-sbatch --account=pde-on-gpu-2026 benchmarks/second_benchmarks/suite.slurm --backend cpu --solvers serial xpu xpu_v1 cpu_v2
-
-# GPU comparison, with serial CPU baselines.
-sbatch --account=pde-on-gpu-2026 --gpus-per-node=4 benchmarks/second_benchmarks/suite.slurm --backend gpu --solvers serial xpu xpu_v1 --experiments size strong_mpi weak_mpi --ranks 1 2 4 --serial-baseline
-
-# Optional old xPU_v2, only when requested.
-sbatch --account=pde-on-gpu-2026 benchmarks/second_benchmarks/suite.slurm --solvers xpu_v2
+python benchmarks/second_benchmarks/plot_results.py --replace
 ```
 
---backend cpu/gpu/both controls the xPU implementations. Serial and CPU_v2
-always use CPU; GPU_v2 always uses CUDA. Default solvers follow the selected
-backend; xPU_v2 and GPU_v2 require explicit selection. CUDA scaling uses one GPU per MPI rank; thread
-sweeps are omitted for CUDA. Multi-rank sweeps support both hiding modes.
-See the benchmark README for all selection flags, output paths and NUMA options.
+The selected GPU recheck confirms 3.25x strong speedup on four GPUs for base
+at 8192 squared, with about 81% efficiency and a 5.6-5.8% benefit from hiding.
+The retained weak-scaling campaign reaches about 90% efficiency on 16 GPUs
+with 4096 squared cells per GPU and hiding enabled. v1's slow one-GPU baseline
+is documented separately; its superlinear speedup is not attributed to a cause.
 
-Use `--output-dir PATH` to choose where a new run writes cases.tsv,
-metadata.txt and samples.csv. The automatic destination is
-benchmarks/second_benchmarks/results/runs/JOB_NAME-JOB_ID/. New CSVs include backend and GPU
-count, keeping CPU/CUDA series separate. The plotter also reads historical CPU
-CSVs and accepts --solvers and --backend filters. Plot separately on any PC:
-
-```bash
-python benchmarks/second_benchmarks/plot.py PATH_TO_RUN/samples.csv
-```
-
-The planner and launcher require no saved results. Plotting and CSV validation
-require explicit input paths. `final_campaign.sh` preserves the exact historical
-submission script; new benchmarks use `suite.slurm` with the desired flags.
-
-The saved final campaign is organized by experiment under
-[results/cpu](benchmarks/second_benchmarks/results/cpu/) and
-[results/gpu](benchmarks/second_benchmarks/results/gpu/).
-[Results and figure commands](benchmarks/second_benchmarks/results/README.md)
-cover local thread scaling, strong/weak MPI scaling, hybrid layouts and node placement.
-Measurement metadata, worker placement and diagnostics are consolidated in
-[provenance.md](benchmarks/second_benchmarks/results/provenance.md).
-GPU_v2 measurements remain available as experimental evidence; the main GPU
-figures compare base and v1. The original first benchmark campaign is preserved
-in [first_benchmarks](benchmarks/first_benchmarks/).
+Original CPU/GPU sample CSVs, both GPU recheck passes, logs, telemetry and the
+16 original Nsight reports remain directly accessible under
+[benchmark results](benchmarks/second_benchmarks/results/).
+[Running and reproducing benchmarks](benchmarks/second_benchmarks/docs/RUNNING.md)
+describes custom campaigns, the GPU diagnostic modes and optional report export.
 
 The simulation scripts remain independent: run_case.jl drives the loop,
 parameters.jl supplies defaults, initial_conditions.jl initializes fields and
 visualize.jl writes animations. See [the numerical method](firstversion/explanation.md)
 and [historical parallelization notes](PARALLELIZATION_CHANGES.md).
-
-Daint GPU results, calculated from [first_benchmarks/gpu](benchmarks/first_benchmarks/gpu/) and
-[first_benchmarks/gpu-large](benchmarks/first_benchmarks/gpu-large/), relative to one GPU at each size:
-
-| Global grid | Steps | Run | Speedup | Efficiency |
-| --- | ---: | --- | ---: | ---: |
-| 1024×1024 | 100 | 1 GPU | 1.0000× | 100.00% |
-| 1024×1024 | 100 | 4 GPUs, MPI | 0.5552× | 13.88% |
-| 1024×1024 | 100 | 4 GPUs, MPI + hiding | 0.4875× | 12.19% |
-| 8192×8192 | 300 | 1 GPU | 1.0000× | 100.00% |
-| 8192×8192 | 300 | 4 GPUs, MPI | 3.0447× | 76.12% |
-| 8192×8192 | 300 | 4 GPUs, MPI + hiding | 3.3298× | 83.25% |
-
-These GPU measurements concern the original xPU implementation; they do not
-validate or benchmark the new GPU_v2 implementation.

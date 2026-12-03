@@ -1,0 +1,4 @@
+severity,reports,message
+2,16,Installed CUDA driver version (13.2) is not supported by this build of Nsight Systems. CUDA trace will be collected using libraries for driver version 12.9
+2,16,Not all NVTX events might have been collected.
+2,16,Not all CUDA events might have been collected.

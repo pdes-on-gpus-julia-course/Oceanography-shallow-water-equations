@@ -29,19 +29,19 @@ case "$mode" in
         export SWE_TRACE_GPU=0 SWE_PASSES=2
         selection=(--solvers xpu xpu_v1 --experiments size strong_mpi --nx 8192
                    --strong-nx 8192 --ranks 1 2 4 --hide-communication both --repeats 7)
-        parent=benchmarks/second_benchmarks/results/gpu_recheck
+        parent=benchmarks/second_benchmarks/results/runs/timings
         ;;
     profiles)
         export SWE_TRACE_GPU=1 SWE_PASSES=1
         selection=(--solvers xpu --experiments strong_mpi --strong-nx 1024 8192
                    --ranks 4 --hide-communication both --repeats 4)
-        parent=benchmarks/second_benchmarks/results/gpu_profiles
+        parent=benchmarks/second_benchmarks/results/runs/profiles
         ;;
     profile-check)
         export SWE_TRACE_GPU=1 SWE_PASSES=1
         selection=(--solvers xpu --experiments strong_mpi --strong-nx 1024
                    --ranks 4 --hide-communication off --repeats 4)
-        parent=benchmarks/second_benchmarks/results/gpu_profile_checks
+        parent=benchmarks/second_benchmarks/results/runs/profile-check
         ;;
     *) echo "Usage: gpu_recheck.slurm timings|profile-check|profiles [--dry-run]" >&2; exit 2 ;;
 esac

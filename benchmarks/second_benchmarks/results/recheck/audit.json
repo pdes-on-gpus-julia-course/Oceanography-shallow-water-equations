@@ -1,0 +1,54 @@
+{
+  "pass-01": {
+    "samples": 84,
+    "max_volume_drift": 2.220446049250313e-16,
+    "min_final_depth": 3.7252889106831333e-07
+  },
+  "pass-02": {
+    "samples": 84,
+    "max_volume_drift": 2.220446049250313e-16,
+    "min_final_depth": 3.7252889106831333e-07
+  },
+  "historical": {
+    "samples": 1281,
+    "max_volume_drift": 3.3306690738754696e-16,
+    "min_final_depth": 9.313224880180826e-08
+  },
+  "timing_markers": {
+    "complete": false,
+    "running": true
+  },
+  "source_hashes_match_after_LF_normalization": {
+    "src/cpu_halo_overlap.jl": true,
+    "src/ShallowWater2D.jl": true,
+    "src/ShallowWater2D_CPU_v2.jl": true,
+    "src/ShallowWater2D_GPU_v2.jl": true,
+    "src/ShallowWater2D_xPU_MPI.jl": true,
+    "src/ShallowWater2D_xPU_MPI_v1.jl": true,
+    "src/ShallowWater2D_xPU_MPI_v2.jl": true,
+    "scripts/parameters.jl": true,
+    "scripts/initial_conditions.jl": true,
+    "scripts/gpu_device.jl": true,
+    "benchmarks/second_benchmarks/benchmark.jl": true,
+    "benchmarks/second_benchmarks/benchmark_data.py": true,
+    "benchmarks/second_benchmarks/suite.slurm": false,
+    "benchmarks/second_benchmarks/bind_numa.py": true,
+    "benchmarks/second_benchmarks/gpu_diagnostics.sh": true,
+    "benchmarks/second_benchmarks/gpu_recheck.slurm": false,
+    "Project.toml": true,
+    "Manifest.toml": false
+  },
+  "timing_log": {
+    "first_pass_finished": true,
+    "second_pass_finished": true,
+    "empty_stderr": true
+  },
+  "trace_checks": {
+    "reports": 16,
+    "expected_kernel_counts": true,
+    "allreduce_calls_per_rank": 200,
+    "warning": "All reports warn about driver 13.2 / tracing 12.9 compatibility and possibly missing events."
+  },
+  "retained_evidence": "results/recheck/pass-01.csv, pass-02.csv, metadata.txt, run.out, telemetry/; original marker state recorded in timing_markers",
+  "completion_note": "Both CSVs contain 84 valid samples; run.out finishes both passes; Slurm completion 0:0 was supplied by the user. The source directory retained RUNNING after a checkout update during the job. Its marker state is recorded above; no COMPLETE marker was manufactured."
+}

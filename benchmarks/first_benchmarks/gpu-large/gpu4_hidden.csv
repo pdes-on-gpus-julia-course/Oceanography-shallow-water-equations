@@ -1,2 +1,0 @@
-backend,ranks,threads,hidden,nx,ny,nt,total_s,timed_s,t_it_s,effective_accesses,A_eff_GB,T_eff_GBs,physical_time,volume_error
-CUDA,4,1,true,8192,8192,300,4.650098661,0.69040418,0.0023807040689655173,872480768,6.979846144,2931.8411452259747,0.13687750754257996,-1.1102230246251565e-16

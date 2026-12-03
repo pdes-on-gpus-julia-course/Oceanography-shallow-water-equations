@@ -3,11 +3,14 @@ import argparse
 import csv
 import math
 from pathlib import Path
+import sys
 
 import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from plot_style import DEFAULT_FORMATS, configure_style, new_figure, save_figure
 
 
 def read_csv(path):
@@ -53,13 +56,11 @@ def title(row):
 
 
 def save(fig, output, name, formats):
-    for extension in formats:
-        fig.savefig(output / (name + "." + extension), dpi=180, bbox_inches="tight")
-    plt.close(fig)
+    save_figure(fig, output, name, formats)
 
 
 def profile_figure(directory, rows, field):
-    fig, ax = plt.subplots(figsize=(9, 4.8), constrained_layout=True)
+    fig, ax = new_figure()
     dense = read_csv(directory / ("exact_{}.csv".format(field)))
     colors = plt.get_cmap("viridis")
     for index, row in enumerate(rows):
@@ -82,28 +83,31 @@ def profile_figure(directory, rows, field):
 
 
 def convergence_figure(rows):
-    fig, axes = plt.subplots(1, 2, figsize=(10, 4.4), constrained_layout=True)
+    fig, axes = new_figure(ncols=2)
     dx = numbers(rows, "dx")
     for ax, variable, symbol in zip(axes, ("h", "u"), ("h", "u")):
         error = numbers(rows, "l1_" + variable)
         ax.loglog(dx, error, "o-", label="Measured L1 error")
         ax.loglog(dx, [error[-1] * x / dx[-1] for x in dx], "k--", alpha=0.65,
-                  label="O(dx) guide (anchored at finest grid)")
+                  label="O(dx) reference")
         ax.set(xlabel="Grid spacing dx", ylabel="L1 error in " + symbol)
         ax.grid(which="both", alpha=0.25)
+        ax.set_xticks(dx)
+        ax.set_xticklabels(["{:.3g}".format(x) for x in dx], rotation=30)
+        ax.minorticks_off()
         ax.legend(fontsize=8)
-    fig.suptitle(title(rows[0]) + "\nDiscrete L1 norms; reference sampled at centres/faces")
+    fig.suptitle(title(rows[0]), fontsize=11)
     return fig
 
 
 def order_figure(rows):
-    fig, ax = plt.subplots(figsize=(7, 4.4), constrained_layout=True)
+    fig, ax = new_figure()
     for variable, label in (("h", "Depth h"), ("u", "Velocity u")):
         valid = [r for r in rows if math.isfinite(float(r["order_l1_" + variable]))]
         ax.plot([int(r["nx"]) for r in valid], numbers(valid, "order_l1_" + variable), "o-", label=label)
     ax.axhline(1, color="0.5", linestyle="--", label="p=1 guide")
     ax.set(xlabel="Finer nx in each consecutive grid pair", ylabel="Observed order p",
-           title="p = log(E_coarse/E_fine) / log(dx_coarse/dx_fine)")
+           title="Observed L1 convergence")
     ax.set_xscale("log", base=2)
     ax.set_xticks([int(r["nx"]) for r in rows])
     ax.set_xticklabels([r["nx"] for r in rows])
@@ -113,7 +117,7 @@ def order_figure(rows):
 
 
 def bore_figure(rows):
-    fig, ax = plt.subplots(figsize=(7, 4.4), constrained_layout=True)
+    fig, ax = new_figure()
     valid = [r for r in rows if math.isfinite(float(r["bore_abs_error"]))]
     if valid:
         # A linear error axis also displays an exactly zero position error.
@@ -148,13 +152,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("run", type=Path, help="Completed run directory containing summary.csv")
     parser.add_argument("--out", type=Path, help="New figure directory (default: RUN/figures)")
-    parser.add_argument("--formats", nargs="+", choices=("png", "pdf", "svg"), default=["png", "pdf"])
+    parser.add_argument("--formats", nargs="+", choices=("png", "pdf", "svg"), default=list(DEFAULT_FORMATS))
+    parser.add_argument("--replace", action="store_true", help="Replace selected figure files in an existing output directory")
     args = parser.parse_args()
     try:
         rows = load_run(args.run)
         output = args.out or args.run / "figures"
-        output.mkdir(parents=True, exist_ok=False)
-        plt.rcParams.update({"font.size": 11})
+        output.mkdir(parents=True, exist_ok=args.replace)
+        configure_style()
         for field in ("depth", "velocity"):
             save(profile_figure(args.run, rows, field), output, "profiles_" + field, args.formats)
         save(convergence_figure(rows), output, "l1_convergence", args.formats)

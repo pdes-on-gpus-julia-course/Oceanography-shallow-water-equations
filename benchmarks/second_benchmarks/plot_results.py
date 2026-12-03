@@ -1,105 +1,84 @@
-"""Rebuild the figures for the retained final campaign from its original samples."""
+"""Build a reproducible figure collection from a declarative dataset/plot manifest.
+
+All rendering and statistics use plot.py; this entry point contains no
+presentation-specific plotting code. Paths in a configuration are relative
+to that configuration, so users can supply their own collection.
+"""
 import argparse
+import hashlib
+import json
 from pathlib import Path
+import re
 
-import matplotlib.pyplot as plt
-
-from benchmark_data import load
-from plot import COLORS, LABELS, save_figure, scaling_figure, serial_speedup_figure
-
-ROOT = Path(__file__).resolve().parent / "results"
+from plot import dataset, render, select, reproducibility_metadata
+from plot_style import DEFAULT_FORMATS
 
 
-def read_dataset(name, include_experimental):
-    rows = load(ROOT / name / "samples.csv")
-    return rows if include_experimental else [r for r in rows if r["solver"] != "gpu_v2"]
-
-
-def resource_figure(points, xlabel, title):
-    """Compare resource layouts at fixed grids without normalizing their times."""
-    grids = sorted({(r["nx"], r["ny"]) for _, r in points})
-    fig, axes = plt.subplots(len(grids), 1, figsize=(12, 4.5 * len(grids)), squeeze=False)
-    fig.subplots_adjust(left=0.09, right=0.73, hspace=0.45, bottom=0.08, top=0.94)
-    for grid, ax in zip(grids, axes[:, 0]):
-        for solver in ("base", "v1", "cpu_v2", "gpu_v2"):
-            for hidden in (False, True):
-                rows = sorted((x, r) for x, r in points
-                              if (r["nx"], r["ny"]) == grid
-                              and r["solver"] == solver and r["hide_communication"] == hidden)
-                if not rows:
-                    continue
-                x = [x for x, _ in rows]
-                ax.plot(x, [r["median_s"] for _, r in rows], marker="o",
-                        linestyle="--" if hidden else "-", color=COLORS[solver],
-                        label=LABELS[solver] + (" / hiding ON" if hidden else " / hiding OFF"))
-                ax.fill_between(x, [r["q25_s"] for _, r in rows],
-                                [r["q75_s"] for _, r in rows], color=COLORS[solver], alpha=0.15)
-        ticks = sorted({x for x, _ in points})
-        ax.set_xticks(ticks)
-        ax.set_xlabel(xlabel)
-        ax.set_ylabel("Runtime of 200 steps [s]")
-        ax.set_title("{} / {} x {} cells".format(title, *grid))
-        ax.set_ylim(bottom=0)
-        ax.grid(True, alpha=0.25)
-        ax.legend(fontsize=8, loc="upper left", bbox_to_anchor=(1.02, 1))
-    fig.text(0.09, 0.01, "Median; shading: 25th-75th percentiles. Lines are visual guides.", fontsize=8)
-    return fig
+def build(config_path, output, groups=None, selected=None, formats=DEFAULT_FORMATS, replace=False):
+    config_path=Path(config_path).resolve()
+    config=json.loads(config_path.read_text(encoding='utf-8-sig'))
+    if config.get('version')!=1:raise ValueError('Unsupported figure collection version')
+    base=config_path.parent;cache={};entries=[];ids=set()
+    recipes=config['figures']
+    unknown=set(selected or [])-{r['id'] for r in recipes}
+    if unknown:raise ValueError('Unknown figure IDs: '+', '.join(sorted(unknown)))
+    for recipe in recipes:
+        name=recipe['id']
+        if name in ids or not re.fullmatch('[a-z0-9_]+',name):raise ValueError('Invalid or repeated figure ID '+name)
+        ids.add(name)
+        if groups and recipe.get('group','analysis') not in groups:continue
+        if selected and name not in selected:continue
+        rows=[]
+        for key in recipe.get('datasets',[]):
+            if key not in cache:
+                spec=config['datasets'][key]
+                cache[key]=dataset(spec.get('label',key),base/spec['path'],spec.get('nodes'))
+            rows+=cache[key]
+        chosen=select(rows,recipe.get('filters',{}))
+        destination=Path(output)/recipe.get('group','analysis')
+        metadata=render(chosen,[recipe['plot']],destination,formats,replace,references=rows,
+                        timeline=base/recipe['timeline'] if recipe.get('timeline') else None,
+                        grids=recipe.get('filters',{}).get('grids'),single_name=name)
+        for info in metadata:
+            info.update(id=name,question=recipe['question'],note=recipe.get('note',''),filters=recipe.get('filters',{}))
+            info['files']=[recipe.get('group','analysis')+'/'+p for p in info['files']]
+            entries.append(info)
+    if not entries:raise ValueError('No collection figures selected')
+    output=Path(output);output.mkdir(parents=True,exist_ok=True)
+    reproducibility=reproducibility_metadata()
+    reproducibility['code_sha256'][Path(__file__).name]=hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
+    (output/'figures.json').write_text(json.dumps(dict(config=str(config_path),config_sha256=hashlib.sha256(config_path.read_bytes()).hexdigest(),reproducibility=reproducibility,figures=entries),indent=2)+'\n',encoding='utf8')
+    lines=['# Benchmark figures','','Each file is an individual vector PDF by default. Source paths, SHA-256 hashes,',
+           'selectors and plotted summary statistics are in `figures.json`. No datasets or',
+           'independent passes are pooled. The default page size is 7.2 x 4.5 inches.','',
+           '| Figure | Scientific question | Interpretation |','| --- | --- | --- |']
+    for info in entries:
+        link=next((p for p in info['files'] if p.endswith('.pdf')),info['files'][0])
+        lines.append('| [{}]({}) | {} | {} |'.format(info['id'],link,info['question'],info['note']))
+    lines+=['','Runtime is the median of measured repetitions; bands show inclusive IQRs.',
+            'Normalized bands hold the measured reference median fixed. Hiding bands use',
+            'OFF/ON IQR corner bounds. These are descriptive ranges, not confidence intervals.',
+            'One-worker points on hiding-ON curves use the measured hiding-OFF reference.',
+            'Cell-update throughput includes the whole timed timestep. No memory-traffic or',
+            'floating-point operation measurements exist to justify GB/s or FLOP/s plots.',
+            'Nsight traces are qualitative concurrency evidence; profiled durations are',
+            'excluded from production speedups.']
+    (output/'README.md').write_text('\n'.join(lines)+'\n',encoding='utf8')
+    return entries
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--out", type=Path, default=ROOT / "figures")
-    parser.add_argument("--formats", nargs="+", choices=("png", "pdf", "svg"), default=["png", "pdf"])
-    parser.add_argument("--include-experimental", action="store_true")
-    parser.add_argument("--replace", action="store_true")
-    args = parser.parse_args()
-    plt.rcParams.update({"font.size": 11, "figure.dpi": 150})
-    read = lambda name: read_dataset(name, args.include_experimental)
-    cpu = read("cpu/scaling")
-    local = [r for r in cpu if r["experiment"] in ("size", "strong_threads", "weak_threads")]
-    serial = [r for r in local if r["solver"] == "serial"]
-    tasks = [
-        ("cpu_local", local, ("size", "strong_threads", "weak_threads", "strong_threads_runtime",
-                              "weak_threads_runtime", "serial_speedup_threads")),
-        ("cpu_mpi", [r for r in cpu if r["experiment"] == "strong_mpi"] + serial,
-         ("strong_mpi", "strong_mpi_runtime", "serial_speedup_mpi")),
-        ("cpu_weak", [r for r in cpu if r["experiment"] == "weak_mpi"], ("weak_mpi", "weak_mpi_runtime")),
-        ("gpu", read("gpu/scaling") + serial,
-         ("size", "strong_mpi", "weak_mpi", "strong_mpi_runtime", "weak_mpi_runtime", "serial_speedup_mpi")),
-    ]
-    outputs = [(group, name) for group, _, names in tasks for name in names]
-    outputs += [("cpu_hybrid", "runtime"), ("cpu_placement", "runtime"), ("gpu_placement", "runtime")]
-    for group, name in outputs:
-        for extension in args.formats:
-            target = args.out / group / (name + "." + extension)
-            if target.exists() and not args.replace:
-                parser.error("Output exists; use --replace: {}".format(target))
-    for group, rows, names in tasks:
-        dest = args.out / group
-        dest.mkdir(parents=True, exist_ok=True)
-        for name in names:
-            if name.startswith("serial_speedup"):
-                fig = serial_speedup_figure(rows, name.rsplit("_", 1)[1])
-            else:
-                runtime = name.endswith("_runtime")
-                fig = scaling_figure(rows, name[:-8] if runtime else name, runtime)
-            save_figure(fig, dest, name, args.formats)
-    hybrid = [(r["threads"], r) for r in read("cpu/hybrid")]
-    fig = resource_figure(hybrid, "Threads per MPI rank (288 total CPU cores)", "CPU hybrid layouts")
-    dest = args.out / "cpu_hybrid"
-    dest.mkdir(parents=True, exist_ok=True)
-    save_figure(fig, dest, "runtime", args.formats)
-    for backend in ("cpu", "gpu"):
-        points = []
-        for nodes, name in ((1, "one_node"), (2, "two_nodes"), (4, "four_nodes")):
-            points.extend((nodes, r) for r in read(backend + "/placement/" + name))
-        title = backend.upper() + " node placement / 4 total ranks"
-        fig = resource_figure(points, "Compute nodes", title)
-        dest = args.out / (backend + "_placement")
-        dest.mkdir(parents=True, exist_ok=True)
-        save_figure(fig, dest, "runtime", args.formats)
-    print("Saved {} figures in {}".format(len(outputs), args.out))
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--config',type=Path,default=Path(__file__).with_name('figures.json'))
+    parser.add_argument('--out',type=Path,default=Path(__file__).resolve().parent/'results/figures')
+    parser.add_argument('--group',nargs='+',choices=('core','analysis'))
+    parser.add_argument('--select',nargs='+',metavar='FIGURE_ID')
+    parser.add_argument('--formats',nargs='+',choices=('pdf','png','svg'),default=list(DEFAULT_FORMATS))
+    parser.add_argument('--replace',action='store_true')
+    args=parser.parse_args()
+    try:
+        entries=build(args.config,args.out,args.group,args.select,args.formats,args.replace)
+        print('Saved {} figures in {}'.format(len(entries),args.out))
+    except (ValueError,OSError,KeyError) as error:parser.exit(1,'Error: {}\n'.format(error))
 
-
-if __name__ == "__main__":
-    main()
+if __name__=='__main__':main()

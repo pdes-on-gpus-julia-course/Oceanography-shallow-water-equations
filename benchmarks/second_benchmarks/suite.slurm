@@ -19,8 +19,24 @@ planner=benchmarks/second_benchmarks/benchmark_data.py
 submission_args=("$@")
 benchmark_args=()
 output_dir=""
+make_plots=true
+plot_types=(all)
+plot_formats=(pdf)
 while (( $# )); do
     case "$1" in
+        --no-plots) make_plots=false; shift ;;
+        --plots|--plot-formats)
+            option=$1
+            shift
+            values=()
+            while (( $# )) && [[ $1 != --* ]]; do values+=("$1"); shift; done
+            (( ${#values[@]} > 0 )) || { echo "$option requires values" >&2; exit 2; }
+            if [[ $option == --plots ]]; then
+                plot_types=("${values[@]}"); make_plots=true
+            else
+                plot_formats=("${values[@]}")
+            fi
+            ;;
         --output-dir)
             [[ $# -ge 2 && -n "${2:-}" && "${2:-}" != --* ]] || { echo "--output-dir requires a directory" >&2; exit 2; }
             output_dir=$2
@@ -40,6 +56,7 @@ for argument in "$@"; do
     if [[ "$argument" == --help || "$argument" == -h ]]; then
         "$benchmark_python" "$planner" plan "$@"
         printf '\nLauncher option: --output-dir PATH (new directory for this run)\n'
+        printf 'Plotting: --plots TYPE ... (default all); --plot-formats pdf|png|svg ... (default pdf); --no-plots\n'
         exit 0
     elif [[ "$argument" == --dry-run ]]; then
         exec "$benchmark_python" "$planner" plan "$@"
@@ -54,6 +71,9 @@ out=${output_dir:-benchmarks/second_benchmarks/results/runs/${campaign_name}-${S
 mkdir -p "$(dirname "$out")"
 mkdir "$out" # Refuse to overwrite an existing job, including after requeue.
 "$benchmark_python" "$planner" plan "$@" --out "$out/cases.tsv"
+if [[ $make_plots == true && ${SWE_TRACE_GPU:-0} != 1 ]]; then
+    "$benchmark_python" benchmarks/second_benchmarks/plot.py --check-only --plots "${plot_types[@]}" --formats "${plot_formats[@]}"
+fi
 sample_name=samples.csv
 if [[ ${SWE_TRACE_GPU:-0} == 1 ]]; then
     sample_name=profiled_samples.csv
@@ -107,14 +127,19 @@ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 LC_ALL=C
     if command -v lscpu >/dev/null; then lscpu; fi
     echo "Placement cap per node: ${SWE_RANKS_PER_NODE:-auto}; fixed nodes: ${SWE_FIXED_NODES:-auto}; NUMA binding: ${SWE_NUMA:-0}"
     echo "Passes: $passes (even passes reverse the plan); GPU diagnostics: ${SWE_GPU_DIAGNOSTICS:-0}; trace: ${SWE_TRACE_GPU:-0}; profile sample: ${SWE_PROFILE_SAMPLE:-1}"
+    printf 'Automatic plots: %s; types: %s; formats: %s\n' "$make_plots" "${plot_types[*]}" "${plot_formats[*]}"
+    if [[ $make_plots == true && ${SWE_TRACE_GPU:-0} != 1 ]]; then
+        "$benchmark_python" -c 'import platform, matplotlib; print("Plotting: Python", platform.python_version(), "Matplotlib", matplotlib.__version__)'
+    fi
     git rev-parse HEAD || true
     git status --short || true
     scontrol show job "$SLURM_JOB_ID"
     sha256sum src/cpu_halo_overlap.jl src/ShallowWater2D*.jl scripts/parameters.jl scripts/initial_conditions.jl scripts/gpu_device.jl \
         benchmarks/second_benchmarks/benchmark.jl "$planner" \
-        benchmarks/second_benchmarks/suite.slurm benchmarks/second_benchmarks/bind_numa.py \
-        benchmarks/second_benchmarks/gpu_diagnostics.sh benchmarks/second_benchmarks/gpu_recheck.slurm \
-        benchmarks/second_benchmarks/profile_gpu.sh Project.toml
+        benchmarks/second_benchmarks/suite.slurm benchmarks/second_benchmarks/tools/bind_numa.py \
+        benchmarks/second_benchmarks/tools/gpu_diagnostics.sh benchmarks/second_benchmarks/gpu_recheck.slurm \
+        benchmarks/second_benchmarks/tools/profile_gpu.sh benchmarks/second_benchmarks/plot.py \
+        scripts/plot_style.py Project.toml
     if [[ -f Manifest.toml ]]; then sha256sum Manifest.toml; fi
 } > "$out/metadata.txt"
 
@@ -170,7 +195,7 @@ while IFS=$'\t' read -r -u 3 solver experiment nx ny ranks threads \
             done
         fi
         (( slot >= threads )) || { echo "Too many threads for one Grace socket"; exit 1; }
-        wrapper=("$benchmark_python" benchmarks/second_benchmarks/bind_numa.py "$threads")
+        wrapper=("$benchmark_python" benchmarks/second_benchmarks/tools/bind_numa.py "$threads")
     fi
     if [[ -n ${SWE_RANKS_PER_NODE:-} ]]; then
         nodes=$(( (ranks + SWE_RANKS_PER_NODE - 1) / SWE_RANKS_PER_NODE ))
@@ -183,11 +208,11 @@ while IFS=$'\t' read -r -u 3 solver experiment nx ny ranks threads \
     profiler=()
     diagnostics=()
     if [[ ${SWE_GPU_DIAGNOSTICS:-0} == 1 && $backend == gpu ]]; then
-        diagnostics=(bash benchmarks/second_benchmarks/gpu_diagnostics.sh "$pass_out/gpu-case-$((completed+1))")
+        diagnostics=(bash benchmarks/second_benchmarks/tools/gpu_diagnostics.sh "$pass_out/gpu-case-$((completed+1))")
     fi
     if [[ ${SWE_TRACE_GPU:-0} == 1 ]]; then
         [[ $backend == gpu ]] || { echo "CUDA tracing needs a GPU case"; exit 1; }
-        profiler=(bash benchmarks/second_benchmarks/profile_gpu.sh "$pass_out/trace-$((completed+1))")
+        profiler=(bash benchmarks/second_benchmarks/tools/profile_gpu.sh "$pass_out/trace-$((completed+1))")
     fi
     srun --kill-on-bad-exit=1 --input=none --uenv="$uenv" --view="$view" --exact \
         "${node_options[@]}" --distribution=block:block \
@@ -206,10 +231,19 @@ while IFS=$'\t' read -r -u 3 solver experiment nx ny ranks threads \
 done 3< "$pass_out/cases.tsv"
 (( completed == planned )) || { echo "Incomplete launch: $completed/$planned" >&2; exit 1; }
 "$benchmark_python" "$planner" validate "$pass_out/$sample_name"
+date -u > "$pass_out/MEASUREMENTS_COMPLETE"
+if [[ $make_plots == true && ${SWE_TRACE_GPU:-0} != 1 ]]; then
+    "$benchmark_python" benchmarks/second_benchmarks/plot.py "$pass_out/$sample_name" \
+        --plots "${plot_types[@]}" --formats "${plot_formats[@]}" --out "$pass_out/figures"
+fi
 echo "Completed pass $pass/$passes: $completed/$planned configurations"
 echo "Samples: $pass_out/$sample_name"
 if [[ ${SWE_TRACE_GPU:-0} != 1 ]]; then
-    echo "Plot separately: python3 benchmarks/second_benchmarks/plot.py $pass_out/$sample_name"
+    if [[ $make_plots == true ]]; then
+        echo "Figures: $pass_out/figures"
+    else
+        echo "Regenerate: python3 benchmarks/second_benchmarks/plot.py $pass_out/$sample_name"
+    fi
 fi
 done
 rm "$out/RUNNING"

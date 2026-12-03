@@ -113,11 +113,12 @@ Use a Python environment with the repository's `requirements.txt` (Matplotlib
 appropriate interactive CPU allocation if your site policy requires one.
 
 ```bash
-python3 numerical_validation/plot.py numerical_validation/results/stoker_serial
-python3 numerical_validation/plot.py numerical_validation/results/stoker_v1_gpu
+python3 numerical_validation/plot.py numerical_validation/results/stoker_serial --replace
+python3 numerical_validation/plot.py numerical_validation/results/stoker_v1_gpu --replace
 ```
 
-Figures are PNG and PDF by default. Use `--formats png pdf svg` for all three,
+Figures are individual vector PDFs by default, with embedded fonts and the shared
+7.2 x 4.5 inch scientific style. Use `--formats png pdf svg` for all three,
 or `--out NEW_DIRECTORY` to regenerate without overwriting existing figures.
 The plotter requires a `COMPLETE` marker, so a failed/unfinished simulation is
 not silently treated as a completed study.
