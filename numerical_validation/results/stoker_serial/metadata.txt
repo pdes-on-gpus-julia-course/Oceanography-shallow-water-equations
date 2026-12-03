@@ -1,0 +1,25 @@
+Created UTC: 2026-12-03T09:24:01.600
+Julia: 1.12.7; CPU: neoverse-v2; threads/rank: 1; ranks: 1
+Options: (solver = "serial", backend = "cpu", nx = [128, 256, 512, 1024], ny = nothing, time = 8.0, cfl = 0.5, mpi = false, hide = false, output = "numerical_validation/results/stoker_serial")
+Arguments: ["--solver", "serial", "--backend", "cpu", "--no-mpi", "--nx", "128", "256", "512", "1024", "--time", "8", "--output-dir", "numerical_validation/results/stoker_serial"]
+SLURM_JOB_ID=5519758
+SLURM_JOB_NODELIST=nid005992
+SLURM_CPUS_PER_TASK=1
+SLURM_NTASKS=1
+CUDA_VISIBLE_DEVICES=unset
+MPICH_GPU_SUPPORT_ENABLED=1
+IGG_CUDAAWARE_MPI=unset
+Git SHA: ab542ed014438b1e76818bedc2c7cb1874a6239c
+Git status:
+?? swe_cpu.5519758.err
+?? swe_cpu.5519758.out
+02f672e130573c06fbce31560c88cba817c93892511b2d9fae88a3ae6dc8aedd  src/ShallowWater2D.jl
+f6fcb7851d29811bee952b5e1f2bee66ed3159a78553b4e9913ca2ac0c4a4182  src/cpu_halo_overlap.jl
+b799cff57876126bb039d13b99a4a5d53b2ddc1e9c10809728065f03bf5249af  scripts/gpu_device.jl
+794ba0e963fa7306bf49b377382e18235c1966d99ffe8b6f2e5a91f20cf1c504  scripts/parameters.jl
+b7d6dc195ae4c005a0e7acb8eaf5a66104d12135269cd164ec82ed3d3493c699  scripts/initial_conditions.jl
+569df79b5dc07725bb78c56bcc8358b4a12b9f9a4e81e9848d38c757f2c0ff2e  tests/stoker_validation.jl
+58d7e9973907a8d3cf1b2eb87b7097f7d0cd3d0ecdb4de2333ac2293bb17fddd  Project.toml
+92f327bca86949269a4e2d1e53cf48037dc9427009a74bf2e6f9a2f11778e4d7  Manifest.toml
+7f4241f8bfdcc9d99037c4199c2a776a12c76189ef9b643c85053565b8a9944b  numerical_validation/stoker_convergence.jl
+a406d6b7b39d3290a5e71c19b09391cc4ecdcd0a4083e00470a73ababacdda9d  numerical_validation/plot.py

@@ -1,0 +1,68 @@
+Created UTC: 2026-12-03T09:24:55.324
+Julia: 1.12.7; CPU: neoverse-v2; threads/rank: 1; ranks: 1
+Options: (solver = "v1", backend = "gpu", nx = [128, 256, 512, 1024], ny = nothing, time = 8.0, cfl = 0.5, mpi = false, hide = false, output = "numerical_validation/results/stoker_v1_gpu")
+Arguments: ["--solver", "xpu_v1", "--backend", "gpu", "--no-mpi", "--nx", "128", "256", "512", "1024", "--time", "8", "--output-dir", "numerical_validation/results/stoker_v1_gpu"]
+SLURM_JOB_ID=5519761
+SLURM_JOB_NODELIST=nid005910
+SLURM_CPUS_PER_TASK=1
+SLURM_NTASKS=1
+CUDA_VISIBLE_DEVICES=0
+MPICH_GPU_SUPPORT_ENABLED=1
+IGG_CUDAAWARE_MPI=unset
+Git SHA: ab542ed014438b1e76818bedc2c7cb1874a6239c
+Git status:
+?? swe_cpu.5519758.err
+?? swe_cpu.5519758.out
+?? swe_gpu.5519761.err
+?? swe_gpu.5519761.out
+8912c648263b22c87accf9cd3db7bf0ba418c22542e42337054ef4c610e6844f  src/ShallowWater2D_xPU_MPI_v1.jl
+02f672e130573c06fbce31560c88cba817c93892511b2d9fae88a3ae6dc8aedd  src/ShallowWater2D.jl
+f6fcb7851d29811bee952b5e1f2bee66ed3159a78553b4e9913ca2ac0c4a4182  src/cpu_halo_overlap.jl
+b799cff57876126bb039d13b99a4a5d53b2ddc1e9c10809728065f03bf5249af  scripts/gpu_device.jl
+794ba0e963fa7306bf49b377382e18235c1966d99ffe8b6f2e5a91f20cf1c504  scripts/parameters.jl
+b7d6dc195ae4c005a0e7acb8eaf5a66104d12135269cd164ec82ed3d3493c699  scripts/initial_conditions.jl
+569df79b5dc07725bb78c56bcc8358b4a12b9f9a4e81e9848d38c757f2c0ff2e  tests/stoker_validation.jl
+58d7e9973907a8d3cf1b2eb87b7097f7d0cd3d0ecdb4de2333ac2293bb17fddd  Project.toml
+92f327bca86949269a4e2d1e53cf48037dc9427009a74bf2e6f9a2f11778e4d7  Manifest.toml
+7f4241f8bfdcc9d99037c4199c2a776a12c76189ef9b643c85053565b8a9944b  numerical_validation/stoker_convergence.jl
+a406d6b7b39d3290a5e71c19b09391cc4ecdcd0a4083e00470a73ababacdda9d  numerical_validation/plot.py
+CUDA toolchain: 
+- runtime 12.9.0, local installation
+- driver 595.91.7 for CUDA 13.2
+- compiler 12.9.86, local installation
+
+CUDA libraries: 
+- cuBLAS: 12.9.1
+- cuSPARSE: 12.5.10
+- cuSOLVER: 11.7.5
+- cuFFT: 11.4.1
+- cuRAND: 10.3.10
+- CUPTI: 2025.2.1 (API 12.9.1)
+- NVML: 13.0.0+595.91.7
+
+Julia packages: 
+- CUDACore: 6.5.1
+- GPUArrays: 12.2.0
+- GPUCompiler: 2.22.0
+- KernelInterface: 0.4.6
+- CUDA_Driver_jll: 13.5.0+0
+- CUDA_Compiler_jll: 0.6.4+0
+- CUDA_Runtime_jll: 0.25.0+3
+- CUDA_Runtime_Discovery: 2.1.1
+- NVPTX_LLVM_Backend_jll: 23.1.2+2
+- KernelAbstractions: 0.10.7
+
+Toolchain:
+- Julia: 1.12.7
+- LLVM: 18.1.7
+
+Environment:
+- JULIA_CUDA_MEMORY_POOL: none
+
+Preferences:
+- CUDA_Runtime_jll.version: 12.9
+- CUDA_Runtime_jll.local: true
+
+1 device:
+  0: NVIDIA GH200 120GB (sm_90, 94.437 GiB / 95.577 GiB available)
+     compiles to sm_90a / PTX 8.8
