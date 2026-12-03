@@ -8,7 +8,6 @@ if options.solver == "serial"
 else
     solver_file = Dict("base" => "ShallowWater2D_xPU_MPI.jl",
                        "v1" => "ShallowWater2D_xPU_MPI_v1.jl",
-                       "v2" => "ShallowWater2D_xPU_MPI_v2.jl",
                        "cpu_v2" => "ShallowWater2D_CPU_v2.jl",
                        "gpu_v2" => "ShallowWater2D_GPU_v2.jl")[options.solver]
     solver_path = joinpath(TEST_ROOT, "src", solver_file)
@@ -47,7 +46,7 @@ else
     try
         version = options.solver * (options.gpu ? " (CUDA)" : " (CPU)")
         run_validation(; version, two_dimensional=options.solver != "base", options,
-                         compare_workspace=!(options.solver in ("v2", "cpu_v2")))
+                         compare_workspace=options.solver != "cpu_v2")
     finally
         gpu_owns_mpi && !MPI.Finalized() && MPI.Finalize()
     end

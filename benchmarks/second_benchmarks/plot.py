@@ -13,7 +13,7 @@ from plot_style import COLORS, DEFAULT_FORMATS, configure_style, new_figure, sav
 import matplotlib.pyplot as plt
 from benchmark_data import load, physics_key, series_key, serial_comparisons, solver_name, SOLVERS
 
-LABELS = {'serial':'Serial', 'base':'Base', 'v1':'v1', 'cpu_v2':'CPU v2', 'gpu_v2':'GPU v2', 'v2':'xPU v2'}
+LABELS = {'serial':'Serial', 'base':'Base', 'v1':'v1', 'cpu_v2':'CPU v2', 'gpu_v2':'GPU v2'}
 EXPERIMENTS = ('size','strong_threads','strong_mpi','weak_threads','weak_mpi')
 STANDARD = ['size','size_throughput'] + [e+s for e in EXPERIMENTS if e!='size' for s in (('','_runtime','_efficiency','_throughput') if e.startswith('strong') else ('','_runtime','_throughput'))]
 EXTRA = ('weak_threads_efficiency','weak_mpi_efficiency','hiding','variability','baseline','placement','hybrid','timeline','serial_speedup_threads','serial_speedup_mpi')

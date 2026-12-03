@@ -10,7 +10,7 @@ from matplotlib.text import Text
 DEFAULT_FORMATS = ("pdf",)
 FIGURE_SIZE = (7.2, 4.5)
 COLORS = {"serial": "#666666", "base": "#0072B2", "v1": "#D55E00",
-          "cpu_v2": "#009E73", "gpu_v2": "#CC79A7", "v2": "#8C6D31"}
+          "cpu_v2": "#009E73", "gpu_v2": "#CC79A7"}
 
 
 def configure_style():

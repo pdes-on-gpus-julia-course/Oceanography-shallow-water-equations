@@ -25,7 +25,6 @@
     "src/ShallowWater2D_GPU_v2.jl": true,
     "src/ShallowWater2D_xPU_MPI.jl": true,
     "src/ShallowWater2D_xPU_MPI_v1.jl": true,
-    "src/ShallowWater2D_xPU_MPI_v2.jl": true,
     "scripts/parameters.jl": true,
     "scripts/initial_conditions.jl": true,
     "scripts/gpu_device.jl": true,

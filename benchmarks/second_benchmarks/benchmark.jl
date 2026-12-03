@@ -5,10 +5,10 @@ using Sockets: gethostname
 BLAS.set_num_threads(1)
 
 length(ARGS) == 6 || error("Usage: benchmark.jl solver experiment nx ny ranks output.csv")
-const SOLVER_VERSION = get(Dict("xpu" => "base", "xpu_v1" => "v1", "xpu_v2" => "v2",
+const SOLVER_VERSION = get(Dict("xpu" => "base", "xpu_v1" => "v1",
                                "cpu" => "cpu_v2", "gpu" => "gpu_v2"), lowercase(ARGS[1]), lowercase(ARGS[1]))
 const EXPERIMENT = ARGS[2]
-SOLVER_VERSION in ("serial", "base", "v1", "v2", "cpu_v2", "gpu_v2") || error("Unknown solver: $SOLVER_VERSION")
+SOLVER_VERSION in ("serial", "base", "v1", "cpu_v2", "gpu_v2") || error("Unknown solver: $SOLVER_VERSION")
 const BACKEND = get(ENV, "BENCHMARK_BACKEND", SOLVER_VERSION == "gpu_v2" ? "gpu" : "cpu")
 BACKEND in ("cpu", "gpu") || error("BENCHMARK_BACKEND must be cpu or gpu")
 SOLVER_VERSION in ("serial", "cpu_v2") && BACKEND != "cpu" && error("$SOLVER_VERSION requires CPU")
@@ -22,7 +22,6 @@ if BACKEND == "gpu"
 end
 const FILE = Dict("serial" => "ShallowWater2D.jl", "base" => "ShallowWater2D_xPU_MPI.jl",
                   "v1" => "ShallowWater2D_xPU_MPI_v1.jl",
-                  "v2" => "ShallowWater2D_xPU_MPI_v2.jl",
                   "cpu_v2" => "ShallowWater2D_CPU_v2.jl",
                   "gpu_v2" => "ShallowWater2D_GPU_v2.jl")[SOLVER_VERSION]
 include(joinpath(ROOT, "src", FILE))

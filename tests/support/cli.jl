@@ -19,7 +19,6 @@ Usage: julia --project [-t THREADS] tests/runtests.jl [OPTIONS]
        julia --project tests/runtests_serial.jl [OPTIONS]
 
   --solver NAME            serial, xpu/base, xpu_v1/v1, cpu_v2/cpu, gpu_v2/gpu
-                           xpu_v2/v2 remains available only when selected
   --cpu                    Use CPU threads
   --gpu                    Use CUDA
   --mpi                    Enable MPI (launch 4 local ranks by default)
@@ -77,7 +76,7 @@ function parse_options(args; env=ENV, default_solver="base")
             i < length(args) || error("--solver requires a name")
             i += 1
             name = lowercase(args[i])
-            solver = get(Dict("xpu" => "base", "xpu_v1" => "v1", "xpu_v2" => "v2",
+            solver = get(Dict("xpu" => "base", "xpu_v1" => "v1",
                               "cpu" => "cpu_v2", "gpu" => "gpu_v2"), name, name)
         elseif arg == "--mpi"
             mpi, launch = true, true
@@ -115,7 +114,7 @@ function parse_options(args; env=ENV, default_solver="base")
         end
         i += 1
     end
-    solver in ("serial", "base", "v1", "v2", "cpu_v2", "gpu_v2") || error("Unknown solver: $solver")
+    solver in ("serial", "base", "v1", "cpu_v2", "gpu_v2") || error("Unknown solver: $solver")
     solver == "gpu_v2" && !backend_explicit && (gpu = true)
     solver in ("serial", "cpu_v2") && gpu && error("$solver supports --cpu only")
     solver == "serial" && (mpi || hide) && error("Serial tests require --no-mpi and no hiding")

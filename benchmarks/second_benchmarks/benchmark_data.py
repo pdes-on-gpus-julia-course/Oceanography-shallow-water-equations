@@ -8,9 +8,9 @@ from pathlib import Path
 from statistics import median
 
 EXPERIMENTS = ("size", "strong_threads", "strong_mpi", "weak_threads", "weak_mpi")
-SOLVERS = ("serial", "base", "v1", "cpu_v2", "gpu_v2", "v2")
+SOLVERS = ("serial", "base", "v1", "cpu_v2", "gpu_v2")
 DEFAULT_SOLVERS = ("serial", "base", "v1", "cpu_v2")
-SOLVER_ALIASES = {"xpu": "base", "xpu_v1": "v1", "xpu_v2": "v2",
+SOLVER_ALIASES = {"xpu": "base", "xpu_v1": "v1",
                   "cpu": "cpu_v2", "gpu": "gpu_v2"}
 CASES = ("circular_dam_break", "planar_dam_break", "lake_rest")
 LEGACY_FIELDS = ("experiment", "solver", "ranks", "threads", "nx", "ny", "steps",
@@ -405,7 +405,7 @@ def plan_parser(subparsers):
     parser = subparsers.add_parser("plan", help="Build a campaign from flags; no previous results needed")
     parser.add_argument("--experiments", nargs="+", choices=EXPERIMENTS + ("all", "strong", "weak"), default=["all"])
     parser.add_argument("--solvers", type=solver_name, nargs="+", choices=SOLVERS,
-                        help="Default: serial xpu xpu_v1 + CPU_v2/GPU_v2 according to --backend. Aliases: xpu/base, xpu_v1/v1, xpu_v2/v2, cpu, gpu")
+                        help="Default: serial xpu xpu_v1 + CPU_v2/GPU_v2 according to --backend. Aliases: xpu/base, xpu_v1/v1, cpu, gpu")
     parser.add_argument("--backend", choices=("cpu", "gpu", "both"), default="cpu",
                         help="Backend for xPU solvers; serial/CPU_v2 always use CPU, GPU_v2 always uses CUDA")
     parser.add_argument("--threads", type=positive, nargs="+", default=list(DEFAULT_THREADS))

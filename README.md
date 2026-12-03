@@ -9,9 +9,8 @@ Current solver versions:
 | serial | src/ShallowWater2D.jl | Serial CPU reference |
 | xpu / base | src/ShallowWater2D_xPU_MPI.jl | Threads or CUDA; MPI y-slabs |
 | xpu_v1 / v1 | src/ShallowWater2D_xPU_MPI_v1.jl | Threads or CUDA; Cartesian MPI |
-| cpu_v2 / cpu | src/ShallowWater2D_CPU_v2.jl | CPU only; direct MPI, fused/SIMD kernels |
+| cpu_v2 / cpu | src/ShallowWater2D_CPU_v2.jl | CPU only; Cartesian x/y decomposition, direct MPI, fused/SIMD kernels |
 | gpu_v2 / gpu | src/ShallowWater2D_GPU_v2.jl | Experimental CUDA solver; explicit selection only |
-| xpu_v2 / v2 | src/ShallowWater2D_xPU_MPI_v2.jl | Retained for explicit selection; excluded from default campaigns |
 
 GPU_v2 synchronizes before returning from each step. Its MPI path requires
 CUDA-aware MPI. Hiding on CUDA uses separate streams. CPU hiding posts
@@ -65,9 +64,7 @@ sbatch --account=pde-on-gpu-2026 --cpus-per-task=1 slurm/gpu.slurm tests/runtest
 NY=256 sbatch --account=pde-on-gpu-2026 -n4 --ntasks-per-node=4 --cpus-per-task=1 slurm/mpi_gpu.slurm tests/runtests_gpu_v2.jl
 ```
 
-The dedicated serial entry point is tests/runtests_serial.jl. The optional old
-xPU_v2 entry point remains tests/runtests_v2.jl, or --solver xpu_v2.
-No test campaign selects this version implicitly.
+The dedicated serial entry point is tests/runtests_serial.jl.
 
 The numerical suites check lake at rest, planar/circular dam breaks, finite
 positive depth, volume conservation, wall conditions and analytical Stoker.
