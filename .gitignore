@@ -11,3 +11,5 @@ __pycache__/
 /swe_gpu_recheck.*.out
 /swe_gpu_recheck.*.err
 /slurm-*.out
+
+/handout
