@@ -1,0 +1,6 @@
+Stoker: hm=0.7269204461872865 um=0.2948074053793379 shock speed=0.9443905750158493; wall arrival=10.0; output=/ritom/scratch/cscs/course_a5e89c0f/Oceanography-shallow-water-equations/numerical_validation/results/stoker_serial
+128x128 t=8.000 steps=238 L1rel_h=0.00509601 L1rel_u=0.0223706 p_h=NaN p_u=NaN bore_error=0.01604
+256x256 t=8.000 steps=475 L1rel_h=0.00314335 L1rel_u=0.0125657 p_h=0.695 p_u=0.836 bore_error=0.007294
+512x512 t=8.000 steps=950 L1rel_h=0.00171925 L1rel_u=0.00741824 p_h=0.871 p_u=0.758 bore_error=0.005791
+1024x1024 t=8.000 steps=1900 L1rel_h=0.00101635 L1rel_u=0.0040962 p_h=0.758 p_u=0.858 bore_error=0.00248
+Complete. Plot separately: python3 numerical_validation/plot.py /ritom/scratch/cscs/course_a5e89c0f/Oceanography-shallow-water-equations/numerical_validation/results/stoker_serial
