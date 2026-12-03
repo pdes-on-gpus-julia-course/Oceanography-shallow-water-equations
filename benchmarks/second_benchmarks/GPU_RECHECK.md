@@ -4,12 +4,15 @@ These are new measurements, not corrections to the retained historical CSVs.
 Use the same instantiated Julia project/uenv as the main campaign. Run these
 commands in Bash from the repository root on Daint. Each submission reserves
 one exclusive GH200 node with four GPUs; computation runs through Slurm.
+Finish any timing job before updating its checkout: later cases load the
+source files again in fresh Julia processes.
 
 ## Inspect the plans (no allocation or Julia required)
 
 ```bash
 bash benchmarks/second_benchmarks/gpu_recheck.slurm timings --dry-run
 bash benchmarks/second_benchmarks/gpu_recheck.slurm profiles --dry-run
+bash benchmarks/second_benchmarks/gpu_recheck.slurm profile-check --dry-run
 ```
 
 `timings` plans 12 configurations and executes two passes in one allocation,
@@ -71,6 +74,19 @@ Agreement here would not establish the cause of the historical timing gap.
 
 ## Submit the hiding profiles separately
 
+First verify one small-grid configuration on four ranks. In particular, this
+checks the Julia/MPI/OpenSSL loader under the actual installed Nsight version:
+
+```bash
+sbatch --uenv-passthrough=ignore --account=pde-on-gpu-2026 --time=00:30:00 \
+  benchmarks/second_benchmarks/gpu_recheck.slurm profile-check
+```
+
+The check writes `results/gpu_profile_checks/JOB_ID/` (relative to this
+directory). It uses the normal 200-step/warm-up capture protocol, but only
+base at 1024 squared, four ranks, hiding OFF. Require `COMPLETE` and four
+nonempty `.nsys-rep` files before submitting the full four-configuration job:
+
 ```bash
 sbatch --uenv-passthrough=ignore --account=pde-on-gpu-2026 \
   benchmarks/second_benchmarks/gpu_recheck.slurm profiles
@@ -80,6 +96,24 @@ Nsight Systems (`nsys`) must be executable inside the worker's Julia uenv.
 The worker checks this and records its version before starting Julia. If a
 site-provided executable is outside that PATH, export its absolute path as
 `SWE_NSYS` before submission. No Nsight module/path is assumed by this repo.
+
+The initial profiling job 5519918 failed before solver initialization: its
+process loaded `/usr/lib64/libcrypto.so.3`, lacking `OPENSSL_3.3.0` required
+by the uenv's and Julia's libssl. Ordinary timing workers loaded successfully.
+This is evidence of a loader-environment conflict under profiling; the exact
+dependency that first loaded the system library has not been traced.
+
+`profile_gpu.sh` now probes `using MPI` in an unprofiled Julia process in
+the same worker uenv and discovers the actual loaded libcrypto path. A child
+wrapper under Nsight prepends that path to `LD_PRELOAD` immediately before
+executing Julia, preserving the profiler's injected libraries. This follows
+the Linux [dynamic loader's preload mechanism](https://man7.org/linux/man-pages/man8/ld.so.8.html).
+It does not alter the environment of ordinary timing workers or the parent
+Nsight executable. Each `trace-CASE-RANK-libraries.txt` records the selected
+library, hash and target preload list. A failed probe stops the case; an
+explicit readable path can be supplied with `SWE_PROFILE_LIBCRYPTO`.
+This workaround still requires the cluster `profile-check` run to establish
+compatibility with the installed tool and uenv.
 
 This job uses the base solver on four GPUs. The case/trace mapping is:
 
@@ -104,6 +138,10 @@ The capture uses `CUDA.@profile external=true` and Nsight's
 `--capture-range=cudaProfilerApi --capture-range-end=stop --kill=none`, following
 the [CUDA.jl profiling interface](https://cuda.juliagpu.org/stable/development/profiling/)
 and [Nsight Systems capture controls](https://docs.nvidia.com/nsight-systems/UserGuide/).
+It also passes `--cuda-event-trace=false` to avoid the additional device-side
+event tracing, whose documented overhead and possible false stream dependencies
+would interfere with the communication-hiding investigation. CUDA kernels,
+CUDA API calls and MPI calls remain traced.
 The remaining repetitions also run under Nsight: **none of this job's timings
 should be used to calculate production speedups**.
 

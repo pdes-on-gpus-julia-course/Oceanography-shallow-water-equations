@@ -113,7 +113,8 @@ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 LC_ALL=C
     sha256sum src/cpu_halo_overlap.jl src/ShallowWater2D*.jl scripts/parameters.jl scripts/initial_conditions.jl scripts/gpu_device.jl \
         benchmarks/second_benchmarks/benchmark.jl "$planner" \
         benchmarks/second_benchmarks/suite.slurm benchmarks/second_benchmarks/bind_numa.py \
-        benchmarks/second_benchmarks/gpu_diagnostics.sh benchmarks/second_benchmarks/gpu_recheck.slurm Project.toml
+        benchmarks/second_benchmarks/gpu_diagnostics.sh benchmarks/second_benchmarks/gpu_recheck.slurm \
+        benchmarks/second_benchmarks/profile_gpu.sh Project.toml
     if [[ -f Manifest.toml ]]; then sha256sum Manifest.toml; fi
 } > "$out/metadata.txt"
 
@@ -186,9 +187,7 @@ while IFS=$'\t' read -r -u 3 solver experiment nx ny ranks threads \
     fi
     if [[ ${SWE_TRACE_GPU:-0} == 1 ]]; then
         [[ $backend == gpu ]] || { echo "CUDA tracing needs a GPU case"; exit 1; }
-        profiler=("${SWE_NSYS:-nsys}" profile --sample=none --cpuctxsw=none --trace=cuda,mpi --mpi-impl=mpich
-                  --capture-range=cudaProfilerApi --capture-range-end=stop --kill=none
-                  -o "$pass_out/trace-$((completed+1))-%q{SLURM_PROCID}")
+        profiler=(bash benchmarks/second_benchmarks/profile_gpu.sh "$pass_out/trace-$((completed+1))")
     fi
     srun --kill-on-bad-exit=1 --input=none --uenv="$uenv" --view="$view" --exact \
         "${node_options[@]}" --distribution=block:block \

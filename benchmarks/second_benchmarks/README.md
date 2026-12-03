@@ -183,6 +183,7 @@ The following environment variables also apply to custom suite submissions:
 | `SWE_TRACE_GPU=1` | Wrap GPU workers in Nsight Systems, which must be available in the uenv |
 | `SWE_PROFILE_SAMPLE=N` | Trace only measured sample N after warm-up; default 1 |
 | `SWE_NSYS=PATH` | Nsight Systems executable; default `nsys` from the worker PATH |
+| `SWE_PROFILE_LIBCRYPTO=PATH` | Optional profile-target OpenSSL override; by default discover the library loaded by ordinary Julia/MPI |
 | `SWE_GPU_DIAGNOSTICS=1` | Save per-rank GPU identity/state and one-second telemetry outside the timed loop |
 | `SWE_PASSES=N` | Repeat the plan in the same allocation, reversing even passes; separate CSV per pass |
 

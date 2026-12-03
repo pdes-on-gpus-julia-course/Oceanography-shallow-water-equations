@@ -18,7 +18,7 @@ cd "${SLURM_SUBMIT_DIR:-$PWD}"
 mode=${1:-timings}
 if (( $# )); then shift; fi
 [[ $# == 0 || ( $# == 1 && $1 == --dry-run ) ]] || {
-    echo "Usage: gpu_recheck.slurm timings|profiles [--dry-run]" >&2; exit 2;
+    echo "Usage: gpu_recheck.slurm timings|profile-check|profiles [--dry-run]" >&2; exit 2;
 }
 export SWE_NUMA=1 SWE_RANKS_PER_NODE=4 SWE_FIXED_NODES=1
 export SWE_GPU_DIAGNOSTICS=1 SWE_PROFILE_SAMPLE=1
@@ -37,7 +37,13 @@ case "$mode" in
                    --ranks 4 --hide-communication both --repeats 4)
         parent=benchmarks/second_benchmarks/results/gpu_profiles
         ;;
-    *) echo "Usage: gpu_recheck.slurm timings|profiles [--dry-run]" >&2; exit 2 ;;
+    profile-check)
+        export SWE_TRACE_GPU=1 SWE_PASSES=1
+        selection=(--solvers xpu --experiments strong_mpi --strong-nx 1024
+                   --ranks 4 --hide-communication off --repeats 4)
+        parent=benchmarks/second_benchmarks/results/gpu_profile_checks
+        ;;
+    *) echo "Usage: gpu_recheck.slurm timings|profile-check|profiles [--dry-run]" >&2; exit 2 ;;
 esac
 if [[ ${1:-} == --dry-run ]]; then
     echo "Mode: $mode; passes: $SWE_PASSES; trace: $SWE_TRACE_GPU; one node / four GPUs" >&2
