@@ -20,6 +20,11 @@ def numbers(rows, key):
 
 
 def load_run(directory):
+    if not directory.is_dir():
+        raise ValueError(
+            "Run directory not found: {}. Copy the complete output directory from ALPS, "
+            "or explicitly commit it there with git add -f and pull it here; "
+            "numerical_validation/results/ is ignored by Git.".format(directory))
     if not (directory / "COMPLETE").is_file() or (directory / "RUNNING").exists():
         raise ValueError("Run is incomplete: {} (COMPLETE marker required)".format(directory))
     rows = read_csv(directory / "summary.csv")

@@ -22,6 +22,10 @@ The completed campaign is documented separately in
 for its saved figures. The original campaign in
 [../first_benchmarks](../first_benchmarks/) remains separate.
 
+For the targeted one-GPU baseline check and hiding traces, see
+[GPU_RECHECK.md](GPU_RECHECK.md). `gpu_recheck.slurm` reuses this suite and
+writes new results separately from the retained campaign.
+
 ## Dependencies
 
 Julia and the project dependencies are required for measurements. The planner
@@ -177,10 +181,28 @@ The following environment variables also apply to custom suite submissions:
 | `SWE_FIXED_NODES=N` | Force this many nodes, with an equal number of ranks per node |
 | `BENCHMARK_PYTHON=PATH` | Python executable used by the launcher |
 | `SWE_TRACE_GPU=1` | Wrap GPU workers in Nsight Systems, which must be available in the uenv |
+| `SWE_PROFILE_SAMPLE=N` | Trace only measured sample N after warm-up; default 1 |
+| `SWE_NSYS=PATH` | Nsight Systems executable; default `nsys` from the worker PATH |
+| `SWE_GPU_DIAGNOSTICS=1` | Save per-rank GPU identity/state and one-second telemetry outside the timed loop |
+| `SWE_PASSES=N` | Repeat the plan in the same allocation, reversing even passes; separate CSV per pass |
 
 For fixed-node comparisons, set `SWE_FIXED_NODES` and choose rank counts
 that divide evenly across those nodes. For thread sweeps within one NUMA
 domain, use at most 72 threads per rank on Grace.
+
+With `SWE_TRACE_GPU=1`, CUDA profiler API calls delimit one measured repetition,
+including its CFL reductions and completed GPU work. Initialization, warm-up,
+GC and final diagnostics are outside the capture. All samples from that
+instrumented process are written to `profiled_samples.csv`; they must not be
+used for speedup claims. The output directory has a `PROFILED` marker.
+Profiling requires positive step and whole-run warm-ups.
+
+With multiple passes, the root contains metadata and the original `cases.tsv`;
+`pass-01/`, `pass-02/`, etc. each contain their actual plan, samples and optional
+diagnostics/traces. Validate and plot passes separately: identical sample
+numbers in distinct passes must not be concatenated. The launcher validates
+each completed CSV and writes a root `COMPLETE` marker only after all passes
+succeed; `RUNNING` remains if a worker or validation fails.
 
 ## Historical campaign script
 

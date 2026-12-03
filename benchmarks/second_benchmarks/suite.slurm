@@ -46,12 +46,19 @@ for argument in "$@"; do
     fi
 done
 : "${SLURM_JOB_ID:?Use sbatch, or --dry-run to inspect the plan locally}"
+passes=${SWE_PASSES:-1}
+[[ $passes =~ ^[1-9][0-9]*$ ]] || { echo "SWE_PASSES must be a positive integer" >&2; exit 2; }
 campaign_name=${SLURM_JOB_NAME:-benchmark}
 campaign_name=${campaign_name//[^[:alnum:]_.-]/_}
 out=${output_dir:-benchmarks/second_benchmarks/results/runs/${campaign_name}-${SLURM_JOB_ID}}
 mkdir -p "$(dirname "$out")"
 mkdir "$out" # Refuse to overwrite an existing job, including after requeue.
 "$benchmark_python" "$planner" plan "$@" --out "$out/cases.tsv"
+sample_name=samples.csv
+if [[ ${SWE_TRACE_GPU:-0} == 1 ]]; then
+    sample_name=profiled_samples.csv
+    echo "Nsight-instrumented campaign: exclude ALL samples from performance comparisons." > "$out/PROFILED"
+fi
 
 # Validate ALL cases against allocated resources before launching any process.
 "$benchmark_python" - "$out/cases.tsv" <<'PY'
@@ -99,16 +106,37 @@ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 LC_ALL=C
     printf '%s\n' "$hardware_report"
     if command -v lscpu >/dev/null; then lscpu; fi
     echo "Placement cap per node: ${SWE_RANKS_PER_NODE:-auto}; fixed nodes: ${SWE_FIXED_NODES:-auto}; NUMA binding: ${SWE_NUMA:-0}"
+    echo "Passes: $passes (even passes reverse the plan); GPU diagnostics: ${SWE_GPU_DIAGNOSTICS:-0}; trace: ${SWE_TRACE_GPU:-0}; profile sample: ${SWE_PROFILE_SAMPLE:-1}"
     git rev-parse HEAD || true
     git status --short || true
     scontrol show job "$SLURM_JOB_ID"
     sha256sum src/cpu_halo_overlap.jl src/ShallowWater2D*.jl scripts/parameters.jl scripts/initial_conditions.jl scripts/gpu_device.jl \
         benchmarks/second_benchmarks/benchmark.jl "$planner" \
-        benchmarks/second_benchmarks/suite.slurm benchmarks/second_benchmarks/bind_numa.py Project.toml
+        benchmarks/second_benchmarks/suite.slurm benchmarks/second_benchmarks/bind_numa.py \
+        benchmarks/second_benchmarks/gpu_diagnostics.sh benchmarks/second_benchmarks/gpu_recheck.slurm Project.toml
     if [[ -f Manifest.toml ]]; then sha256sum Manifest.toml; fi
 } > "$out/metadata.txt"
 
 planned=$(( $(wc -l < "$out/cases.tsv") - 1 ))
+echo "Incomplete until all $passes passes finish." > "$out/RUNNING"
+for ((pass=1; pass<=passes; pass++)); do
+pass_out=$out
+if (( passes > 1 )); then
+    printf -v pass_out '%s/pass-%02d' "$out" "$pass"
+    mkdir "$pass_out"
+    "$benchmark_python" - "$out/cases.tsv" "$pass_out/cases.tsv" "$pass" <<'PY'
+import csv, sys
+with open(sys.argv[1], newline='') as handle:
+    reader = csv.DictReader(handle, delimiter='\t')
+    fields, rows = reader.fieldnames, list(reader)
+if int(sys.argv[3]) % 2 == 0:
+    rows.reverse()
+with open(sys.argv[2], 'x', newline='') as handle:
+    writer = csv.DictWriter(handle, fieldnames=fields, delimiter='\t', lineterminator='\n')
+    writer.writeheader()
+    writer.writerows(rows)
+PY
+fi
 completed=0
 # Descriptor 3 keeps the plan independent of srun's input.
 while IFS=$'\t' read -r -u 3 solver experiment nx ny ranks threads \
@@ -127,7 +155,7 @@ while IFS=$'\t' read -r -u 3 solver experiment nx ny ranks threads \
     else
         export USE_GPU=false
     fi
-    echo "[$((completed + 1))/$planned] $experiment $solver backend=$backend ${nx}x${ny} ranks=$ranks threads=$threads GPUs=$gpus hiding=$hidden"
+    echo "[pass $pass/$passes, case $((completed + 1))/$planned] $experiment $solver backend=$backend ${nx}x${ny} ranks=$ranks threads=$threads GPUs=$gpus hiding=$hidden"
     node_options=(--nodes="1-${SLURM_JOB_NUM_NODES}")
     slot=$threads
     wrapper=()
@@ -152,21 +180,38 @@ while IFS=$'\t' read -r -u 3 solver experiment nx ny ranks threads \
         node_options=(--nodes="$nodes" --ntasks-per-node="$local_ranks")
     fi
     profiler=()
+    diagnostics=()
+    if [[ ${SWE_GPU_DIAGNOSTICS:-0} == 1 && $backend == gpu ]]; then
+        diagnostics=(bash benchmarks/second_benchmarks/gpu_diagnostics.sh "$pass_out/gpu-case-$((completed+1))")
+    fi
     if [[ ${SWE_TRACE_GPU:-0} == 1 ]]; then
         [[ $backend == gpu ]] || { echo "CUDA tracing needs a GPU case"; exit 1; }
-        profiler=(nsys profile --sample=none --cpuctxsw=none --trace=cuda,mpi --mpi-impl=mpich
-                  -o "$out/trace-$((completed+1))-%q{SLURM_PROCID}")
+        profiler=("${SWE_NSYS:-nsys}" profile --sample=none --cpuctxsw=none --trace=cuda,mpi --mpi-impl=mpich
+                  --capture-range=cudaProfilerApi --capture-range-end=stop --kill=none
+                  -o "$pass_out/trace-$((completed+1))-%q{SLURM_PROCID}")
     fi
     srun --kill-on-bad-exit=1 --input=none --uenv="$uenv" --view="$view" --exact \
         "${node_options[@]}" --distribution=block:block \
         --ntasks="$ranks" --cpus-per-task="$slot" --cpu-bind=cores \
-        "${gpu_options[@]}" "${wrapper[@]}" "${profiler[@]}" \
+        "${gpu_options[@]}" "${wrapper[@]}" "${diagnostics[@]}" "${profiler[@]}" \
         julia --project=. --startup-file=no -t "$threads" \
         benchmarks/second_benchmarks/benchmark.jl \
-        "$solver" "$experiment" "$nx" "$ny" "$ranks" "$out/samples.csv" < /dev/null
+        "$solver" "$experiment" "$nx" "$ny" "$ranks" "$pass_out/$sample_name" < /dev/null
+    if [[ ${SWE_TRACE_GPU:-0} == 1 ]]; then
+        for ((trace_rank=0; trace_rank<ranks; trace_rank++)); do
+            report="$pass_out/trace-$((completed+1))-$trace_rank.nsys-rep"
+            [[ -s $report ]] || { echo "Missing or empty Nsight report: $report" >&2; exit 1; }
+        done
+    fi
     completed=$((completed + 1))
-done 3< "$out/cases.tsv"
+done 3< "$pass_out/cases.tsv"
 (( completed == planned )) || { echo "Incomplete launch: $completed/$planned" >&2; exit 1; }
-echo "Completed $completed/$planned configurations"
-echo "Samples: $out/samples.csv"
-echo "Plot separately: python3 benchmarks/second_benchmarks/plot.py $out/samples.csv"
+"$benchmark_python" "$planner" validate "$pass_out/$sample_name"
+echo "Completed pass $pass/$passes: $completed/$planned configurations"
+echo "Samples: $pass_out/$sample_name"
+if [[ ${SWE_TRACE_GPU:-0} != 1 ]]; then
+    echo "Plot separately: python3 benchmarks/second_benchmarks/plot.py $pass_out/$sample_name"
+fi
+done
+rm "$out/RUNNING"
+date -u > "$out/COMPLETE"

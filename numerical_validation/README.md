@@ -165,3 +165,31 @@ this script does not automatically assert cross-job backend equivalence.
 Generated results are ignored by Git. Retain the selected final CSVs, figures
 and metadata for submission (for example with `git add -f` on selected paths).
 No measurements are bundled or claimed before the ALPS jobs have run.
+
+## Transfer completed results to the local checkout
+
+`git add .` does **not** include ignored run directories. A clean `git status`
+after successful simulation/plotting therefore does not mean that the results
+have been committed. To retain the two runs above, run on ALPS:
+
+```bash
+git add -f numerical_validation/results/stoker_serial numerical_validation/results/stoker_v1_gpu
+git commit -m "Add Stoker convergence results and figures"
+git push
+```
+
+Then run `git pull` in the local repository. The complete directories, including
+`COMPLETE`, CSVs, metadata and already generated figures, will be available.
+No simulation or plotting rerun is necessary. Alternatively, copy both complete
+directories directly from ALPS without using Git. Never manufacture a
+`COMPLETE` marker to work around missing output.
+
+If generating figures locally in PowerShell, put each command on one line;
+do not append the Bash line-continuation character `\`:
+
+```powershell
+python numerical_validation/plot.py numerical_validation/results/stoker_serial
+```
+
+If the downloaded run already contains `figures/`, open those figures directly,
+or use `--out NEW_DIRECTORY` to produce another set without overwriting them.

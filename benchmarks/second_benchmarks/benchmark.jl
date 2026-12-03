@@ -32,6 +32,22 @@ const Solver = getfield(Main, SOLVER_VERSION == "serial" ? :ShallowWater2D :
     SOLVER_VERSION == "cpu_v2" ? :ShallowWater2D_CPU_MPI :
     SOLVER_VERSION == "gpu_v2" ? :ShallowWater2D_GPU_MPI : :ShallowWater2D_xPU_MPI)
 
+# Only the profiling path uses a different wrapper; ordinary timings stay unchanged.
+@static if BACKEND == "gpu"
+    function profiled_advance!(advance!, sync, barrier, steps, t)
+        result = (t, 0.0)
+        Solver.CUDA.@profile external=true begin
+            # Each rank must enable capture before any rank starts the measured work.
+            barrier()
+            start = time_ns()
+            t = advance!(steps, t)
+            sync() # Include completion on every CUDA stream before ending capture.
+            result = (t, (time_ns() - start) / 1e9)
+        end
+        return result
+    end
+end
+
 function benchmark()
     nx, ny, ranks = parse.(Int, ARGS[3:5])
     output = ARGS[6]
@@ -41,6 +57,13 @@ function benchmark()
     repeats = parse(Int, get(ENV, "REPEATS", "9"))
     steps > 0 && warmup_steps >= 0 && warmup_runs >= 0 && repeats >= 4 ||
         error("Need positive steps, nonnegative warm-ups and at least four repetitions")
+    tracing = get(ENV, "SWE_TRACE_GPU", "0") == "1"
+    profile_sample = parse(Int, get(ENV, "SWE_PROFILE_SAMPLE", "1"))
+    if tracing
+        BACKEND == "gpu" || error("SWE_TRACE_GPU requires a CUDA backend")
+        warmup_steps > 0 && warmup_runs > 0 || error("Profiling requires step and whole-run warm-ups")
+        1 <= profile_sample <= repeats || error("SWE_PROFILE_SAMPLE must be between 1 and REPEATS")
+    end
     serial = SOLVER_VERSION == "serial"
     serial && (ranks != 1 || Threads.nthreads() != 1) && error("Serial requires 1 rank/thread")
     use_mpi = !serial && parse(Bool, get(ENV, "USE_MPI", "true"))
@@ -74,6 +97,15 @@ function benchmark()
                 "node=$(gethostname()) threads=$(Threads.nthreads()) $affinity")
         root && use_mpi && println("MPI library: ", MPI.Get_library_version())
         root && println("case=$case mpi=$use_mpi hiding=$hide_communication boundary_width=$boundary_width")
+        if BACKEND == "gpu"
+            device = Solver.CUDA.device()
+            println("CUDA identity: rank=$rank node=$(gethostname()) device=$device uuid=$(Solver.CUDA.uuid(device)) " *
+                    "CUDA_VISIBLE_DEVICES=$(get(ENV, "CUDA_VISIBLE_DEVICES", "unset"))")
+            if root
+                Solver.CUDA.versioninfo()
+                tracing && println("PROFILED RUN: capture measured sample $profile_sample after warm-up; exclude all samples from speedup analysis")
+            end
+        end
         sync() = serial ? nothing : Solver.synchronize_backend()
         barrier() = use_mpi ? MPI.Barrier(grid.comm) : nothing
         vol() = serial ? sum(state.h) * grid.dx * grid.dy : Solver.volume(state, grid)
@@ -97,10 +129,15 @@ function benchmark()
             sync()
             GC.gc() # Outside the timer; GC remains enabled during measurement.
             barrier()
-            start = time_ns()
-            t = advance!(steps, t)
-            sync()
-            elapsed = (time_ns() - start) / 1e9
+            if tracing && run == warmup_runs + profile_sample
+                root && println("Capture: sample=$profile_sample steps=$steps")
+                t, elapsed = profiled_advance!(advance!, sync, barrier, steps, t)
+            else
+                start = time_ns()
+                t = advance!(steps, t)
+                sync()
+                elapsed = (time_ns() - start) / 1e9
+            end
             use_mpi && (elapsed = MPI.Allreduce(elapsed, MPI.MAX, grid.comm))
             hmin = depth()
             volume_error = abs(vol() / initial_volume - 1)
