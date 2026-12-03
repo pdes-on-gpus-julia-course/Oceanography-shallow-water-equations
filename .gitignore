@@ -4,12 +4,8 @@ Manifest.toml
 
 __pycache__/
 *.pyc
-/swe_second.*.out
-/swe_second.*.err
 /swe_benchmark.*.out
 /swe_benchmark.*.err
-/swe_gpu_recheck.*.out
-/swe_gpu_recheck.*.err
 /slurm-*.out
 
 /handout

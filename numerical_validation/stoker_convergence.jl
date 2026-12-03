@@ -226,7 +226,7 @@ function main()
     ranks = OPTIONS.mpi ? MPI.Comm_size(MPI.COMM_WORLD) : 1
     OPTIONS.hide && ranks == 1 && error("Hiding requires multiple ranks")
     stamp = get(ENV, "SLURM_JOB_ID", Dates.format(Dates.now(Dates.UTC), "yyyymmdd-HHMMSS"))
-    out = isnothing(OPTIONS.output) ? joinpath(@__DIR__, "results", "stoker-$(OPTIONS.solver)-$(OPTIONS.backend)-$stamp") : abspath(OPTIONS.output)
+    out = isnothing(OPTIONS.output) ? joinpath(@__DIR__, "data", "stoker-$(OPTIONS.solver)-$(OPTIONS.backend)-$stamp") : abspath(OPTIONS.output)
     # Validate all requested grids and the wall-arrival limit before allocating.
     params = [merge(default_parameters(; ttot=OPTIONS.time),
         (; nx, ny=something(OPTIONS.ny, nx), Bs=0.0, cfl=OPTIONS.cfl)) for nx in OPTIONS.nx]

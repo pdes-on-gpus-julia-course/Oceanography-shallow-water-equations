@@ -11,4 +11,4 @@ if [[ "${1:-}" == cpu || "${1:-}" == gpu ]]; then
     mode_options=(--backend "$1")
     shift
 fi
-exec bash benchmarks/second_benchmarks/suite.slurm "${mode_options[@]}" "$@"
+exec bash benchmarks/suite.slurm "${mode_options[@]}" "$@"

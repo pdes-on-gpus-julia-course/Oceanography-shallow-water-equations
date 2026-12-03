@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "datasets": {
+    "cpu": {"path": "data/cpu_scaling.csv", "label": "campaign"},
+    "gpu": {"path": "data/gpu_scaling.csv", "label": "campaign"},
+    "pass1": {"path": "data/gpu_pass_01.csv", "label": "pass 1"},
+    "pass2": {"path": "data/gpu_pass_02.csv", "label": "pass 2"},
+    "hybrid": {"path": "data/cpu_hybrid.csv", "label": "campaign"},
+    "node1": {"path": "data/gpu_placement_1_node.csv", "label": "1 node", "nodes": 1},
+    "node2": {"path": "data/gpu_placement_2_nodes.csv", "label": "2 nodes", "nodes": 2},
+    "node4": {"path": "data/gpu_placement_4_nodes.csv", "label": "4 nodes", "nodes": 4}
+  },
+  "figures": [
+    {"id":"cpu_thread_runtime", "group":"core", "plot":"strong_threads_runtime", "datasets":["cpu"], "filters":{"solver":["base","v1","cpu_v2"],"backend":["cpu"],"grids":[[4096,4096]],"hiding":false}, "question":"How do CPU solver runtimes change with thread count?"},
+    {"id":"cpu_mpi_runtime", "group":"core", "plot":"strong_mpi_runtime", "datasets":["cpu"], "filters":{"solver":["base","v1","cpu_v2"],"backend":["cpu"],"grids":[[8192,8192]],"threads":[4],"hiding":false}, "question":"How does fixed-grid runtime scale across CPU MPI ranks at four threads per rank?"},
+    {"id":"gpu_strong_speedup", "group":"core", "plot":"strong_mpi", "datasets":["pass1","pass2"], "filters":{"solver":["base"],"grids":[[8192,8192]]}, "question":"Are the base solver's strong speedup and hiding benefit reproducible across passes?"},
+    {"id":"gpu_recheck_runtime", "group":"core", "plot":"strong_mpi_runtime", "datasets":["pass1","pass2"], "filters":{"solver":["base","v1"],"grids":[[8192,8192]],"hiding":true}, "question":"Does v1's large relative speedup translate to lower absolute runtime?", "note":"One-GPU points are the measured OFF references; higher GPU counts use hiding ON. The cause of the v1 one-GPU slowdown is not established."},
+    {"id":"gpu_weak_efficiency", "group":"core", "plot":"weak_mpi", "datasets":["gpu"], "filters":{"solver":["base"],"base_grids":[[4096,4096]]}, "question":"How much weak-scaling efficiency is retained with fixed cells per GPU?", "note":"Original campaign, separate from the same-node recheck."},
+    {"id":"halo_overlap", "group":"core", "plot":"timeline", "datasets":[], "timeline":"data/gpu_timeline.csv", "filters":{"grids":[[8192,8192]]}, "question":"Do interior GPU kernels overlap host MPI halo calls?", "note":"Four GPUs; representative rank-0 cycles nearest the case median. Driver/tracing compatibility warnings apply. Do not infer speedup or bandwidth from profiled durations."},
+    {"id":"gpu_size_throughput", "group":"analysis", "plot":"size_throughput", "datasets":["gpu"], "filters":{"solver":["base","v1"],"backend":["gpu"],"hiding":false}, "question":"At what grid sizes does whole-timestep cell throughput saturate or regress?", "note":"Cell updates per second include CFL computation and all numerical phases; this is neither memory bandwidth nor FLOP/s."},
+    {"id":"gpu_hiding_gain", "group":"analysis", "plot":"hiding", "datasets":["pass1","pass2"], "filters":{"solver":["base","v1"],"grids":[[8192,8192]],"experiment":["strong_mpi"]}, "question":"What fraction of runtime does hiding save for each solver and GPU count?", "note":"Bands use corner bounds of the OFF and ON interquartile ranges, not confidence intervals."},
+    {"id":"gpu_repeat_variability", "group":"analysis", "plot":"variability", "datasets":["pass1","pass2"], "filters":{"solver":["base","v1"],"grids":[[8192,8192]],"experiment":["strong_mpi"],"hiding":false}, "question":"Is v1's one-GPU baseline more variable than multi-GPU runs?", "note":"Relative IQR is 100*(Q75-Q25)/median; each seven-repeat pass remains separate."},
+    {"id":"one_gpu_baseline_consistency", "group":"analysis", "plot":"baseline", "datasets":["gpu","pass1","pass2"], "filters":{"solver":["base","v1"],"grids":[[8192,8192]]}, "question":"Do size and one-rank strong-scaling baselines agree within and across campaigns?", "note":"The original campaign label and the two recheck pass labels denote independent measurements, not pooled repetitions."},
+    {"id":"cpu_hybrid_layout", "group":"analysis", "plot":"hybrid", "datasets":["hybrid"], "filters":{"solver":["base","v1","cpu_v2"],"grids":[[8064,8064]],"hiding":false}, "question":"Which MPI-rank/thread split is faster at a fixed total of 288 CPU cores?"},
+    {"id":"gpu_node_placement", "group":"analysis", "plot":"placement", "datasets":["node1","node2","node4"], "filters":{"solver":["base","v1"],"grids":[[8192,8192]],"hiding":false}, "question":"What is the cost of spreading four GPUs over one, two or four nodes?", "note":"These are separate allocations. Repeat IQRs do not quantify between-allocation variability."},
+    {"id":"halo_overlap_small", "group":"analysis", "plot":"timeline", "datasets":[], "timeline":"data/gpu_timeline.csv", "filters":{"grids":[[1024,1024]]}, "question":"Is GPU/MPI overlap visible when subdomains are small?", "note":"Four GPUs. No observable kernel/MPI overlap in the selected small-grid cycle. Hiding introduces additional kernel launches. The same profiling compatibility limitations apply."}
+  ]
+}

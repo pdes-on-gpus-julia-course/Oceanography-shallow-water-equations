@@ -10,7 +10,9 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from plot_style import DEFAULT_FORMATS, configure_style, new_figure, save_figure
+from plot_style import configure_style, new_figure, save_figure
+
+VALIDATION_FORMATS = ("pdf", "png")
 
 
 def read_csv(path):
@@ -25,9 +27,8 @@ def numbers(rows, key):
 def load_run(directory):
     if not directory.is_dir():
         raise ValueError(
-            "Run directory not found: {}. Copy the complete output directory from ALPS, "
-            "or explicitly commit it there with git add -f and pull it here; "
-            "numerical_validation/results/ is ignored by Git.".format(directory))
+            "Run directory not found: {}. Copy the complete data directory from ALPS "
+            "or commit the selected data there and pull it here.".format(directory))
     if not (directory / "COMPLETE").is_file() or (directory / "RUNNING").exists():
         raise ValueError("Run is incomplete: {} (COMPLETE marker required)".format(directory))
     rows = read_csv(directory / "summary.csv")
@@ -151,13 +152,13 @@ def write_table(output, rows):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("run", type=Path, help="Completed run directory containing summary.csv")
-    parser.add_argument("--out", type=Path, help="New figure directory (default: RUN/figures)")
-    parser.add_argument("--formats", nargs="+", choices=("png", "pdf", "svg"), default=list(DEFAULT_FORMATS))
+    parser.add_argument("--out", type=Path, help="Figure directory (default: numerical_validation/figures/RUN_NAME)")
+    parser.add_argument("--formats", nargs="+", choices=("png", "pdf", "svg"), default=list(VALIDATION_FORMATS))
     parser.add_argument("--replace", action="store_true", help="Replace selected figure files in an existing output directory")
     args = parser.parse_args()
     try:
         rows = load_run(args.run)
-        output = args.out or args.run / "figures"
+        output = args.out or Path(__file__).resolve().parent / "figures" / args.run.resolve().name
         output.mkdir(parents=True, exist_ok=args.replace)
         configure_style()
         for field in ("depth", "velocity"):
@@ -165,7 +166,7 @@ def main():
         save(convergence_figure(rows), output, "l1_convergence", args.formats)
         save(order_figure(rows), output, "observed_order", args.formats)
         save(bore_figure(rows), output, "bore_position_error", args.formats)
-        write_table(output, rows)
+        write_table(args.run, rows)
         print("Figures: {}".format(output))
     except (ValueError, OSError, KeyError) as error:
         parser.exit(1, "Error: {}\n".format(error))

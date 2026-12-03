@@ -1,9 +1,0 @@
-source,solver,experiment,active_records,filter,utilization_percent_min,utilization_percent_median,utilization_percent_max,sm_clock_mhz_min,sm_clock_mhz_median,sm_clock_mhz_max,memory_clock_mhz_min,memory_clock_mhz_median,memory_clock_mhz_max,power_w_min,power_w_median,power_w_max,temperature_c_min,temperature_c_median,temperature_c_max
-pass-01,base,size,20,"GPU0, memory>8000MiB, utilization>0%; includes warmup",1.0,96.0,97.0,1965.0,1980.0,1980.0,2619.0,2619.0,2619.0,134.75,426.36,554.19,26.0,38.0,41.0
-pass-01,v1,size,43,"GPU0, memory>8000MiB, utilization>0%; includes warmup",4.0,34.0,56.0,1980.0,1980.0,1980.0,2619.0,2619.0,2619.0,134.84,294.81,330.65,26.0,32.0,34.0
-pass-01,base,strong_mpi,21,"GPU0, memory>8000MiB, utilization>0%; includes warmup",1.0,96.0,96.0,1965.0,1980.0,1980.0,2619.0,2619.0,2619.0,134.86,422.37,551.8,26.0,38.0,40.0
-pass-01,v1,strong_mpi,46,"GPU0, memory>8000MiB, utilization>0%; includes warmup",1.0,39.0,67.0,1980.0,1980.0,1980.0,2619.0,2619.0,2619.0,134.99,290.3,328.48,26.0,31.5,33.0
-pass-02,v1,strong_mpi,52,"GPU0, memory>8000MiB, utilization>0%; includes warmup",2.0,34.0,57.0,1980.0,1980.0,1980.0,2619.0,2619.0,2619.0,135.27,278.17499999999995,321.61,26.0,31.0,34.0
-pass-02,base,strong_mpi,18,"GPU0, memory>8000MiB, utilization>0%; includes warmup",1.0,96.0,97.0,1965.0,1980.0,1980.0,2619.0,2619.0,2619.0,135.31,449.925,555.45,27.0,39.0,41.0
-pass-02,v1,size,51,"GPU0, memory>8000MiB, utilization>0%; includes warmup",1.0,35.0,55.0,1980.0,1980.0,1980.0,2619.0,2619.0,2619.0,136.92,285.15,325.72,28.0,33.0,35.0
-pass-02,base,size,19,"GPU0, memory>8000MiB, utilization>0%; includes warmup",1.0,96.0,97.0,1965.0,1980.0,1980.0,2619.0,2619.0,2619.0,135.54,454.13,552.64,27.0,39.0,41.0
