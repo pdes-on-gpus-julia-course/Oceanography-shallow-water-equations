@@ -4,6 +4,10 @@ A Julia simulation of two-dimensional shallow-water flows, from a serial
 reference to threaded CPUs and distributed CUDA GPUs. Developed for the
 [ETH Zurich PDE-on-GPU course](https://pde-on-gpu.vaw.ethz.ch/).
 
+## Test status
+
+[![CI status](https://github.com/pdes-on-gpus-julia-course/Oceanography-shallow-water-equations/actions/workflows/ci.yml/badge.svg)](https://github.com/pdes-on-gpus-julia-course/Oceanography-shallow-water-equations/actions/workflows/ci.yml)
+
 [![Circular dam-break animation over a Gaussian bed](videos/circular_dam_break.gif)](videos/circular_dam_break.mp4)
 
 *A circular release spreads across the domain and interacts with an underwater

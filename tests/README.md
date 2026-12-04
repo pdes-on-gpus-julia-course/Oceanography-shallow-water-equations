@@ -5,6 +5,16 @@ The Julia suites test numerical correctness, and the Python suite tests
 benchmark statistics and figure export. Tests do not create simulation videos
 or measure production performance.
 
+## Continuous integration
+
+The [GitHub Actions workflow](../.github/workflows/ci.yml) runs on pushes and
+pull requests. It runs the Python benchmark checks and the default and full
+Stoker Julia suites for every solver on CPU. Four-rank MPI checks run for all
+nonserial solvers; Base, v1 and CPU v2 also test communication hiding on a
+32 x 32 global grid. The GPU v2 CPU run checks its kernels only. GitHub's
+standard runners have no CUDA device, so run the GPU suites below on GPU
+hardware when changing CUDA or GPU-aware MPI behavior.
+
 ## Start with CPU tests
 
 ```bash
