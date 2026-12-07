@@ -79,7 +79,6 @@ function benchmark()
                     "CUDA_VISIBLE_DEVICES=$(get(ENV, "CUDA_VISIBLE_DEVICES", "unset"))")
             if root
                 Solver.CUDA.versioninfo()
-                tracing && println("PROFILED RUN: capture measured sample $profile_sample after warm-up; exclude all samples from speedup analysis")
             end
         end
         sync() = serial ? nothing : Solver.synchronize_backend()
