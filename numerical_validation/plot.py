@@ -84,20 +84,21 @@ def profile_figure(directory, rows, field):
 
 
 def convergence_figure(rows):
-    fig, axes = new_figure(ncols=2)
+    fig, ax = new_figure()
+    for spine in ax.spines.values():
+        spine.set_visible(True)
     dx = numbers(rows, "dx")
-    for ax, variable, symbol in zip(axes, ("h", "u"), ("h", "u")):
-        error = numbers(rows, "l1_" + variable)
-        ax.loglog(dx, error, "o-", label="Measured L1 error")
-        ax.loglog(dx, [error[-1] * x / dx[-1] for x in dx], "k--", alpha=0.65,
-                  label="O(dx) reference")
-        ax.set(xlabel="Grid spacing dx", ylabel="L1 error in " + symbol)
-        ax.grid(which="both", alpha=0.25)
-        ax.set_xticks(dx)
-        ax.set_xticklabels(["{:.3g}".format(x) for x in dx], rotation=30)
-        ax.minorticks_off()
-        ax.legend(fontsize=8)
-    fig.suptitle(title(rows[0]), fontsize=11)
+    for field, color, marker in (("h", "#0072B2", "o"), ("u", "#D55E00", "s")):
+        error = numbers(rows, "l1_" + field)
+        ax.loglog(dx, error, marker=marker, color=color, label=f"Measured L1 error in {field}")
+        ax.loglog(dx, [error[-1] * x / dx[-1] for x in dx], "--", color=color,
+                  alpha=0.75, zorder=1, label=rf"$O(\Delta x)$ guide for {field}")
+    ax.set_xticks(dx, labels=[f"{x:.4g}" for x in dx])
+    ax.xaxis.set_minor_locator(plt.NullLocator())
+    ax.set(xlabel=r"Grid spacing $\Delta x$", ylabel="Discrete L1 error",
+           title=title(rows[0]) + "\nDiscrete L1 norms; reference sampled at centres/faces")
+    ax.grid(which="both", alpha=0.25)
+    ax.legend()
     return fig
 
 

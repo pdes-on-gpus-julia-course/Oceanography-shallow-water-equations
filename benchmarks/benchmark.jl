@@ -31,7 +31,7 @@ const Solver = getfield(Main, SOLVER_VERSION == "serial" ? :ShallowWater2D :
     SOLVER_VERSION == "cpu_v2" ? :ShallowWater2D_CPU_MPI :
     SOLVER_VERSION == "gpu_v2" ? :ShallowWater2D_GPU_MPI : :ShallowWater2D_xPU_MPI)
 
-function benchmark()
+function benchmark(; after_samples=nothing)
     nx, ny, ranks = parse.(Int, ARGS[3:5])
     output = ARGS[6]
     steps = parse(Int, get(ENV, "STEPS", "200"))
@@ -94,6 +94,7 @@ function benchmark()
             return t
         end
 
+        t = 0.0
         for run in 1:(warmup_runs + repeats)
             # Reuse buffers, but restart the identical physical problem each time.
             foreach(A -> fill!(A, 0), state)
@@ -135,9 +136,12 @@ function benchmark()
                     EXPERIMENT, SOLVER_VERSION, nx, ny, ranks, Threads.nthreads(), sample, elapsed)
             end
         end
+        isnothing(after_samples) || after_samples(state, p, grid, t)
     finally
         !serial && Solver.finalize_grid(grid)
     end
 end
 
-benchmark()
+if abspath(PROGRAM_FILE) == @__FILE__
+    benchmark()
+end
