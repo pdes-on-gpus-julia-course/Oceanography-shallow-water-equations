@@ -5,6 +5,11 @@ use the Base/xPU solver through `run_case.jl`, which advances the solution,
 prints minimum depth and volume drift, and optionally saves an animation.
 All commands below run from the repository root in Bash.
 
+The circular case follows the course experiment. Choose the planar case for a
+comparison with an exact solution, or the lake to check whether the solver
+keeps a level surface at rest. Slides 4 and 7 show the circular setup and what
+happens when the wave reaches the shoal. [Course slides](../docs/Oceanography.pdf)
+
 ## Run a case
 
 After [installing the Julia project](../README.md#try-it), choose one case:

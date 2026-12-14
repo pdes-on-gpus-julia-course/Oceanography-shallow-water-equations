@@ -1,3 +1,7 @@
 __pycache__/
 /runs/
 /figures/figures.json
+/figures/*_slide.png
+/figures/*_slide.pdf
+/figures/*_iqr.png
+/figures/*_iqr.pdf

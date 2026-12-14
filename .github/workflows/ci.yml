@@ -10,6 +10,7 @@ permissions:
 
 jobs:
   python:
+    name: Benchmark statistics and validation plots
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
@@ -23,7 +24,16 @@ jobs:
           MPLBACKEND: Agg
         run: python -m unittest discover -s tests -p 'test_*.py' -v
 
+      - name: Render both saved Stoker studies
+        env:
+          MPLBACKEND: Agg
+        run: |
+          for study in stoker_serial stoker_v1_gpu; do
+            python numerical_validation/plot.py "numerical_validation/data/$study" --formats png --out "$RUNNER_TEMP/$study"
+          done
+
   julia:
+    name: CPU / ${{ matrix.solver }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -43,6 +53,15 @@ jobs:
         run: julia --project=. -t 2 tests/runtests.jl --solver ${{ matrix.solver }} --cpu --no-mpi
       - name: Run full Stoker tests
         run: julia --project=. -t 2 tests/runtests.jl --solver ${{ matrix.solver }} --cpu --no-mpi --stoker-full
+      - name: Run the circular dam break through the simulation entry point
+        if: matrix.solver == 'base'
+        env:
+          USE_GPU: 'false'
+          USE_MPI: 'false'
+          DO_VISU: 'false'
+          NX: '32'
+          NY: '32'
+        run: julia --project=. -t 2 scripts/dam_break.jl
       - name: Run CPU MPI tests
         if: matrix.solver != 'serial'
         run: julia --project=. -t 1 tests/runtests.jl --solver ${{ matrix.solver }} --cpu --mpi --ranks 4
