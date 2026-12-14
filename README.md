@@ -68,4 +68,6 @@ GitHub Actions builds the guide on pushes and pull requests. The downloadable `g
 
 ## AI assistance
 
-OpenAI Codex helped edit the project guides, compare the reported results with the slides and saved data, and configure GitHub Actions. For the documentation deployment it wrote the Literate example and build script, then ran the example against the existing serial solver.
+## **AI Assistance**
+
+OpenAI Codex and Claude Code were used to support the development process, including the creation of bash scripts, benchmarking tools, and visualization scripts, as well as the verification of GitHub Actions workflows. They also assisted in understanding the numerical scheme and improving the clarity, structure, and completeness of the project documentation and README files.
