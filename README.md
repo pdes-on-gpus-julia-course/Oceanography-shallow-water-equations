@@ -54,3 +54,18 @@ Performance figures use median timestep costs from seven repetitions per configu
 | Reproduce the analytical comparison and error table | [Stoker validation](numerical_validation/README.md) |
 | Replot the saved timings or submit a new scaling run | [Benchmarks](benchmarks/README.md) |
 | Check a change on CPU, MPI or CUDA | [Test commands](tests/README.md) |
+
+## Executable course guide
+
+The [planar dam-break walkthrough](docs/planar_dam_break.jl) runs the serial solver and checks its final time, depth and volume. To read the rendered guide locally, run these commands from the repository root and open `docs/build/index.html`.
+
+```bash
+julia --project=docs -e 'using Pkg; Pkg.instantiate()'
+julia --project=docs docs/make.jl
+```
+
+GitHub Actions builds the guide on pushes and pull requests. The downloadable `github-pages` artifact contains the HTML, executed Markdown and course slides. A push to the default branch publishes that same build after the Python and Julia tests pass. For the first deployment, select **Settings → Pages → Build and deployment → Source → GitHub Actions**. The **github-pages** environment links to the published guide. [Course documentation exercise](https://pde-on-gpu.vaw.ethz.ch/lecture11/)
+
+## AI assistance
+
+OpenAI Codex helped edit the project guides, compare the reported results with the slides and saved data, and configure GitHub Actions. For the documentation deployment it wrote the Literate example and build script, then ran the example against the existing serial solver.
