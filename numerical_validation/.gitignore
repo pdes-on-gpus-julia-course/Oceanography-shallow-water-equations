@@ -1,1 +1,4 @@
 __pycache__/
+/figures/stoker_serial/*.png
+/figures/stoker_v1_gpu/profiles_depth_zoom.png
+/figures/stoker_v1_gpu/profiles_depth_zoom.pdf

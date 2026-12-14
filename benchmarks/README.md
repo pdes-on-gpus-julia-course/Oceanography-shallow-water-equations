@@ -5,6 +5,11 @@ results, and 13 figures. The plots below are embedded as PNG previews; each
 preview links to the original vector PDF. Run commands from the repository
 root in a Bash shell.
 
+For the figures in the presentation, start with [the measured results](#results).
+To rebuild the graphs from the CSVs, skip to [Regenerate the retained figures](#regenerate-the-retained-figures).
+A new Daint allocation is only needed to collect new cluster timings. Slides 9–11
+show the single-device, scaling and overlap experiments. [Course slides](../docs/Oceanography.pdf)
+
 ## Files and workflow
 
 | File or directory | Use |

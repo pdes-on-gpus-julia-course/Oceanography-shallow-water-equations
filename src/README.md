@@ -6,6 +6,11 @@ main differences are execution backend, domain decomposition and kernel layout.
 The [initial conditions](../scripts/README.md), [validation](../numerical_validation/README.md)
 and [performance results](../benchmarks/README.md) are documented separately.
 
+For a first pass, follow a face velocity through the four stages of [one timestep](#one-timestep).
+The serial implementation in [ShallowWater2D.jl](ShallowWater2D.jl) uses the same update
+order as the parallel solvers. Slides 3–6 put the fields, grid and execution stages side by side.
+[Course slides](../docs/Oceanography.pdf)
+
 ## Equations and unknowns
 
 Let $h>0$ be water depth, $B$ the fixed bed elevation, $\zeta=h+B$ the free

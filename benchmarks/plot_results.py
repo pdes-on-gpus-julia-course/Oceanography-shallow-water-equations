@@ -51,10 +51,12 @@ def build(config_path, output, groups=None, selected=None, formats=COLLECTION_FO
            'paths, SHA-256 hashes, selectors and plotted statistics to the generated',
            '`figures.json` (ignored by Git). No datasets or',
            'independent passes are pooled. The default page size is 7.2 x 4.5 inches.','',
-           '| Figure | Scientific question | Interpretation |','| --- | --- | --- |']
+           '| Figure | What it shows |','| --- | --- |']
     for info in entries:
         link=next((p for p in info['files'] if p.endswith('.pdf')),info['files'][0])
-        lines.append('| [{}]({}) | {} | {} |'.format(info['id'],link,info['question'],info['note']))
+        label = info['id'].replace('_', ' ').replace('cpu', 'CPU').replace('gpu', 'GPU').replace('mpi', 'MPI')
+        caption = ' '.join(filter(None, (info['question'], info['note'])))
+        lines.append(f'| [{label}]({link}) | {caption} |')
     lines+=['','Runtime is the median of measured repetitions; bands show inclusive IQRs.',
             'Normalized bands hold the measured reference median fixed. Hiding bands use',
             'OFF/ON IQR corner bounds. These are descriptive ranges, not confidence intervals.',

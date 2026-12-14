@@ -5,6 +5,11 @@ solution under mesh refinement. Two completed studies are retained: the serial
 CPU reference and xPU v1 on one CUDA GPU, both without MPI. Their saved profiles
 and error metrics agree up to floating-point roundoff in these cases.
 
+To inspect the result on slide 8, start with the [error table](#results).
+To draw the curves from the saved CSVs, go to [Plot completed data](#plot-completed-data).
+To measure a different resolution or backend, [run a new study](#run-the-validation).
+[Course slides](../docs/Oceanography.pdf)
+
 ## Data and figures
 
 ```text
@@ -13,7 +18,7 @@ numerical_validation/
     stoker_serial/       # CSVs, run metadata and completion marker
     stoker_v1_gpu/
   figures/
-    stoker_serial/       # five PDF + PNG plots
+    stoker_serial/       # five vector plots
     stoker_v1_gpu/
   stoker_convergence.jl  # simulation and analytical-error study
   plot.py               # plotting completed data
@@ -98,7 +103,7 @@ Plotting needs Python and Matplotlib, without Julia, MPI or CUDA:
 
 ```bash
 python -m pip install -r requirements.txt
-python numerical_validation/plot.py numerical_validation/data/stoker_serial --replace
+python numerical_validation/plot.py numerical_validation/data/stoker_serial --formats pdf --replace
 python numerical_validation/plot.py numerical_validation/data/stoker_v1_gpu --replace
 
 # Plot a new study
@@ -161,7 +166,7 @@ conservation and planar symmetry for these runs; it does not prove general
 positivity or backend equivalence for all problems.
 
 The five GPU-v1 figures are shown below. Corresponding serial PDFs are linked
-for comparison; all serial PNGs are also retained under `figures/stoker_serial/`.
+for comparison. Regenerate PNGs from the serial CSVs when needed.
 
 ### Depth profiles: rarefaction, plateau and bore
 
